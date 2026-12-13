@@ -1086,6 +1086,24 @@
         }
       }
     },
+    "unfittableModuleLoadout": {
+      "input": {
+        "Ship": "Anaconda",
+        "Modules": [
+          {
+            "Slot": "TinyHardpoint1",
+            "Item": "Hpt_CrimeScanner_Size0_Class5"
+          }
+        ]
+      },
+      "importOutcomes": [
+        {
+          "action": "unfittable",
+          "slot": "TinyHardpoint1",
+          "sourceSymbol": "Hpt_CrimeScanner_Size0_Class5"
+        }
+      ]
+    },
     "hullSpecificHullModuleLoadout": {
       "input": {
         "Ship": "FerDeLance",
@@ -1184,6 +1202,20 @@
           "slot": "Slot01_Size2",
           "symbol": "ModularCargoBayDoor",
           "constraint": "builtInHullModule"
+        }
+      }
+    },
+    "unfittableModule": {
+      "ship": "Anaconda",
+      "slot": "TinyHardpoint1",
+      "module": "Hpt_CrimeScanner_Size0_Class5",
+      "expected": {
+        "code": "incompatibleModule",
+        "constraint": "unfittable",
+        "params": {
+          "slot": "TinyHardpoint1",
+          "symbol": "Hpt_CrimeScanner_Size0_Class5",
+          "constraint": "unfittable"
         }
       }
     },

@@ -546,6 +546,11 @@
     "AnacondaMkII_Armour_Mirrored": "Mk II Ablative Mirrored Surface Composite",
     "AnacondaMkII_Armour_Reactive": "Mk II Ablative Reactive Surface Composite",
     "AnacondaMkII_Armour_Grade1_Default": "Lightweight Alloy",
+    "MediumSmuggler01_Armour_Grade1": "Lightweight Alloy",
+    "MediumSmuggler01_Armour_Grade2": "Reinforced Alloy",
+    "MediumSmuggler01_Armour_Grade3": "Military Grade Composite",
+    "MediumSmuggler01_Armour_Mirrored": "Mirrored Surface Composite",
+    "MediumSmuggler01_Armour_Reactive": "Reactive Surface Composite",
     "Int_DockingComputer_Standard": "Standard Docking Computer",
     "Int_ShieldGenerator_Size1_Class1": "Shield Generator",
     "Int_ShieldGenerator_Size1_Class2": "Shield Generator",
@@ -1026,7 +1031,9 @@
     "Int_MultiDroneControl_Universal_Size7_Class3": "Universal Multi Limpet Controller",
     "Int_MultiDroneControl_Universal_Size7_Class5": "Universal Multi Limpet Controller",
     "Int_ExpModuleStabiliser_Size3_Class3": "Experimental Weapon Stabiliser",
+    "Int_SilentRunning_MkII_Size2_Class3": "Emissions Sink Stabiliser",
     "Int_ExpModuleStabiliser_Size5_Class3": "Experimental Weapon Stabiliser",
+    "Int_LargeCargoRack_Size5_Class1": "Mk II Cargo Rack",
     "Int_LargeCargoRack_Size6_Class1": "Mk II Cargo Rack",
     "Int_LargeCargoRack_Size7_Class1": "Mk II Cargo Rack",
     "Int_LargeCargoRack_Size8_class1": "Mk II Cargo Rack",
@@ -1233,6 +1240,8 @@
     "Hpt_MRAScanner_Size0_Class5": "Pulse Wave Analyser",
     "Hpt_CausticSinkLauncher_Turret_Tiny": "Caustic Sink Launcher",
     "Hpt_AntiUnknownShutdown_Tiny_V2": "Thargoid Pulse Neutraliser",
+    "Hpt_ManifestScanNeutraliser": "Manifest Scan Neutraliser",
+    "Hpt_ScanJammer": "Scanner Scrambler",
     "Hpt_XenoScanner_Advanced_Tiny": "Pulse Wave Xeno Scanner"
   },
   "names": {
@@ -2299,6 +2308,30 @@
       "fr": "Lanceur de siphon caustique",
       "pt": "Lançador de dissipador cáustico",
       "ru": "Антикоррозийная катапульта"
+    },
+    "Manifest Scan Neutraliser": {
+      "en": "Manifest Scan Neutraliser",
+      "de": "Verzeichnis-Scan-Neutralisator",
+      "es": "Neutralizador de escaneo del manifiesto",
+      "fr": "Neutraliseur de scan de manifeste",
+      "pt": "Neutralizador de Escaneamento de Manifesto",
+      "ru": "Нейтрализатор сканера содержимого"
+    },
+    "Scanner Scrambler": {
+      "en": "Scanner Scrambler",
+      "de": "Scanner-Störsender",
+      "es": "Codificador del escáner",
+      "fr": "Brouilleur de scanner",
+      "pt": "Embaralhador de Scanner",
+      "ru": "Глушитель сканеров"
+    },
+    "Emissions Sink Stabiliser": {
+      "en": "Emissions Sink Stabiliser",
+      "de": "Emissionssenkungsstabilisator",
+      "es": "Estabilizador del disipador de emisiones",
+      "fr": "Stabiliseur de dissipation des émissions",
+      "pt": "Estabilizador de Dissipador de Emissões",
+      "ru": "Стабилизатор отвода излучения"
     },
     "Thargoid Pulse Neutraliser": {
       "en": "Thargoid Pulse Neutraliser",

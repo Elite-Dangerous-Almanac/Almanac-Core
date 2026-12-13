@@ -5,7 +5,8 @@ import type { PreEngineeredVariant } from './pre-engineered.js';
  *
  * @remarks
  * `ShipLoadout.fromLoadout` states the rules these outcomes report: a removable mount is
- * `emptied` of an article the catalogue cannot resolve, while armour, a core internal,
+ * `emptied` of an article the catalogue cannot resolve, and loses an `unfittable` article
+ * that the game fits to no mount (`OutfittingModule.unfittable`), while armour, a core internal,
  * the cargo hatch and the planetary approach suite are `defaulted` to the hull's stock
  * article whenever the source left none they can hold — with a `null` `sourceSymbol` when
  * the source named nothing there at all. A module whose source stated a recipe and no
@@ -38,6 +39,17 @@ export type LoadoutImportOutcome =
           /** Exact slot spelling used by the imported build. */
           readonly slot: string;
           /** Unresolved module identity supplied by the source. */
+          readonly sourceSymbol: string;
+      }
+    | {
+          /**
+           * The module was removed because the game fits it to no mount, although the
+           * catalogue resolves it. The Kill Warrant Scanners are the example.
+           */
+          readonly action: 'unfittable';
+          /** Exact slot spelling used by the imported build. */
+          readonly slot: string;
+          /** The unfittable module identity supplied by the source. */
           readonly sourceSymbol: string;
       }
     | {

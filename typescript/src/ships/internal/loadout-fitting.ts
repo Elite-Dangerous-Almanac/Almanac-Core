@@ -133,6 +133,9 @@ export function moduleFitProblem(
             'the cargo hatch is part of the hull, not an outfitting module',
         );
     }
+    if (module.unfittable) {
+        return problem('unfittable', 'the game fits this module to no mount');
+    }
     if (slot.kind === 'armour') {
         const hull = getShipBySymbol(shipSymbol);
         if (module.slot !== 'armour' || module.ship === undefined) {

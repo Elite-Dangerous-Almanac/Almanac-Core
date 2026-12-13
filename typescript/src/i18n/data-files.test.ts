@@ -143,6 +143,12 @@ test('English names and identifiers stay aligned with every owning ships catalog
         effectNamesData as LocalizedNameMap,
         Object.fromEntries(Object.entries(effects).map(([key, value]) => [key, value.name])),
     );
+    assertCompleteLocales(moduleNamesData as LocalizedNameCatalogue, 'module-names.jsonc');
+    assertCompleteDirectLocales(blueprintNamesData as LocalizedNameMap, 'blueprint-names.jsonc');
+    assertCompleteDirectLocales(
+        effectNamesData as LocalizedNameMap,
+        'experimental-effect-names.jsonc',
+    );
 });
 
 test('new display text stays aligned with its owning ships catalogues', () => {

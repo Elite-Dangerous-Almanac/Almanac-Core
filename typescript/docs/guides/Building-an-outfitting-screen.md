@@ -86,6 +86,10 @@ carries it, but the hull is built with one and the fixed `CargoHatch` mount is t
 place it goes — so no mount your screen can edit offers or accepts it. Fitting one
 anywhere else is refused with the `builtInHullModule` constraint.
 
+A module that carries `unfittable: true`, such as a Kill Warrant Scanner, is left out
+too: the game fits it to no mount. The record stays so a journal or a saved build that
+names it still reads. Fitting one is refused with the `unfittable` constraint.
+
 ## Group the offer into collapsible families
 
 Every module carries a `familyId`, core modules included, so the whole result of

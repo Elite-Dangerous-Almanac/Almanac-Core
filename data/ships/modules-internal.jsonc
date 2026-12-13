@@ -7,8 +7,8 @@
  * Sources: EDCD FDevIDs (identity), EDCD/coriolis-data and EDSY (stats), the Odyssey
  * Materials Helper CAPI fixture (the six bundle-granted Vessel Hangar identities), and
  * in-game verification, which governs where a registry disagrees with it. The
- * size-6 Mk II Cargo Rack takes its identity and stats from an in-game observation and its
- * price from EDSY.
+ * size-5 and size-6 Mk II Cargo Racks and the Emissions Sink Stabiliser take their
+ * identity and stats from in-game observations and their prices from EDSY.
  *
  * Credit and licence terms: ATTRIBUTIONS.md. Acquisition, revisions, derivation and
  * corrections: data/ships/SOURCES.md.
@@ -7727,6 +7727,37 @@
     "cost": 4000000
   },
   {
+    "symbol": "Int_SilentRunning_MkII_Size2_Class3",
+    "familyId": "emissionsSinkStabilisers",
+    "name": "Emissions Sink Stabiliser",
+    "class": 2,
+    "rating": "F",
+    "mass": 0,
+    "integrity": 20,
+    "powerDraw": 0.9,
+    "bootTime": 0,
+    "restrictedToShips": [
+      "MediumSmuggler01"
+    ],
+    "cost": 1345300
+  },
+  {
+    "symbol": "Int_LargeCargoRack_Size5_Class1",
+    "familyId": "cargoRacks",
+    "name": "Mk II Cargo Rack",
+    "class": 5,
+    "rating": "D",
+    "mass": 0,
+    "cargoCapacity": 48,
+    "restrictedToShips": [
+      "PantherMkII",
+      "AnacondaMkII",
+      "MediumSmuggler01"
+    ],
+    "restrictedToSlot": "cargo",
+    "cost": 190000
+  },
+  {
     "symbol": "Int_LargeCargoRack_Size6_Class1",
     "familyId": "cargoRacks",
     "name": "Mk II Cargo Rack",
@@ -7736,7 +7767,8 @@
     "cargoCapacity": 96,
     "restrictedToShips": [
       "PantherMkII",
-      "AnacondaMkII"
+      "AnacondaMkII",
+      "MediumSmuggler01"
     ],
     "restrictedToSlot": "cargo",
     "cost": 587400

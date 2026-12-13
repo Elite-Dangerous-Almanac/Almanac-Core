@@ -7,8 +7,8 @@
  * catalogue's header and data/ships/SOURCES.md.
  */
 {
-  "shipCount": 49,
-  "hardpointCount": 241,
+  "shipCount": 50,
+  "hardpointCount": 247,
   "cases": [
     {
       "ship": "SideWinder",

@@ -5480,12 +5480,12 @@ test('always-powered utility modules draw with the hardpoints stowed', () => {
     const build = ShipLoadout.empty('Anaconda')
         .setModule('PowerPlant', mod('Int_Powerplant_Size8_Class5'))
         .setModule('TinyHardpoint1', mod('Hpt_ShieldBooster_Size0_Class5', UTILITY_MODULES))
-        .setModule('TinyHardpoint2', mod('Hpt_CrimeScanner_Size0_Class5', UTILITY_MODULES));
+        .setModule('TinyHardpoint2', mod('Hpt_CargoScanner_Size0_Class5', UTILITY_MODULES));
     const budget = BuildMetrics.of(build).powerBudget();
     const stock = BuildMetrics.of(bare).powerBudget().retracted;
     const booster = mod('Hpt_ShieldBooster_Size0_Class5', UTILITY_MODULES);
-    const scanner = mod('Hpt_CrimeScanner_Size0_Class5', UTILITY_MODULES);
-    // The shield booster is always powered; the kill warrant scanner is not.
+    const scanner = mod('Hpt_CargoScanner_Size0_Class5', UTILITY_MODULES);
+    // The shield booster is always powered; the manifest scanner is not.
     assert.ok(near(budget.retracted, stock + booster.powerDraw!));
     assert.ok(near(budget.deployed, stock + booster.powerDraw! + scanner.powerDraw!));
 });
@@ -6571,8 +6571,13 @@ test('a fitted article resolves the rate of fire its own block states', () => {
         // article and one that only asks the catalogue for it read one cadence.
         assert.equal(fitted.stats!.rateOfFire, rate.Value, label);
     }
-    // Every catalogued article reaches a mount on some hull, so none goes unchecked.
-    assert.equal(fittedCount, PRE_ENGINEERED_MODULES.length);
+    // Every catalogued article reaches a mount on some hull, so none goes unchecked. An
+    // article of a module the game fits to no mount is the exception.
+    assert.equal(
+        fittedCount,
+        PRE_ENGINEERED_MODULES.filter((variant) => !getModuleBySymbol(variant.symbol)?.unfittable)
+            .length,
+    );
     assert.equal(anacondaMounts, preEngineeredFixture.modifierCounts.withAnacondaMount);
     assert.equal(stated, preEngineeredFixture.modifierCounts.withStatedRateOfFire);
 });
@@ -6651,6 +6656,36 @@ test('an Extended Cargo Rack reaches its observed capacity at every grade', () =
                 }),
             RangeError,
         );
+    }
+});
+
+test('a Mercenary article reaches the values the workshop shows at every observed grade', () => {
+    // The workshop shows rounded figures. The last decimal shown sets the tolerance: the
+    // engineered stat lies within half a unit of it.
+    for (const expected of preEngineeredFixture.workshopReadings) {
+        const variant = getPreEngineeredVariants(expected.symbol).find(
+            (candidate) => candidate.blueprintSymbol === expected.blueprintSymbol,
+        )!;
+        for (const [grade, readings] of Object.entries(expected.grades)) {
+            let build = ShipLoadout.empty(expected.hull).setPreEngineeredVariant(
+                expected.slot,
+                variant,
+            );
+            if (Number(grade) !== variant.grade) {
+                build = build.applyBlueprint(expected.slot, expected.blueprintSymbol, {
+                    grade: Number(grade),
+                });
+            }
+            const stats = build.fittedModuleAt(expected.slot)!.effectiveStats!;
+            for (const [field, shown] of Object.entries(readings)) {
+                const decimals = shown.split('.')[1]?.length ?? 0;
+                const actual = stats[field as keyof typeof stats] as number;
+                assert.ok(
+                    Math.abs(actual - Number(shown)) <= 0.5 * 10 ** -decimals + 1e-9,
+                    `${expected.blueprintSymbol} grade ${grade} ${field}: ${actual} shows as ${shown}`,
+                );
+            }
+        }
     }
 });
 

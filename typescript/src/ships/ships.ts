@@ -144,7 +144,9 @@ export interface Ship {
      * Optional-internal mounts, largest first. A mount carries a `name` only where the
      * game's slot key is not what `enumerateSlots` would number it — the Anaconda's
      * `Slot14_Size1`, the Type-9 Heavy's `Slot00_Size8`, the Keelback's
-     * `Slot03_Size3`.
+     * `Slot03_Size3`. A mount carries `alsoTakes` when it takes every ordinary optional
+     * module and also a module reserved for a restricted mount — on the Copperhead's
+     * `Slot02_Size6` and `Slot03_Size5` alone, which take the Mk II Cargo Racks.
      */
     readonly optional: readonly OptionalSlotSpec[];
 }

@@ -306,6 +306,9 @@
     "pt": "Estabilizadores de arma experimental",
     "ru": "Стабилизаторы экспериментального оружия"
   },
+  "emissionsSinkStabilisers": {
+    "en": "Emissions Sink Stabilisers"
+  },
   "pulseLasers": {
     "en": "Pulse Lasers",
     "de": "Impulslaser",
@@ -506,6 +509,12 @@
     "fr": "Détecteurs d'avis de rech.",
     "pt": "Scanners de Registro Criminal",
     "ru": "Сканеры преступников"
+  },
+  "manifestScanNeutralisers": {
+    "en": "Manifest Scan Neutralisers"
+  },
+  "scannerScramblers": {
+    "en": "Scanner Scramblers"
   },
   "shieldBoosters": {
     "en": "Shield Boosters",

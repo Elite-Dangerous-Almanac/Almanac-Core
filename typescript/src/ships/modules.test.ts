@@ -651,6 +651,7 @@ test('a pinned set of modules reserve themselves to one kind of mount', () => {
         [
             ['Int_PlanetApproachSuite', 'planetaryApproachSuite'],
             ['Int_PlanetApproachSuite_Advanced', 'planetaryApproachSuite'],
+            ['Int_LargeCargoRack_Size5_Class1', 'cargo'],
             ['Int_LargeCargoRack_Size6_Class1', 'cargo'],
             ['Int_LargeCargoRack_Size7_Class1', 'cargo'],
             ['Int_LargeCargoRack_Size8_class1', 'cargo'],

@@ -434,9 +434,13 @@ public class EngineeringTests
         Assert.Null(ExperimentalEffectCatalogue.Find("not_an_effect"));
         Assert.Null(ExperimentalEffectCosts.Find("not_an_effect"));
 
-        // A fixed reward identity has mechanics and no ordinary craft route.
-        Assert.NotNull(BlueprintCatalogue.Find("CargoRack_IncreasedCapacity"));
-        Assert.Null(BlueprintCosts.Find("CargoRack_IncreasedCapacity"));
+        // A recipe the fixture lists as unpriced has mechanics and no known craft route.
+        Assert.NotEmpty(Fixture.UnpricedRecipes);
+        foreach (string unpriced in Fixture.UnpricedRecipes)
+        {
+            Assert.NotNull(BlueprintCatalogue.Find(unpriced));
+            Assert.Null(BlueprintCosts.Find(unpriced));
+        }
         Assert.Null(BlueprintCosts.FindClimbCost("not_a_blueprint", 5));
 
         // An article sold at grade 1 has no grade 1 recipe to recreate the purchase with.

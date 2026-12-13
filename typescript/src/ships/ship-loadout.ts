@@ -666,7 +666,8 @@ export class ShipLoadout {
      * hull-geometry key (`PaintJob`, `ShipCockpit`, a numbered decal, …), or when it is
      * the built-in cargo hatch. Everything else is normalized, and every change is
      * recorded by {@link importOutcomes}: an unresolved module in a removable mount is
-     * discarded, while armour, the seven core internals, the cargo hatch and the
+     * discarded, and so is an {@link OutfittingModule.unfittable} module, which the game
+     * fits to no mount, while armour, the seven core internals, the cargo hatch and the
      * planetary approach suite are filled from the hull defaults whenever the event left
      * no article that mount can hold — an unresolved symbol, a resolved one the mount
      * refuses, and no entry at all are corrected alike, each keeping the source's `On`,
@@ -1116,7 +1117,8 @@ export class ShipLoadout {
      * needed no normalization and read every stated recipe unambiguously.
      * @remarks
      * Each entry names the exact slot, and the source identity where the source gave one.
-     * `emptied` means an unknown module was removed from a removable mount; `defaulted`
+     * `emptied` means an unknown module was removed from a removable mount; `unfittable`
+     * means a known module that the game fits to no mount was removed; `defaulted`
      * names the stock article fitted to armour, a core internal, the cargo hatch or the
      * planetary approach suite, with a `null` `sourceSymbol` when the source named
      * nothing there at all.

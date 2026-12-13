@@ -4073,7 +4073,8 @@
             }
           },
           "required": ["blueprints", "description", "grades"]
-        }
+        },
+        "unpricedRecipes": { "type": "array", "items": { "type": "string" } }
       },
       "required": [
         "anchor",
@@ -4093,7 +4094,8 @@
         "preEngineeredClimb",
         "reachability",
         "scannerIdCollision",
-        "thermalPlasmaConversions"
+        "thermalPlasmaConversions",
+        "unpricedRecipes"
       ]
     },
     "shipsEngineeringOptions": {
@@ -5023,7 +5025,8 @@
               "restrictedToSlot": { "type": "string" },
               "ship": { "type": "string" },
               "slot": { "type": "string" },
-              "symbol": { "type": "string" }
+              "symbol": { "type": "string" },
+              "unfittable": { "type": "boolean" }
             },
             "required": [
               "category",
@@ -5785,17 +5788,7 @@
                   "additionalProperties": false,
                   "properties": {
                     "importOutcomes": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "additionalProperties": false,
-                        "properties": {
-                          "action": { "type": "string" },
-                          "slot": { "type": "string" },
-                          "sourceSymbol": { "type": "string" }
-                        },
-                        "required": ["action", "slot", "sourceSymbol"]
-                      }
+                      "$ref": "#/definitions/sharede963192e053d"
                     },
                     "slot": { "type": "string" }
                   },
@@ -5899,6 +5892,17 @@
                 }
               },
               "required": ["expected", "input"]
+            },
+            "unfittableModuleLoadout": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "importOutcomes": {
+                  "$ref": "#/definitions/sharede963192e053d"
+                },
+                "input": { "$ref": "#/definitions/shared7481e15ca29a" }
+              },
+              "required": ["importOutcomes", "input"]
             }
           },
           "required": [
@@ -5906,7 +5910,8 @@
             "hullSpecificHullModuleLoadout",
             "loadout",
             "restrictedLoadout",
-            "slef"
+            "slef",
+            "unfittableModuleLoadout"
           ]
         },
         "distributor": {
@@ -6066,26 +6071,7 @@
           "type": "object",
           "additionalProperties": false,
           "properties": {
-            "builtInHullModule": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "expected": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "properties": {
-                    "code": { "type": "string" },
-                    "constraint": { "type": "string" },
-                    "params": { "$ref": "#/definitions/shared0eab9521b1c6" }
-                  },
-                  "required": ["code", "constraint", "params"]
-                },
-                "module": { "type": "string" },
-                "ship": { "type": "string" },
-                "slot": { "type": "string" }
-              },
-              "required": ["expected", "module", "ship", "slot"]
-            },
+            "builtInHullModule": { "$ref": "#/definitions/shared6c48e1a1a9d0" },
             "duplicateExclusiveModule": {
               "type": "object",
               "additionalProperties": false,
@@ -6206,6 +6192,7 @@
             "undersizedScoDrive": {
               "$ref": "#/definitions/shared75e08f7e8d62"
             },
+            "unfittableModule": { "$ref": "#/definitions/shared6c48e1a1a9d0" },
             "wrongHullArmour": {
               "type": "object",
               "additionalProperties": false,
@@ -6257,6 +6244,7 @@
             "moduleLimitExceeded",
             "requiredSlot",
             "undersizedScoDrive",
+            "unfittableModule",
             "wrongHullArmour"
           ]
         },
@@ -8849,6 +8837,46 @@
             "symbol": { "type": "string" }
           },
           "required": ["acquisitions", "blueprintSymbol", "grades", "symbol"]
+        },
+        "workshopReadings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "blueprintSymbol": { "type": "string" },
+              "grades": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "1": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "damage": { "type": "string" },
+                      "heatEfficiency": { "type": "string" },
+                      "integrity": { "type": "string" },
+                      "mass": { "type": "string" },
+                      "powerCapacity": { "type": "string" },
+                      "rateOfFire": { "type": "string" },
+                      "reloadTime": { "type": "string" },
+                      "shotSpeed": { "type": "string" },
+                      "thermalLoad": { "type": "string" }
+                    }
+                  },
+                  "2": { "$ref": "#/definitions/shared4d6c3b65f39f" },
+                  "3": { "$ref": "#/definitions/shared4d6c3b65f39f" },
+                  "4": { "$ref": "#/definitions/shared4d6c3b65f39f" },
+                  "5": { "$ref": "#/definitions/shared4d6c3b65f39f" }
+                },
+                "required": ["1"]
+              },
+              "hull": { "type": "string" },
+              "slot": { "type": "string" },
+              "symbol": { "type": "string" }
+            },
+            "required": ["blueprintSymbol", "grades", "hull", "slot", "symbol"]
+          }
         }
       },
       "required": [
@@ -8874,7 +8902,8 @@
         "records",
         "resolved",
         "sameBlueprintTwice",
-        "sameTripleDifferentGrade"
+        "sameTripleDifferentGrade",
+        "workshopReadings"
       ]
     },
     "shipsShips": {
@@ -8948,6 +8977,10 @@
               "items": { "type": "string" }
             },
             "LakonMiner": { "type": "array", "items": { "type": "string" } },
+            "MediumSmuggler01": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
             "MediumTransport01": {
               "type": "array",
               "items": { "type": "string" }
@@ -8970,6 +9003,7 @@
             "Federation_Dropship",
             "Independant_Trader",
             "LakonMiner",
+            "MediumSmuggler01",
             "MediumTransport01",
             "PantherMkII",
             "Type7",
@@ -8990,7 +9024,7 @@
               "alsoTakes": { "type": "string" },
               "rejects": { "type": "array", "items": { "type": "string" } },
               "restriction": {
-                "anyOf": [{ "type": "string" }, { "type": "null" }]
+                "anyOf": [{ "type": "null" }, { "type": "string" }]
               },
               "ship": { "type": "string" },
               "slot": { "type": "string" }
@@ -10970,6 +11004,24 @@
       },
       "required": ["regeneration", "resistances", "strength"]
     },
+    "shared4d6c3b65f39f": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "damage": { "type": "string" },
+        "rateOfFire": { "type": "string" },
+        "reloadTime": { "type": "string" },
+        "shotSpeed": { "type": "string" },
+        "thermalLoad": { "type": "string" }
+      },
+      "required": [
+        "damage",
+        "rateOfFire",
+        "reloadTime",
+        "shotSpeed",
+        "thermalLoad"
+      ]
+    },
     "shared4e11e78be2af": {
       "type": "object",
       "additionalProperties": false,
@@ -11069,6 +11121,16 @@
         "weaponsRecharge"
       ]
     },
+    "shared57ead4a5c60c": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "action": { "type": "string" },
+        "slot": { "type": "string" },
+        "sourceSymbol": { "type": "string" }
+      },
+      "required": ["action", "slot", "sourceSymbol"]
+    },
     "shared582e95d48378": {
       "type": "object",
       "additionalProperties": false,
@@ -11097,6 +11159,16 @@
         "Rebuy": { "type": "integer" }
       },
       "required": ["HullValue", "ModulesValue", "Rebuy"]
+    },
+    "shared5e9a700f9835": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "code": { "type": "string" },
+        "constraint": { "type": "string" },
+        "params": { "$ref": "#/definitions/shared0eab9521b1c6" }
+      },
+      "required": ["code", "constraint", "params"]
     },
     "shared618ef765a35c": {
       "type": "object",
@@ -11155,6 +11227,17 @@
         "thrusters",
         "yaw"
       ]
+    },
+    "shared6c48e1a1a9d0": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "expected": { "$ref": "#/definitions/shared5e9a700f9835" },
+        "module": { "type": "string" },
+        "ship": { "type": "string" },
+        "slot": { "type": "string" }
+      },
+      "required": ["expected", "module", "ship", "slot"]
     },
     "shared6db063975be3": {
       "type": "object",
@@ -11672,6 +11755,10 @@
     "sharede953dd8e8f23": {
       "type": "array",
       "items": { "$ref": "#/definitions/shared806e2e6c79d6" }
+    },
+    "sharede963192e053d": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/shared57ead4a5c60c" }
     },
     "sharedeb9ffe121aa9": {
       "type": "object",

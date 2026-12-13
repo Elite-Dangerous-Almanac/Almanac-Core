@@ -91,7 +91,9 @@ public enum ShipSize
 /// <param name="Utility">Number of tiny utility mounts.</param>
 /// <param name="Optional">
 /// Optional-internal mounts, largest first. A mount carries a name only where the game's
-/// slot key is not what the numbering rules produce.
+/// slot key is not what the numbering rules produce. A mount carries
+/// <see cref="OptionalSlotSpec.AlsoTakes"/> when it takes every ordinary optional module and
+/// also a module reserved for a restricted mount.
 /// </param>
 public sealed record Ship(
     string Symbol,

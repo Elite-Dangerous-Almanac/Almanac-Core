@@ -8,11 +8,13 @@ Referred to throughout by source name; the pin is here, once.
 | ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
 | EDCD FDevIDs — `shipyard.csv`, `outfitting.csv`                                                 | no immutable revision recorded                                                                                                                                              | 2026-07-24 UTC |
 | EDCD FDevIDs — Anaconda Mk II revision                                                          | commit `1498b21378955b459c055022014c9d4caa738faf`; `shipyard.csv` SHA-256 `c7c12f88aac59c9f43eb9ea67697c91d6c1917d064940b37268e2b70cbcbb4bc`, `outfitting.csv` SHA-256 `6648f1554f11c2849382861f8110dea7907d00ccd96d6fc2471573d6068dfc64` | 2026-11-17 UTC |
+| EDCD FDevIDs — Copperhead revision | commit `87e3d7922bf335ac20006fa4c30717937a359033`; `shipyard.csv` SHA-256 `e4d8c3a0dc3f7187c42e3be8eb5c11053973521d2d119810234418705359113c`, `outfitting.csv` SHA-256 `3eb7f2c0e9c72080f29816fa0fc6a3cb63274b9913b5b95aa229961a52d8f609` | 2026-12-13 UTC |
 | EDCD/coriolis-data — `ships/*.json`, `modules/**`, `modifications/*`                            | commit `0db9234b5b9ce8c939ea84133d7ce336eea88e27`                                                                                                                           | 2026-07-24 UTC |
 | coriolis-data `modifications/modules.json`                                                      | SHA-256 `09b6427c86bc3cfb578a246f7c6be1791429bb67009b7adaa7909e30aadc160f` — read from the branch tip, so pinned by digest                                                  | 2026-08-05 UTC |
 | EDSY `eddb.js` — baseline                                                                       | commit `cd68edfba665719958ce038b6e5d9eb02d0d2b02`, SHA-256 `967834d65a75ab1dea4bbaa7e1d6674cbe4083dca03f770d058497e9f7693071`, internal `db 20260428` / `version 423039901` | 2026-08-02 UTC |
 | EDSY `eddb.js` — Vessel Hangar variants                                                         | commit `510468167e0ef3b895e39391a8c56b5cdd5c3282`, SHA-256 `0574db06f796cdf7dfbe20a5f89f8a378e692873ae49133e9b49557fe8d8cba3`                                               | 2026-08-09 UTC |
 | EDSY `eddb.js` — 2026-10-21 snapshot                                                            | commit `ea787cf805f2c38f72c8d5f168fa1063341ebd9a`, SHA-256 `071f3c63bab630b0db33e7d77061c1dcd7c0d06426c507ab52bf87e9a1c99da2`, internal `version 424029901`                 | 2026-10-21 UTC |
+| EDSY `eddb.js` — 2026-12-11 snapshot | commit `9b93daf98cd4aadd5b595ecf55e283e7d9fdbf4b`, SHA-256 `f13677687a8a0449a845f72a76e17bdacc6a7ee4b45e525374d82afe920d9dd2`, internal `db 20261210` / `version 425009902` | 2026-12-13 UTC |
 | EDSY `edsy.js`                                                                                  | SHA-256 `a40e9bbe65d482a029527d6dc2abdbd1819672e5a5d4a3a4d88ea411f02575f5` — read from the branch tip, so pinned by digest                                                  | 2026-08-06 UTC |
 | Odyssey Materials Helper CAPI fixture `application/src/test/resources/parser/capifc/test9.json` | commit `2c652a2349b754f1dde1a58b6daaac5a04e421a6`                                                                                                                           | 2026-08-09 UTC |
 | EDCD/Coriolis — the application, for its formulas                                               | commit `68c042ca6e3db62372cbbb2077cf972345511712`                                                                                                                           | 2026-08-01 UTC |
@@ -25,10 +27,11 @@ Referred to throughout by source name; the pin is here, once.
 | Elite Dangerous Anaconda Mk II observation                                                      | direct in-game observation of the Anaconda Mk II: stats, slot layout, armour, the Mk II Cargo Rack, names, default fit and gunsights                                        | 2026-10-21 UTC |
 | Elite Dangerous Large Planetary Vehicle Hangar readings                                         | observation of the hangars before their release, plus outfitting and journal `ModuleBuy` readings at a 10% and 2.5% discount                                                | 2026-09-02 UTC |
 | Elite Dangerous in-game Mk II outfitting check                                                  | no game version recorded; direct in-game observation of where outfitting offers the Mining Volley Repeater and the Mk II SCO frame shift drive                              | 2026-10-22 UTC |
+| Elite Dangerous Copperhead observation | game update of 2026-12-08; direct in-game observation and installed game files: the Copperhead, its armour, starter loadout and gunsights, the update's modules and Mercenary articles, and the unfittable Kill Warrant Scanners; workshop readings 2026-12-11 UTC | 2026-12-11 UTC |
 
 Every `eddb.js` derivation uses the baseline snapshot unless its catalogue note or its
-entry in this file names another snapshot: the Vessel Hangar snapshot or the 2026-10-21
-snapshot.
+entry in this file names another snapshot: the Vessel Hangar snapshot, the 2026-10-21
+snapshot or the 2026-12-11 snapshot.
 
 **Some values come from no registry at all** — readings taken from the live game's own
 outfitting, module and engineering panels, and captures contributed by the repository
@@ -141,10 +144,11 @@ identity from FDevIDs, stats and slots from coriolis-data, joined on `symbol`.
   EDSY `eddb.js` `ship[…].heatdismax` from the baseline snapshot, joined by
   case-insensitive `fdname` / `symbol`. A complete maintainer-supplied thermal audit
   from Elite Dangerous `4.4.0.3`, recorded 2026-08-14 UTC, governs every value except the
-  Type-7 Transporter's and the Anaconda Mk II's, and supplies the corrections and
-  omissions listed above. The Type-7's `34.8` and the Anaconda Mk II's `68.55` are
-  measured in game during the hull observations above, as the audit's values are.
-  Every other value agrees with EDSY exactly.
+  Type-7 Transporter's, the Anaconda Mk II's and the Copperhead's, and supplies the
+  corrections and omissions listed above. The Type-7's `34.8`, the Anaconda Mk II's
+  `68.55` and the Copperhead's `52.05` are measured in game during the hull observations
+  above, as the audit's values are. EDSY's 2026-12-11 snapshot gives the Copperhead
+  `52.2`; the in-game value governs. Every other value agrees with EDSY exactly.
   Each value is the load in thermal-load units per second shed at heat level 1. The
   stored catalogue range is Hauler `16.2` through Cutter `72.58`.
 
@@ -186,6 +190,8 @@ identity from FDevIDs, stats and slots from coriolis-data, joined on `symbol`.
 - **Anaconda Mk II:** its offsets come from the Anaconda Mk II observation, pinned above,
   and follow the same derivation and precision rule. The counts above describe the
   observation of the other hulls.
+- **Copperhead:** its offsets come from the Copperhead observation, pinned above, and
+  follow the same derivation and precision rule.
 - **Manual corrections:** none. Every hull and every hardpoint slot key joins
   one-to-one without correction.
 
@@ -193,7 +199,7 @@ identity from FDevIDs, stats and slots from coriolis-data, joined on `symbol`.
 
 - **File:** `default-loadouts.jsonc` (every hull's stock modules).
 - **Primary source:** EDSY `eddb.js` `ship[*].stock`, from the baseline pinned snapshot,
-  except the Anaconda Mk II and the Imperial Clipper fuel tank (below).
+  except the Anaconda Mk II, the Copperhead and the Imperial Clipper fuel tank (below).
   It carries every current hull, including the Lynx Highliner absent from the pinned
   coriolis-data revision, and distinguishes current stock modules such as SCO frame
   shift drives, Supercruise Assist and Advanced Docking Computer.
@@ -222,6 +228,14 @@ identity from FDevIDs, stats and slots from coriolis-data, joined on `symbol`.
   2026-10-21 snapshot gives the same fit and supplies the two values the observation
   does not: the size-4 rack sits in `Slot04_Size5`, and the fuel tank is
   `Int_FuelTank_Size6_Class3`.
+- **Copperhead:** the baseline snapshot has no record for the hull. Its stock fit is
+  EDSY's 2026-12-11 snapshot: the shipyard fit, with ordinary cargo racks in
+  `Slot02_Size6`, `Slot03_Size5`, `Slot04_Size5` and `Slot08_Size4`. The sum of the
+  fit's module prices equals the hull's `retailCost` minus its `hullCost` exactly.
+  - **Rejected alternative:** the starter loadout compiled into the game
+    (`mediumsmuggler01_starter`, in the Copperhead observation) has the same core,
+    weapons, shield generator and assists, but no cargo racks. Its price does not
+    reproduce EDSY's retail price, so it is not stored.
 - **Source disagreement:** coriolis-data's `defaults` arrays are not used as the primary
   source. They stop at 47 hulls, omit several current stock assists, and predate some SCO
   stock fits. They corroborate the older core, weapon and internal identities where both
@@ -287,10 +301,12 @@ spelling. `fixtures/ships/slef-inara-lynx-highliner.jsonc` settles it: its `pass
 exactly as the stored names give them. The Lynx's `Slot02_Size5` follows the three cabin
 mounts in the same capture.
 
-### `alsoTakes` — an unrestricted hardpoint that also takes a reserved module
+### `alsoTakes` — an unrestricted mount that also takes a reserved module
 
-One value, `mining`, on the Anaconda Mk II's `LargeHardpoint3` and `LargeHardpoint4`
-alone. Each mount takes every weapon, like any unrestricted hardpoint, and also the
+Two values. `mining` is on the Anaconda Mk II's `LargeHardpoint3` and `LargeHardpoint4`
+alone; `cargo` is on the Copperhead's `Slot02_Size6` and `Slot03_Size5` alone.
+
+Each of the two hardpoints takes every weapon, like any unrestricted hardpoint, and also the
 Mining Volley Repeater (`Hpt_MiningToolV2_Fixed_Large`), whose `restrictedToSlot` is
 `mining`. The repeater fits no other Mk II hardpoint.
 
@@ -302,6 +318,14 @@ Mining Volley Repeater (`Hpt_MiningToolV2_Fixed_Large`), whose `restrictedToSlot
   `mining` on the two mounts is wrong too, because it refuses every weapon there.
 - **Source disagreement:** EDSY's 2026-10-21 snapshot reserves the repeater to the Mk II
   as well, but offers it on one large hardpoint only. The in-game check wins.
+
+The Copperhead's two optional mounts take every optional module, like any unrestricted
+optional mount, and also the Mk II Cargo Racks, whose `restrictedToSlot` is `cargo`.
+
+- **Source:** the Copperhead observation, pinned above, names the two mounts. EDSY's
+  2026-12-11 snapshot reserves the size-5 and size-6 Mk II racks to the Copperhead.
+- **Rejected alternative:** a `restriction` of `cargo` on the two mounts refuses the
+  ordinary modules there, and the stock fit puts an ordinary rack in each.
 
 ### `name` — the journal's own key for a mount
 
@@ -443,6 +467,16 @@ cosmetic slots are outside the hull layout.
   rotation rates, armour, hardness and reserve fuel. The engineered capture
   `fixtures/ships/journal-anaconda-mk-ii-kingslayer.jsonc` reproduces the stored hull mass
   through its unladen mass (`module-stats.jsonc` `capturedBaseStats`).
+- **Copperhead (`MediumSmuggler01`) — from the Copperhead observation pinned above:**
+  the baseline registries do not carry the hull. The observation gives every stat, the
+  slot layout and the manufacturer, Faulcon DeLacy, named in the installed ship
+  description. Its `Slot02_Size6` and `Slot03_Size5` also take the Mk II Cargo Racks
+  (§`alsoTakes`). Every slot key is one the numbering rules derive, so no mount carries
+  a `name`. The FDevIDs Copperhead revision, pinned above, supplies the `entitlement`
+  `ELITE_V_MEDIUM_SMUGGLER_01` and agrees with the observed symbol and name. EDSY's
+  2026-12-11 snapshot, pinned above, supplies `hullCost` and `retailCost`. It agrees
+  with every stat it carries except `heatDissipation` (§Ships). No journal capture of a
+  Copperhead is in the build corpus (#127).
 
 ## Modules (outfitting)
 
@@ -808,8 +842,11 @@ release, and no released module panel has been read for them (#108). The size-6 
 stats come from the Anaconda Mk II observation, pinned above. Numeric verification covers the
 non-armour modules; the ship-specific armour modules' class, mass, hull boost and
 resistances retain their registry provenance rather than being described as
-game-verified. The Anaconda Mk II armour is the exception: its values come from the
-Anaconda Mk II observation, pinned above.
+game-verified. The Anaconda Mk II and Copperhead armour are the exception: their values
+come from the Anaconda Mk II and the Copperhead observations, pinned above. The modules
+the Copperhead observation supplies (the size-5 Mk II Cargo Rack, the Manifest Scan
+Neutraliser, the Scanner Scrambler and the Emissions Sink Stabiliser) are outside the
+module-panel audit too.
 
 Every numeric field available through in-game verification was compared, and the
 comparison reached every record carrying the field, apart from the sets named above,
@@ -1037,7 +1074,9 @@ the Lynx Highliner, which has no coriolis entry.
 Ship-specific **armour** is priced from each hull's `bulkheads` upstream, joined on hull
 and bulkhead name because those records carry no symbol upstream.
 The Anaconda Mk II, its armour and the size-6 Mk II Cargo Rack are priced from EDSY's
-2026-10-21 snapshot, which carries each by symbol.
+2026-10-21 snapshot, which carries each by symbol. The Copperhead, its armour and the
+modules of the 2026-12-08 update are priced from EDSY's 2026-12-11 snapshot in the same
+way.
 
 - **Every hull is priced, and nearly every module.** The ones without a price are the
   grant/starter `*_free` variants, the two unsold Corrosion Resistant Cargo Racks
@@ -1255,6 +1294,11 @@ and size-6 racks): here the discount is stated rather than solved for.
   entitlement. The FDevIDs Anaconda Mk II revision, pinned above, supplies their
   `entitlement` `ELITE_V_ANACONDA_MKII` and agrees with the observed symbols, names,
   classes and ratings.
+  The Copperhead's options (`MediumSmuggler01_Armour_*`) take their identity, ratings,
+  masses, hull boosts and resistances from the Copperhead observation, pinned above.
+  They match the Python's field for field. The FDevIDs Copperhead revision, pinned
+  above, supplies their `entitlement` `ELITE_V_MEDIUM_SMUGGLER_01`, and EDSY's
+  2026-12-11 snapshot supplies their prices.
 - **Deliberate stat fields:**
   - **`restrictedToShips`** carries the hull symbol(s) a non-armour module is limited
     to (coriolis's `ship` field: the MkII Gravity Optimised thrusters → `Explorer_NX`,
@@ -1264,7 +1308,11 @@ and size-6 racks): here the discount is stated rather than solved for.
     in-game check under §`alsoTakes`), plus the Mk II Cargo Racks
     → `["PantherMkII", "AnacondaMkII"]` (EDSY's 2026-10-21 snapshot marks all three
     `reserved:{63:1,18:1}`, ship 63 being the Panther Clipper Mk II and ship 18 the
-    Anaconda Mk II, and coriolis-data describes them as a "Panther Clipper storage rack")
+    Anaconda Mk II, and coriolis-data describes them as a "Panther Clipper storage rack").
+    The size-5 and size-6 racks add `MediumSmuggler01`: EDSY's 2026-12-11 snapshot adds
+    ship 19, the Copperhead, to their `reserved` set. The Manifest Scan Neutraliser and
+    the Emissions Sink Stabiliser → `["MediumSmuggler01"]`, from the Copperhead
+    observation; EDSY's 2026-12-11 snapshot reserves the neutraliser to ship 19 too
     and the Mk II Vessel Hangars → `["Explorer_NX", "PantherMkII", "LakonMiner",
     "AnacondaMkII"]` (the baseline snapshot has no record for the Mk II bays, so the first
     three rest on Frontier's update notes and Inara; the Anaconda Mk II comes from EDSY's
@@ -1306,7 +1354,9 @@ and size-6 racks): here the discount is stated rather than solved for.
     share one group), fuel scoops, refineries, frame-shift-drive interdictors, Guardian
     FSD boosters, vessel hangars, docking computers, supercruise assist, multi-limpet
     controllers, the two scanner families, experimental module stabilisers, and the five
-    one-per-ship utility families. EDSY sets every one of those limits to `1`. EDSY's
+    one-per-ship utility families. EDSY sets every one of those limits to `1`. The
+    modules of the 2026-12-08 update carry none, because no in-game check confirms
+    EDSY's grouping of them (#130). EDSY's
     three legacy discovery scanners are absent because they
     are not current outfitting records; `Int_SupercruiseAssist` matches EDSY's
     `Int_SuperCruiseAssist` case-insensitively, as Frontier symbols are matched elsewhere.
@@ -1342,6 +1392,22 @@ and size-6 racks): here the discount is stated rather than solved for.
 ### Records sourced outside the baseline registries
 
 Records that the baseline coriolis-data and FDevIDs revisions do not carry:
+
+- **The modules of the 2026-12-08 update.** The Copperhead observation, pinned above,
+  supplies the identity, name, class, rating, mass, integrity, power draw, boot time and
+  ship restriction of each. EDSY's 2026-12-11 snapshot supplies each price, and the
+  FDevIDs Copperhead revision agrees with each symbol and name.
+  - `Hpt_ManifestScanNeutraliser`, **Manifest Scan Neutraliser**, and
+    `Int_SilentRunning_MkII_Size2_Class3`, **Emissions Sink Stabiliser**: Copperhead
+    only.
+  - `Hpt_ScanJammer`, **Scanner Scrambler**: any utility mount on any hull.
+  - `Int_LargeCargoRack_Size5_Class1`, the size-5 **Mk II Cargo Rack**: 48 t, zero mass.
+    Its restrictions follow the other Mk II Cargo Racks (§"Deliberate stat fields"). The
+    observation shows no integrity, power draw or boot time, so the record has none.
+  - These modules are outside in-game module-panel verification, which the
+    `registryOnlyIdentities` count in `fixtures/ships/module-stats.jsonc` pins.
+  - The active effects (the neutraliser's capacitor drain, the stabiliser's speed and
+    shield penalties, the scrambler's scan-time multiplier) are not carried (#132).
 
 - **Large Planetary Vehicle Hangars — nine records read before release.** They split into
   a line whose identity is observed and a line whose identity a journal supplies:
@@ -1564,6 +1630,19 @@ Records that the baseline coriolis-data and FDevIDs revisions do not carry:
     Anaconda Mk II revision, pinned above, lists them. §"Records sourced outside the
     baseline registries" says which of their values are observed and which come from a
     journal.
+  - **The FSD Destabiliser Mine Launchers are not stored.** FDevIDs lists
+    `Hpt_FSDDestabiliserMineLauncher_Fixed_{Small,Medium,Large}`, but the installed game
+    has text for them and no compiled module record, so no stat is known (#131).
+- **The Kill Warrant Scanners are stored with `unfittable: true`.** The Copperhead
+  observation, pinned above, records that the 2026-12-08 update removed the mount
+  eligibility of every `Hpt_CrimeScanner_*` record, so outfitting fits them to no mount.
+  The records stay, because a journal or a saved build can still name them.
+  `ShipLoadout` refuses them in the editor, and an import removes them with an
+  `unfittable` outcome.
+  - **Rejected alternative:** deleting the records makes an import of an older build
+    report an unknown module, and drops the stats an older journal needs.
+  - **Source disagreement:** EDSY's 2026-12-11 snapshot still lists the scanners as
+    ordinary utility modules. The installed game wins.
 
 ## Engineering (blueprints and experimental effects)
 
@@ -1761,6 +1840,16 @@ up straight through with no disambiguation at all. Both paths are evidence that
     34, 37, 40 and 44 t on the size-5 rack, and 69, 75, 80 and 88 t on the size-6 rack.
     Each stored multiplier is the exact fraction that gives the observed capacity from the
     stock 32 t and 64 t racks. The grade-1 values are the `pre-engineered.jsonc` rows.
+  - **The Copperhead observation supplies the recipes of the 2026-12-08 Mercenary
+    articles.** `PlasmaAccelerator_Rapid` stores grades 2–5 from the workshop readings
+    taken 2026-12-11 UTC. Each grade stores one value (minimum equals maximum): the
+    reading of a fully rolled grade, as a fraction of the stock value. The readings are
+    rounded, so each fraction holds the displayed figure to its last decimal, and
+    `fixtures/ships/pre-engineered.jsonc` `workshopReadings` pins that.
+    `PowerPlant_HeatEfficientS5C5` and `PowerPlant_HeatEfficientS6C5` store no grade
+    (`grades: {}`): only the bought grade-1 article was read (#129). The Rapid Plasma
+    recipe has no known material or Merc-Coin cost (#128). `fixtures/ships/engineering.jsonc`
+    `unpricedRecipes` lists every recipe with grades and no cost.
     The game offers no grade 5 on these recipes, because a grade-5 rack is legacy engineering.
     No legacy grade-5 figures are stored (#102).
   - **The two Lockdown recipes have different Merc-Coin costs.** The medium recipe costs
@@ -2320,6 +2409,12 @@ base module's name: the Mining Laser and the size-5 Frame Shift Drive.
       Mercenary hardpoints keep the experimental state supplied by the shop. An engineer
       cannot add, remove or replace their effect. Direct observation acquired 2026-09-14 UTC
       supplies this rule.
+    - **The articles of the 2026-12-08 update come from the Copperhead observation.**
+      The Rapid Plasma Accelerator (`Hpt_PlasmaAccelerator_Fixed_Large`, 850 MC) and the
+      Heat Efficient Power Plants (`Int_Powerplant_Size{5,6}_Class5`, 300 MC each) store
+      the grade-1 change the workshop shows. The names come from the installed game text
+      and the prices from Inara. The installed text also names a size-4 Heat Efficient
+      recipe, but the game sells no size-4 article, so none is stored.
     - **The large Double Screaming Fragment Cannon uses its exact observed firing rate.**
       Its grade-1 rate is 2.166787 shots per second. The fixed transformation stores the
       multiplier that reproduces this rate from the stock firing cycle.

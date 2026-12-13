@@ -6,6 +6,9 @@ public enum LoadoutImportAction
     /// <summary>An article no catalogue resolves was removed, no stock replacement applying.</summary>
     Emptied,
 
+    /// <summary>An article the game fits to no mount was removed.</summary>
+    Unfittable,
+
     /// <summary>The hull's stock article was installed in a mount an import keeps filled.</summary>
     Defaulted,
 
@@ -21,7 +24,8 @@ public enum LoadoutImportAction
 
 /// <summary>One change an import made while reading a capture against the catalogues.</summary>
 /// <remarks>
-/// A removable mount is emptied of an article the catalogue cannot resolve, while armour, a
+/// A removable mount is emptied of an article the catalogue cannot resolve, and loses an
+/// article the game fits to no mount (<see cref="OutfittingModule.Unfittable"/>), while armour, a
 /// core internal, the cargo hatch and the planetary approach suite take the hull's stock
 /// article whenever the source left none they can hold. The three engineering outcomes report
 /// how a stated recipe was read.
@@ -46,6 +50,15 @@ public abstract record LoadoutImportOutcome
 /// <param name="SourceSymbol">The unresolved module identity the source named.</param>
 public sealed record ModuleEmptied(string Slot, string SourceSymbol)
     : LoadoutImportOutcome(LoadoutImportAction.Emptied, Slot);
+
+/// <summary>
+/// A module the catalogue resolves, but that the game fits to no mount, was removed. The Kill
+/// Warrant Scanners are the example.
+/// </summary>
+/// <param name="Slot">The mount key, in the imported build's own spelling.</param>
+/// <param name="SourceSymbol">The unfittable module identity the source named.</param>
+public sealed record ModuleUnfittable(string Slot, string SourceSymbol)
+    : LoadoutImportOutcome(LoadoutImportAction.Unfittable, Slot);
 
 /// <summary>The hull's stock article was installed in a mount an import keeps filled.</summary>
 /// <param name="Slot">The mount key, in the normalized build's own spelling.</param>

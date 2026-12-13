@@ -136,6 +136,21 @@ public class ShipLoadoutEditingTests
     }
 
     [Fact]
+    public void NoMountTakesAModuleTheGameFitsToNoMount()
+    {
+        EditorErrorCaseFixture expected = Fixture.EditorErrors.UnfittableModule;
+        ShipLoadout build = ShipLoadout.Empty(expected.Ship);
+
+        LoadoutEditException refusal = Assert.Throws<LoadoutEditException>(
+            () => build.SetModule(expected.Slot, Article(expected.Module)));
+
+        AssertRefusal(refusal, expected.Expected);
+        Assert.DoesNotContain(
+            build.ModulesForSlot(expected.Slot),
+            module => module.Symbol == expected.Module);
+    }
+
+    [Fact]
     public void AHullTakesNoOtherHullsArmour()
     {
         EditorErrorCaseFixture expected = Fixture.EditorErrors.WrongHullArmour;

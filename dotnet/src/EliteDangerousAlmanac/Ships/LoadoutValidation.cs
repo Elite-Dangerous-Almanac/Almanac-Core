@@ -66,8 +66,10 @@ public enum ThrusterLoad
 
 /// <summary>Why one module does not fit one mount.</summary>
 /// <remarks>
-/// <see cref="BuiltInHullModule"/> is the one constraint that does not depend on the mount:
-/// the cargo hatch comes with the hull and goes in no mount an editor can set.
+/// <see cref="BuiltInHullModule"/> and <see cref="Unfittable"/> are the two constraints that do
+/// not depend on the mount. The cargo hatch comes with the hull and goes in no mount an editor
+/// can set. An unfittable module (<see cref="OutfittingModule.Unfittable"/>) is one the game
+/// fits to no mount.
 /// </remarks>
 public enum ModuleFitConstraint
 {
@@ -76,6 +78,9 @@ public enum ModuleFitConstraint
 
     /// <summary>The article is part of the hull rather than an outfitting module.</summary>
     BuiltInHullModule,
+
+    /// <summary>The game fits the module to no mount.</summary>
+    Unfittable,
 
     /// <summary>The armour mount takes a ship armour module and nothing else.</summary>
     ArmourRequired,

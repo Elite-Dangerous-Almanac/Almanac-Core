@@ -305,6 +305,17 @@ test('shared diagnostic cases expose stable localization keys', () => {
         hullModule.kept.importOutcomes,
     );
 
+    // A captured build may hold a module the game no longer fits to any mount. Import
+    // removes it, reports it, and leaves a valid build.
+    const unfittableImport = fixture.diagnostics.unfittableModuleLoadout;
+    const unfittableBuild = ShipLoadout.fromLoadout(unfittableImport.input);
+    assert.equal(unfittableBuild.fittedModuleAt(unfittableImport.importOutcomes[0]!.slot), null);
+    assert.deepEqual(
+        unfittableBuild.importOutcomes.filter((outcome) => outcome.action === 'unfittable'),
+        unfittableImport.importOutcomes,
+    );
+    assert.equal(unfittableBuild.validation().valid, true);
+
     // The same article under a hull family's own symbol is catalogued nowhere, so it
     // reaches the rule for unresolvable symbols instead and the mount is emptied. The
     // hull's own hatch mount keeps it either way.
@@ -400,6 +411,27 @@ test('shared editor failures expose stable codes and localization params', () =>
             ),
         ),
         builtInHull.expected,
+    );
+
+    // The game fits a Kill Warrant Scanner to no mount, so the editor refuses it on any
+    // hull and no outfitting list offers it.
+    const unfittable = fixture.editorErrors.unfittableModule;
+    assert.deepEqual(
+        project(
+            capture(() =>
+                ShipLoadout.empty(unfittable.ship).setModule(
+                    unfittable.slot,
+                    getModuleBySymbol(unfittable.module)!,
+                ),
+            ),
+        ),
+        unfittable.expected,
+    );
+    assert.equal(
+        ShipLoadout.empty(unfittable.ship)
+            .modulesForSlot(unfittable.slot)
+            .some((module) => module.symbol === unfittable.module),
+        false,
     );
 
     const wrongArmour = fixture.editorErrors.wrongHullArmour;

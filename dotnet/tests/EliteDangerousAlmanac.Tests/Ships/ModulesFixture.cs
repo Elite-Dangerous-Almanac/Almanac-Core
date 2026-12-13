@@ -69,6 +69,9 @@ internal sealed class ModuleFixtureRecord
     public List<string>? RestrictedToShips { get; set; }
 
     public string? RestrictedToSlot { get; set; }
+
+    /// <summary>Whether the game fits the module to no mount.</summary>
+    public bool Unfittable { get; set; }
 }
 
 /// <summary>The bulkheads one hull offers.</summary>

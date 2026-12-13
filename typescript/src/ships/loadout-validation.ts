@@ -52,12 +52,14 @@ export type ThrusterLoad = 'dry' | 'unladen' | 'laden';
 /**
  * Stable machine-readable constraint behind an `incompatibleModule` issue.
  *
- * `builtInHullModule` is the only one that does not depend on the mount: the cargo hatch
- * comes with the hull and goes in no mount an editor can set.
+ * `builtInHullModule` and `unfittable` are the two that do not depend on the mount. The
+ * cargo hatch comes with the hull and goes in no mount an editor can set. An `unfittable`
+ * module (`OutfittingModule.unfittable`) is one the game fits to no mount.
  */
 export type ModuleFitConstraint =
     | 'immutableSlot'
     | 'builtInHullModule'
+    | 'unfittable'
     | 'armourRequired'
     | 'wrongHullArmour'
     | 'restrictedHull'

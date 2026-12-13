@@ -119,6 +119,20 @@ namespace EliteDangerousAlmanac.Ships;
 /// fitted article exposes an empty engineering menu and refuses both blueprints and
 /// experimental effects.
 /// </param>
+/// <param name="Unfittable">
+/// <see langword="true"/> when the game fits this module to no mount. The Kill Warrant
+/// Scanners carry it: the game removed their mount eligibility, so no ship can fit one. The
+/// records stay in the catalogues, so a build captured before that change still resolves every
+/// symbol. A loadout import removes the module and reports a <see cref="ModuleUnfittable"/>
+/// outcome; <see cref="ShipLoadout.SetModule"/> refuses it with
+/// <see cref="ModuleFitConstraint.Unfittable"/>, and <see cref="ShipLoadout.ModulesForSlot"/>
+/// does not list it.
+/// </param>
+/// <example>
+/// <code>
+/// ModuleCatalogue.FindBySymbol("Hpt_CrimeScanner_Size0_Class5")!.Unfittable; // -> true
+/// </code>
+/// </example>
 public sealed record OutfittingModule(
     string Symbol,
     ModuleCategory Category,
@@ -146,4 +160,5 @@ public sealed record OutfittingModule(
     bool SupercruiseOvercharge = false,
     bool GuardianZoneResistance = false,
     bool AlwaysPowered = false,
-    bool EngineeringLocked = false);
+    bool EngineeringLocked = false,
+    bool Unfittable = false);
