@@ -652,6 +652,49 @@
     ]
   },
   {
+    "symbol": "Hpt_PlasmaAccelerator_Fixed_Large",
+    "name": "Rapid Plasma Accelerator",
+    "blueprintSymbol": "PlasmaAccelerator_Rapid",
+    "grade": 1,
+    "acquisition": "mercenary",
+    "mercCoinCost": 850,
+    "modifiers": [
+      { "label": "Damage", "method": "multiplicative", "value": -0.05 },
+      { "label": "RateOfFire", "method": "multiplicative", "value": 0.052632 },
+      { "label": "ReloadTime", "method": "multiplicative", "value": -0.05 },
+      { "label": "ShotSpeed", "method": "multiplicative", "value": 0.101928 },
+      { "label": "ThermalLoad", "method": "multiplicative", "value": 0.01 }
+    ]
+  },
+  {
+    "symbol": "Int_Powerplant_Size5_Class5",
+    "name": "Heat Efficient Power Plant",
+    "blueprintSymbol": "PowerPlant_HeatEfficientS5C5",
+    "grade": 1,
+    "acquisition": "mercenary",
+    "mercCoinCost": 300,
+    "modifiers": [
+      { "label": "HeatEfficiency", "method": "multiplicative", "value": -0.1875 },
+      { "label": "Integrity", "method": "multiplicative", "value": -0.0625 },
+      { "label": "Mass", "method": "multiplicative", "value": -0.05 },
+      { "label": "PowerCapacity", "method": "multiplicative", "value": -0.0375 }
+    ]
+  },
+  {
+    "symbol": "Int_Powerplant_Size6_Class5",
+    "name": "Heat Efficient Power Plant",
+    "blueprintSymbol": "PowerPlant_HeatEfficientS6C5",
+    "grade": 1,
+    "acquisition": "mercenary",
+    "mercCoinCost": 300,
+    "modifiers": [
+      { "label": "HeatEfficiency", "method": "multiplicative", "value": -0.1875 },
+      { "label": "Integrity", "method": "multiplicative", "value": -0.0625 },
+      { "label": "Mass", "method": "multiplicative", "value": -0.05 },
+      { "label": "PowerCapacity", "method": "multiplicative", "value": -0.0375 }
+    ]
+  },
+  {
     "symbol": "Hpt_Mining_AbrBlstr_Fixed_Small",
     "name": "Abrasion Blaster",
     "blueprintSymbol": "Weapon_LongRange",

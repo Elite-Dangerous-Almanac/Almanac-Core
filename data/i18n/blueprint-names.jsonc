@@ -563,6 +563,13 @@
     "pt": "Distribuidor de energia com foco no suporte",
     "ru": "Вспомогательный распределитель питания"
   },
+  "PlasmaAccelerator_Rapid": {
+    "en": "Plasma Accelerator — Rapid",
+    "de": "Schneller Plasmabeschleuniger",
+    "es": "Acelerador de plasma rápido",
+    "fr": "Accélérateur à plasma rapide",
+    "pt": "Acelerador de Plasma Rápido"
+  },
   "PowerPlant_Armoured": {
     "en": "Armoured",
     "de": "Kraftwerkpanzerung",
@@ -610,6 +617,18 @@
     "fr": "Divers - protection",
     "pt": "Qualquer Protegido",
     "ru": "Защищенное прочее"
+  },
+  "PowerPlant_HeatEfficientS5C5": {
+    "en": "Power Plant — Heat efficient",
+    "de": "Wärmeeffizientes Kraftwerk",
+    "es": "Núcleo de energía eficiente de calor",
+    "fr": "Générateur de chaleur à haut rendement"
+  },
+  "PowerPlant_HeatEfficientS6C5": {
+    "en": "Power Plant — Heat efficient",
+    "de": "Wärmeeffizientes Kraftwerk",
+    "es": "Núcleo de energía eficiente de calor",
+    "fr": "Générateur de chaleur à haut rendement"
   },
   "PulseLaser_ThermalPlasmaConversion": {
     "en": "Plasma conversion",

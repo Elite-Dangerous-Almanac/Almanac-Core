@@ -182,6 +182,12 @@ public sealed partial class ShipLoadout
     /// figures are what the game reported, and outrank anything recomputed here.
     /// </para>
     /// <para>
+    /// A module the game fits to no mount (<see cref="OutfittingModule.Unfittable"/>) is
+    /// removed, and <see cref="ImportOutcomes"/> reports it as a <see cref="ModuleUnfittable"/>.
+    /// The Kill Warrant Scanners are the example: a build captured before the game removed
+    /// them still reads, without them.
+    /// </para>
+    /// <para>
     /// Normalization makes the captured figures untrustworthy, so they are dropped and
     /// recomputed from the fit that remains. A mount stocked from absence is the exception and
     /// every figure stands.

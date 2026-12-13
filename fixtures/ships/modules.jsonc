@@ -17,31 +17,31 @@
  */
 {
   "counts": {
-    "core": 522,
-    "internal": 494,
+    "core": 527,
+    "internal": 496,
     "hardpoint": 159,
-    "utility": 35,
-    "all": 1210
+    "utility": 37,
+    "all": 1219
   },
   "familyCounts": {
-    "core": 522,
-    "internal": 494,
+    "core": 527,
+    "internal": 496,
     "hardpoint": 159,
-    "utility": 35,
-    "all": 1210
+    "utility": 37,
+    "all": 1219
   },
   "familyGroupCounts": {
     "core": 8,
-    "internal": 32,
+    "internal": 33,
     "hardpoint": 25,
-    "utility": 12,
-    "all": 77
+    "utility": 14,
+    "all": 80
   },
   "families": [
     {
       "familyId": "cargoRacks",
       "category": "internal",
-      "count": 17,
+      "count": 18,
       "symbols": [
         "Int_CargoRack_Size1_Class1",
         "Int_CorrosionProofCargoRack_Size4_Class1",
@@ -77,7 +77,7 @@
   ],
   "exclusionGroupCount": 194,
   "slotCounts": {
-    "armour": 247,
+    "armour": 252,
     "powerPlant": 43,
     "thrusters": 40,
     "frameShiftDrive": 67,
@@ -85,7 +85,7 @@
     "powerDistributor": 49,
     "sensors": 41,
     "fuelTank": 9,
-    "none": 673
+    "none": 677
   },
   "records": [
     {
@@ -281,9 +281,63 @@
       "rating": "D",
       "restrictedToShips": [
         "PantherMkII",
-        "AnacondaMkII"
+        "AnacondaMkII",
+        "MediumSmuggler01"
       ],
       "restrictedToSlot": "cargo"
+    },
+    {
+      "symbol": "Int_LargeCargoRack_Size5_Class1",
+      "category": "internal",
+      "familyId": "cargoRacks",
+      "name": "Mk II Cargo Rack",
+      "class": 5,
+      "rating": "D",
+      "restrictedToShips": [
+        "PantherMkII",
+        "AnacondaMkII",
+        "MediumSmuggler01"
+      ],
+      "restrictedToSlot": "cargo"
+    },
+    {
+      "symbol": "Int_SilentRunning_MkII_Size2_Class3",
+      "category": "internal",
+      "familyId": "emissionsSinkStabilisers",
+      "name": "Emissions Sink Stabiliser",
+      "class": 2,
+      "rating": "F",
+      "restrictedToShips": [
+        "MediumSmuggler01"
+      ]
+    },
+    {
+      "symbol": "Hpt_ManifestScanNeutraliser",
+      "category": "utility",
+      "familyId": "manifestScanNeutralisers",
+      "name": "Manifest Scan Neutraliser",
+      "class": 0,
+      "rating": "E",
+      "restrictedToShips": [
+        "MediumSmuggler01"
+      ]
+    },
+    {
+      "symbol": "Hpt_CrimeScanner_Size0_Class5",
+      "category": "utility",
+      "familyId": "killWarrantScanners",
+      "name": "Kill Warrant Scanner",
+      "class": 0,
+      "rating": "A",
+      "unfittable": true
+    },
+    {
+      "symbol": "Hpt_ScanJammer",
+      "category": "utility",
+      "familyId": "scannerScramblers",
+      "name": "Scanner Scrambler",
+      "class": 0,
+      "rating": "F"
     },
     {
       "symbol": "Int_LargeCargoRack_Size8_class1",

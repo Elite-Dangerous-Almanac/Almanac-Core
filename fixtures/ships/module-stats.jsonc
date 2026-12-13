@@ -12,18 +12,18 @@
 {
   "countsNote": "Every module in every catalogue carries at least one stat, so these equal the catalogue sizes and assert that no record regresses to identity-only. No row holds only a lone `mass`: the free fuel tank, cargo rack and shield generator carry their capacities and resistances, filled by the same size/rating uniformity used for `Int_ShieldGenerator_Size1_Class4`. Zero masses are explicit, including the in-game value for `Int_DroneControl_ResourceSiphon`; its sized siblings retain their non-zero masses. The `spot` entries below pin the backfilled and corrected values.",
   "counts": {
-    "core": 522,
-    "internal": 494,
+    "core": 527,
+    "internal": 496,
     "hardpoint": 159,
-    "utility": 35,
-    "all": 1210
+    "utility": 37,
+    "all": 1219
   },
   "priceCounts": {
-    "core": 515,
-    "internal": 480,
+    "core": 520,
+    "internal": 482,
     "hardpoint": 159,
-    "utility": 35,
-    "all": 1189
+    "utility": 37,
+    "all": 1198
   },
   "prices": [
     {
@@ -93,7 +93,7 @@
   ],
   "withoutIntegrity": {
     "note": "The non-armour records that carry no integrity, pinned as a set. Not unknown values: no registry publishes an integrity for these families and the game's own module panel shows none, so the absence is the fact. The families are passenger cabins, hull and Guardian/meta-alloy reinforcement packages, fuel tanks, cargo racks, module stabilisers and planetary approach suites. The other records without integrity are ship armour, a different shape, and are excluded by their 'ship' field. If a source ever supplies one of these, or a new record joins a family, this list changes and the test says so.",
-    "count": 83,
+    "count": 84,
     "symbols": [
       "Int_FuelTank_Size1_Class3",
       "Int_FuelTank_Size2_Class3",
@@ -166,6 +166,7 @@
       "Int_PlanetApproachSuite_Advanced",
       "Int_ExpModuleStabiliser_Size3_Class3",
       "Int_ExpModuleStabiliser_Size5_Class3",
+      "Int_LargeCargoRack_Size5_Class1",
       "Int_LargeCargoRack_Size6_Class1",
       "Int_LargeCargoRack_Size7_Class1",
       "Int_LargeCargoRack_Size8_class1",
@@ -1044,18 +1045,18 @@
     ]
   },
   "inGameAudit": {
-    "catalogueIdentities": 1210,
-    "identityMatches": 1194,
-    "registryOnlyIdentities": 16,
+    "catalogueIdentities": 1219,
+    "identityMatches": 1199,
+    "registryOnlyIdentities": 20,
     "numericModulesVerified": 947,
-    "armourModulesOutsideNumericVerification": 247,
+    "armourModulesOutsideNumericVerification": 252,
     "verifiedRecords": 135,
     "verifiedFields": 299,
     "catalogueFieldCounts": {
-      "powerDraw": 841,
-      "bootTime": 837
+      "powerDraw": 844,
+      "bootTime": 840
     },
-    "note": "In-game verification covers the non-armour modules numerically and the ship-armour identities by identity alone; their numeric values retain their separate provenance. It covers every catalogue identity except the sets that follow. The bundle-granted Vessel Hangars rely on public registry and CAPI evidence; their stats match their ordinary twins but have not been checked independently in the module panel. The Large Planetary Vehicle Hangars (Int_LargeBuggyBay_Size{2,4,6}_Class3, their _Free twins and Int_MkIILargeBuggyBay_Size{2,4,6}_Class3) carry values read before release, and no released module panel has been read for them (issue #108). The size-6 cargo rack (Int_LargeCargoRack_Size6_Class1) of the Anaconda Mk II is outside the audit too: its identity and stats come from the Anaconda Mk II observation. The Mk II armour (AnacondaMkII_Armour_*) counts among the identity matches only because every ship-armour record does; the audit did not read it, and its identity and stats come from the same observation. Exact component amounts and projectile boundary parameters preserve the remaining weapon values observed in-game without assigning semantics that in-game verification does not establish.",
+    "note": "In-game verification covers the non-armour modules numerically and the ship-armour identities by identity alone; their numeric values retain their separate provenance. It covers every catalogue identity except the sets that follow. The bundle-granted Vessel Hangars rely on public registry and CAPI evidence; their stats match their ordinary twins but have not been checked independently in the module panel. The Large Planetary Vehicle Hangars (Int_LargeBuggyBay_Size{2,4,6}_Class3, their _Free twins and Int_MkIILargeBuggyBay_Size{2,4,6}_Class3) carry values read before release, and no released module panel has been read for them (issue #108). The size-6 cargo rack (Int_LargeCargoRack_Size6_Class1) of the Anaconda Mk II is outside the audit too: its identity and stats come from the Anaconda Mk II observation. The Mk II armour (AnacondaMkII_Armour_*) counts among the identity matches only because every ship-armour record does; the audit did not read it, and its identity and stats come from the same observation. The four modules of the Copperhead update (Hpt_ManifestScanNeutraliser, Hpt_ScanJammer, Int_SilentRunning_MkII_Size2_Class3, Int_LargeCargoRack_Size5_Class1) are outside the audit: their identity and stats come from the Copperhead observation. The Copperhead armour (MediumSmuggler01_Armour_*) counts among the identity matches only because every ship-armour record does. Exact component amounts and projectile boundary parameters preserve the remaining weapon values observed in-game without assigning semantics that in-game verification does not establish.",
     "verifiedValueFields": 283,
     "verifiedAbsentFields": 16,
     "componentRecords": 33

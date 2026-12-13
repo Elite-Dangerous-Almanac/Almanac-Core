@@ -36,12 +36,12 @@
     { "slot": "Slot06_Size1", "item": "Int_SupercruiseAssist", "priority": 2 }
   ],
   "metrics": {
-    "unladenMass": 683.8,
+    "unladenMass": 682.5,
     "cargoCapacity": 0,
     "passengerCapacity": 0,
     "fuelCapacity": 16,
-    "maxJumpRange": 17.881243,
-    "power": { "available": 25.2, "retracted": 22.83, "deployed": 29.37, "withinBudget": false },
+    "maxJumpRange": 17.915054,
+    "power": { "available": 25.2, "retracted": 22.83, "deployed": 28.97, "withinBudget": false },
     "shields": { "strength": 1190.811156, "resistances": { "kinetic": 0.4, "thermal": -0.2, "explosive": 0.5 } },
     "armour": { "hitPoints": 504, "resistances": { "kinetic": -0.2, "thermal": 0, "explosive": -0.4 } },
     "weapons": { "count": 6, "damagePerSecond": 1151.242197, "sustainedDamagePerSecond": 135.256244 }

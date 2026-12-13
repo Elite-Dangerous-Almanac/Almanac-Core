@@ -5,7 +5,8 @@
  * the per-grade modifier legs and material recipes a blueprint applies, each experimental
  * effect's modifiers and one-application cost, the per-roll Merc Coin each charging
  * recipes bill and the weighted climb totals that follow from it, the journal spellings
- * that collide, and the Frontier-float32 engineered results those fold to. Fixed module variants, including the
+ * that collide, and the Frontier-float32 engineered results those fold to. `unpricedRecipes` names
+ * the recipes with grades whose material costs are not known. Fixed module variants, including the
  * grade-5 festive launchers, are pinned in fixtures/ships/pre-engineered.jsonc.
  */
 {
@@ -915,6 +916,7 @@
       }
     ]
   },
-  "blueprintCount": 111,
+  "unpricedRecipes": ["CargoRack_IncreasedCapacity", "PlasmaAccelerator_Rapid"],
+  "blueprintCount": 114,
   "experimentalCount": 86
 }

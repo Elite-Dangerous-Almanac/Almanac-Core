@@ -140,7 +140,12 @@ test('the corpus covers every hull with at most 5 builds and unique ids', () => 
     }
     // The Anaconda Mk II has one build, from one ship; it needs a second:
     // https://github.com/Elite-Dangerous-Almanac/Almanac-Core/issues/83
-    const minimum = new Map([['AnacondaMkII', 1]]);
+    // The Copperhead has no build:
+    // https://github.com/Elite-Dangerous-Almanac/Almanac-Core/issues/127
+    const minimum = new Map([
+        ['AnacondaMkII', 1],
+        ['MediumSmuggler01', 0],
+    ]);
     for (const ship of SHIPS) {
         const least = minimum.get(ship.symbol) ?? 2;
         const count = perHull.get(ship.symbol) ?? 0;
@@ -153,7 +158,11 @@ test('the corpus covers every hull with at most 5 builds and unique ids', () => 
             assert.equal(count, least, `${ship.symbol}: remove the exemption`);
         }
     }
-    assert.equal(perHull.size, SHIPS.length, 'every hull in the shipyard has builds');
+    assert.equal(
+        perHull.size,
+        SHIPS.filter((ship) => minimum.get(ship.symbol) !== 0).length,
+        'every hull in the shipyard without an exemption has builds',
+    );
 });
 
 test('every corpus module fits and import restores the mounts it omits', () => {
@@ -167,13 +176,24 @@ test('every corpus module fits and import restores the mounts it omits', () => {
         assert.equal(validation.complete, true, `${build.id}: incomplete fit (${diagnostics})`);
         const occupied = loadout.slots().filter((slot) => slot.module !== null);
         // No corpus record states the built-in cargo hatch and most state no approach
-        // suite either; import stocks whichever of the two the build left out.
+        // suite either; import stocks whichever of the two the build left out. Import
+        // removes a module that the game fits to no mount, and reports it.
         const statedSuite = build.modules.some(
             (entry) => parseSlotName(entry.slot)?.restriction === 'planetaryApproachSuite',
         );
+        const unfittable = build.modules.filter(
+            (entry) => getModuleBySymbol(entry.item, ALL_MODULES)?.unfittable,
+        );
+        assert.deepEqual(
+            loadout.importOutcomes
+                .filter((outcome) => outcome.action === 'unfittable')
+                .map((outcome) => outcome.slot),
+            unfittable.map((entry) => entry.slot),
+            `${build.id}: unfittable modules removed on import`,
+        );
         assert.equal(
             occupied.length,
-            build.modules.length + (statedSuite ? 1 : 2),
+            build.modules.length - unfittable.length + (statedSuite ? 1 : 2),
             `${build.id}: fitted modules plus the mounts import stocks`,
         );
         // A build always fills its seven core internals; that is what makes it flyable.
@@ -253,6 +273,16 @@ test('every applicable build declaration engineers through applyBlueprint', () =
         for (const entry of build.modules) {
             const engineering = entry.engineering;
             if (!engineering) continue;
+            // Import removes a module that the game fits to no mount, so its mount is
+            // empty and has nothing to engineer.
+            if (getModuleBySymbol(entry.item, ALL_MODULES)?.unfittable) {
+                assert.equal(
+                    loadout.fittedModuleAt(entry.slot),
+                    null,
+                    `${build.id}: ${entry.slot}`,
+                );
+                continue;
+            }
             const final = optionsFixture.corpus.finalPreEngineered.find(
                 (row) =>
                     row.symbol === entry.item &&

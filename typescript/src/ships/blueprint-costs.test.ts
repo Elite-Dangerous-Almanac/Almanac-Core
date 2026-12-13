@@ -19,11 +19,16 @@ const countFor = (
 ) => cost?.materials.find((material) => material.symbol === symbol)?.count;
 
 test('every craft-cost entry matches its mechanics grades', () => {
+    const unpriced = new Set<string>(engineeringFixture.unpricedRecipes);
     const craftable = Object.keys(BLUEPRINTS).filter(
         (blueprintSymbol) =>
-            blueprintSymbol !== 'CargoRack_IncreasedCapacity' &&
+            !unpriced.has(blueprintSymbol) &&
             Object.keys(BLUEPRINTS[blueprintSymbol]!.grades).length > 0,
     );
+    for (const blueprintSymbol of unpriced) {
+        assert.ok(BLUEPRINTS[blueprintSymbol], blueprintSymbol);
+        assert.equal(getBlueprintCosts(blueprintSymbol), null, blueprintSymbol);
+    }
     assert.deepEqual(Object.keys(BLUEPRINT_COSTS), craftable);
     for (const [blueprintSymbol, costs] of Object.entries(BLUEPRINT_COSTS)) {
         assert.deepEqual(

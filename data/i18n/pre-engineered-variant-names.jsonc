@@ -34,6 +34,9 @@
     "Int_PowerDistributor_Size4_Class5|PowerDistributorS4C5_SupportFocused||mercenary": "Support Focused Power Distributor",
     "Int_PowerDistributor_Size5_Class5|PowerDistributor_Balanced||mercenary": "Balanced Power Distributor",
     "Int_PowerDistributor_Size6_Class5|PowerDistributorS6C5_SupportFocused||mercenary": "Support Focused Power Distributor",
+    "Hpt_PlasmaAccelerator_Fixed_Large|PlasmaAccelerator_Rapid||mercenary": "Rapid Plasma Accelerator",
+    "Int_Powerplant_Size5_Class5|PowerPlant_HeatEfficientS5C5||mercenary": "Heat Efficient Power Plant",
+    "Int_Powerplant_Size6_Class5|PowerPlant_HeatEfficientS6C5||mercenary": "Heat Efficient Power Plant",
     "Hpt_Mining_AbrBlstr_Fixed_Small|Weapon_LongRange||communityGoal": "Abrasion Blaster",
     "Hpt_CausticMissile_Fixed_Medium|Weapon_HighCapacity||communityGoal": "Enzyme Missile Rack",
     "Hpt_Slugshot_Gimbal_Small|Weapon_DoubleShot|special_screening_shell|communityGoal": "Fragment Cannon",
@@ -225,6 +228,19 @@
       "fr": "Répartiteur de puissance optimisé Survie",
       "pt": "Distribuidor de energia com foco no suporte",
       "ru": "Вспомогательный распределитель питания"
+    },
+    "Rapid Plasma Accelerator": {
+      "en": "Rapid Plasma Accelerator",
+      "de": "Schneller Plasmabeschleuniger",
+      "es": "Acelerador de plasma rápido",
+      "fr": "Accélérateur à plasma rapide",
+      "pt": "Acelerador de Plasma Rápido"
+    },
+    "Heat Efficient Power Plant": {
+      "en": "Heat Efficient Power Plant",
+      "de": "Wärmeeffizientes Kraftwerk",
+      "es": "Núcleo de energía eficiente de calor",
+      "fr": "Générateur de chaleur à haut rendement"
     },
     "Balanced Power Distributor": {
       "en": "Balanced Power Distributor",

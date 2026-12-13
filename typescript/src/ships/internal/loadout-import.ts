@@ -333,6 +333,14 @@ export function normalizeLoadoutEvent(rawEvent: LoadoutEvent): ImportedLoadoutSt
                 // that mount to every article, so it cannot tell the rest apart.
                 stocked === 'cargoHatch' ||
                 stockedMountRejects(event.Ship, (layout ??= hullLayout(event.Ship)), slot, stats));
+        // A module the game fits to no mount is removed wherever it stands. A stocked
+        // mount refuses it above and takes its stock article instead.
+        if (stats?.unfittable && fallback === undefined) {
+            modules.delete(slot);
+            outcomes.push({ action: 'unfittable', slot, sourceSymbol: module.Item });
+            invalidatesAggregates = true;
+            continue;
+        }
         if (stats !== null && !rejected) continue;
 
         if (fallback) {

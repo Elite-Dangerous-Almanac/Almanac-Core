@@ -146,6 +146,9 @@ internal sealed class EditorErrorsFixture
 
     public EditorErrorCaseFixture BuiltInHullModule { get; set; } = new();
 
+    /// <summary>A module the game fits to no mount.</summary>
+    public EditorErrorCaseFixture UnfittableModule { get; set; } = new();
+
     public EditorErrorCaseFixture WrongHullArmour { get; set; } = new();
 
     public EditorErrorCaseFixture DuplicateExclusiveModule { get; set; } = new();
@@ -624,11 +627,22 @@ internal sealed class DiagnosticsFixture
     /// <summary>A hatch every hull carries, fitted a second time to an optional mount.</summary>
     public LoadoutDiagnosticCaseFixture BuiltInHullModuleLoadout { get; set; } = new();
 
+    /// <summary>A captured module the game fits to no mount.</summary>
+    public UnfittableLoadoutFixture UnfittableModuleLoadout { get; set; } = new();
+
     /// <summary>A hatch one hull family carries, fitted a second time to an optional mount.</summary>
     public HullSpecificHatchFixture HullSpecificHullModuleLoadout { get; set; } = new();
 
     /// <summary>An article sold for one hull, fitted to another.</summary>
     public LoadoutDiagnosticCaseFixture RestrictedLoadout { get; set; } = new();
+}
+
+/// <summary>A captured build with a module the game fits to no mount, and what a read reports.</summary>
+internal sealed class UnfittableLoadoutFixture
+{
+    public JsonElement Input { get; set; }
+
+    public List<ImportOutcomeFixture> ImportOutcomes { get; set; } = [];
 }
 
 /// <summary>One payload the SLEF reader refuses, and the field it names.</summary>

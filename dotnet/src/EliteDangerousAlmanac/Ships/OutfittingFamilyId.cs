@@ -140,6 +140,9 @@ public enum OutfittingFamilyId
     /// <summary>Experimental Weapon Stabilisers.</summary>
     ExperimentalWeaponStabilisers,
 
+    /// <summary>Emissions Sink Stabilisers.</summary>
+    EmissionsSinkStabilisers,
+
     /// <summary>Pulse Lasers.</summary>
     PulseLasers,
 
@@ -235,6 +238,12 @@ public enum OutfittingFamilyId
 
     /// <summary>Kill Warrant Scanners.</summary>
     KillWarrantScanners,
+
+    /// <summary>Manifest Scan Neutralisers.</summary>
+    ManifestScanNeutralisers,
+
+    /// <summary>Scanner Scramblers.</summary>
+    ScannerScramblers,
 
     /// <summary>Shield Boosters.</summary>
     ShieldBoosters,

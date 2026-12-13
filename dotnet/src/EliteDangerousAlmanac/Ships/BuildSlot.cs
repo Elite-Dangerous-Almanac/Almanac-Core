@@ -8,8 +8,8 @@ namespace EliteDangerousAlmanac.Ships;
 /// <see cref="Kind"/> decides which of the optional fields carries a value. A core mount
 /// names its <see cref="Core"/> function and carries no restriction; a hardpoint or an
 /// optional internal may carry a <see cref="Restriction"/> and never names a core function;
-/// only a hardpoint may carry <see cref="AlsoTakes"/>; a utility, armour or cargo-hatch mount
-/// carries none of them.
+/// only a hardpoint or an optional internal may carry <see cref="AlsoTakes"/>; a utility,
+/// armour or cargo-hatch mount carries none of them.
 /// </remarks>
 /// <param name="Key">
 /// The stable, journal-compatible slot key, such as <c>PowerPlant</c>,
@@ -27,8 +27,9 @@ namespace EliteDangerousAlmanac.Ships;
 /// <param name="Core">The core function this mount accepts, on a core mount only.</param>
 /// <param name="Restriction">The module family this mount requires, when it is restricted.</param>
 /// <param name="AlsoTakes">
-/// A restriction whose reserved modules this unrestricted hardpoint takes in addition to every
-/// weapon, on a hardpoint only. See <see cref="HardpointSlotSpec.AlsoTakes"/>.
+/// A restriction whose reserved modules this unrestricted mount takes in addition to every
+/// module of its own kind, on a hardpoint or an optional internal only. See
+/// <see cref="HardpointSlotSpec.AlsoTakes"/> and <see cref="OptionalSlotSpec.AlsoTakes"/>.
 /// </param>
 public sealed record BuildSlot(
     string Key,
@@ -133,7 +134,18 @@ public sealed record HardpointSlotSpec(
 /// the mount's real class: the Keelback's <c>Slot03_Size3</c> names a size-4 mount. That
 /// is Frontier's own text, kept as it is.
 /// </param>
-public sealed record OptionalSlotSpec(int Size, SlotRestriction? Restriction = null, string? Name = null);
+/// <param name="AlsoTakes">
+/// A restriction whose reserved modules this unrestricted mount takes in addition to every
+/// ordinary optional module. A module whose <see cref="OutfittingModule.RestrictedToSlot"/> is
+/// <see cref="SlotRestriction.Cargo"/> fits a mount with that value. Only the Copperhead has
+/// any: its <c>Slot02_Size6</c> and <c>Slot03_Size5</c> take the Mk II Cargo Racks, and its
+/// other optional mounts do not.
+/// </param>
+public sealed record OptionalSlotSpec(
+    int Size,
+    SlotRestriction? Restriction = null,
+    string? Name = null,
+    SlotRestriction? AlsoTakes = null);
 
 /// <summary>A hull's full slot layout.</summary>
 /// <remarks>

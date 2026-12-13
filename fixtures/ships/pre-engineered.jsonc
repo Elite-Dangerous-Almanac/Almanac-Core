@@ -23,7 +23,9 @@
  * its fixed grade-1 transformation; `mercenaryClimb` pins one shop article after further
  * engineering against its observed effective stats; `extendedCargoRackGrades` pins both
  * Extended Cargo Racks' observed capacity at every grade and the last grade their recipe
- * defines; `mercenaryHardpointExperimentals` pins
+ * defines; `workshopReadings` pins the values the in-game workshop showed on 2026-12-11 UTC for
+ * the Rapid Plasma Accelerator at grades 1–5 and the Heat Efficient Power Plants at grade 1, each
+ * as the displayed string, so the last decimal shown sets the tolerance (half a unit of it); `mercenaryHardpointExperimentals` pins
  * hardpoints with and without a fixed experimental effect;
  * `resolved` pins whole stat blocks against known in-game values; `identification.mercenary`
  * pins the Mercenary-only blueprint identity
@@ -31,20 +33,20 @@
  * record resolves against the module, blueprint and experimental catalogues.
  */
 {
-  "count": 79,
+  "count": 82,
   "counts": {
-    "mercenary": 25,
+    "mercenary": 28,
     "communityGoal": 30,
     "techBroker": 21,
     "eventReward": 3
   },
   "modifierCounts": {
-    "withModifiers": 79,
+    "withModifiers": 82,
     "withoutModifiers": 0,
-    "withMercCoinCost": 25,
-    "mercenaryWithResolvedStats": 25,
-    "withStatedRateOfFire": 24,
-    "withAnacondaMount": 74
+    "withMercCoinCost": 28,
+    "mercenaryWithResolvedStats": 28,
+    "withStatedRateOfFire": 25,
+    "withAnacondaMount": 75
   },
   "engineeringLocked": {
     "count": 12,
@@ -296,6 +298,39 @@
       "cargoCapacity": { "1": 69, "2": 75, "3": 80, "4": 88 }
     }
   ],
+  "workshopReadings": [
+    {
+      "hull": "MediumSmuggler01",
+      "slot": "LargeHardpoint1",
+      "symbol": "Hpt_PlasmaAccelerator_Fixed_Large",
+      "blueprintSymbol": "PlasmaAccelerator_Rapid",
+      "grades": {
+        "1": { "damage": "79.2", "thermalLoad": "22.0", "shotSpeed": "964", "rateOfFire": "0.3", "reloadTime": "5.7" },
+        "2": { "damage": "77.84", "thermalLoad": "21.97", "shotSpeed": "998", "rateOfFire": "0.31", "reloadTime": "5.6" },
+        "3": { "damage": "75.06", "thermalLoad": "22.04", "shotSpeed": "1074", "rateOfFire": "0.32", "reloadTime": "5.4" },
+        "4": { "damage": "70.86", "thermalLoad": "22.18", "shotSpeed": "1212", "rateOfFire": "0.34", "reloadTime": "5.1" },
+        "5": { "damage": "66.72", "thermalLoad": "22.4", "shotSpeed": "1389", "rateOfFire": "0.36", "reloadTime": "4.8" }
+      }
+    },
+    {
+      "hull": "MediumSmuggler01",
+      "slot": "PowerPlant",
+      "symbol": "Int_Powerplant_Size5_Class5",
+      "blueprintSymbol": "PowerPlant_HeatEfficientS5C5",
+      "grades": {
+        "1": { "mass": "9.5", "integrity": "99", "powerCapacity": "19.63", "heatEfficiency": "0.33" }
+      }
+    },
+    {
+      "hull": "MediumSmuggler01",
+      "slot": "PowerPlant",
+      "symbol": "Int_Powerplant_Size6_Class5",
+      "blueprintSymbol": "PowerPlant_HeatEfficientS6C5",
+      "grades": {
+        "1": { "mass": "19", "integrity": "116", "powerCapacity": "24.26", "heatEfficiency": "0.33" }
+      }
+    }
+  ],
   "mercenaryHardpointExperimentals": [
     {
       "slot": "LargeHardpoint1",
@@ -476,7 +511,7 @@
     "symbols": []
   },
   "mercCoin": {
-    "total": 16350,
+    "total": 17800,
     "cheapest": 300,
     "dearest": 950
   },

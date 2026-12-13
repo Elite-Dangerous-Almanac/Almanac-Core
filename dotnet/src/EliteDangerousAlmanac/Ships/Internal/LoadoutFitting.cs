@@ -104,6 +104,12 @@ internal static class LoadoutFitting
                 "the cargo hatch is part of the hull, not an outfitting module");
         }
 
+        if (module.Unfittable)
+        {
+            return new ModuleFitProblem(
+                ModuleFitConstraint.Unfittable, "the game fits this module to no mount");
+        }
+
         if (slot.Kind == SlotKind.Armour) return ArmourProblem(shipSymbol, module);
 
         ModuleFitProblem? restrictedHull = RestrictedHullProblem(shipSymbol, module);
