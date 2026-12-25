@@ -168,7 +168,8 @@ public static class BuildSlots
                 // named.
                 string derived = string.Format(
                     CultureInfo.InvariantCulture, "Slot{0:00}_Size{1}", slotNumber++, spec.Size);
-                slots.Add(new BuildSlot(spec.Name ?? derived, SlotKind.Optional, spec.Size));
+                slots.Add(new BuildSlot(
+                    spec.Name ?? derived, SlotKind.Optional, spec.Size, AlsoTakes: spec.AlsoTakes));
             }
         }
 

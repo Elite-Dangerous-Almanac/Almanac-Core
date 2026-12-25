@@ -39,6 +39,14 @@ tag follows the rule above, so `pt-PT` resolves to Brazilian Portuguese.
   localisation identities instead, acquired 2026-09-02 UTC: it names
   `Int_LargeBuggyBay_Size{2,4,6}_Class3` and their `_Free` twins in all six locales. It
   does not name the Mk II line, whose non-English names are built (§Manual corrections).
+  The modules of the 2026-12-08 update also postdate that table. The repository owner
+  supplied the Manifest Scan Neutraliser, Scanner Scrambler and Emissions Sink
+  Stabiliser names in all six locales from the installed game text, acquired 2026-12-13
+  UTC. The FSD Destabiliser Mine Launcher names in all six locales come from the same
+  update, supplied by the repository owner and acquired 2026-12-25 UTC. English uses
+  FDevIDs' capitalisation. The size-5 Mk II Cargo Rack and the Copperhead's armour share
+  the existing Mk II Cargo Rack and armour records: the installed text names them the same
+  way.
   - **`longname` is the name taken.** It is the outfitting list's full name and equals
     the canonical English on 1,041 of the symbols, where `name` — the abbreviated panel
     form — equals it on 726. **Both totals were counted over the 1,199-symbol set that
@@ -148,6 +156,12 @@ tag follows the rule above, so `pt-PT` resolves to Brazilian Portuguese.
   `BeamLaser_Overloaded`, `BurstLaser_Regenerative`, `Cannon_ForceImpact` and
   `SeekerMissileRackLarge_ExposingMissiles` carry all six observed locales. English uses
   the catalogue's short-name style. The other locales keep the observed strings.
+- **The Mercenary recipes of the 2026-12-08 update have names from the installed game
+  text,** supplied by the repository owner and acquired 2026-12-13 UTC:
+  `PlasmaAccelerator_Rapid` (`recipe_plasmaaccelerator_rapid`) and
+  `PowerPlant_HeatEfficientS5C5` / `PowerPlant_HeatEfficientS6C5`
+  (`recipe_powerplant_heatefficients5c5` / `…s6c5`). English uses the catalogue's
+  short-name style.
 
 ## `experimental-effect-names.jsonc`
 
@@ -251,9 +265,9 @@ tag follows the rule above, so `pt-PT` resolves to Brazilian Portuguese.
 - **Acquired:** 2026-08-23 UTC.
 - **In-game localisation revision:** none published; the game ships no immutable
   identifier for its localisation tables. The acquired table is the evidence.
-- **Derivation:** each of the 77 family ids and its canonical English name is projected
+- **Derivation:** each family id and its canonical English name is projected
   from `data/ships/module-families.jsonc`, whose own derivation is recorded in
-  `data/ships/SOURCES.md`. 58 of them are named by an in-game outfitting category, and
+  `data/ships/SOURCES.md`. Most of them are named by an in-game outfitting category, and
   those categories' explicit German, Spanish, French, Brazilian Portuguese and Russian
   labels are copied verbatim. The join is on family identity rather than on English
   string equality, because the English column of the in-game table *is* the canonical
@@ -261,11 +275,12 @@ tag follows the rule above, so `pt-PT` resolves to Brazilian Portuguese.
 - **Coverage:** English covers every family; the five other locales cover only the
   families the in-game outfitting screen names. The families without a source-backed
   label are: `axMissileRacks`, `axMultiCannons`, `cargoHatches`,
-  `causticSinkLaunchers`, `guardianGaussCannons`, `guardianHybridPowerDistributors`,
+  `causticSinkLaunchers`, `emissionsSinkStabilisers`, `guardianGaussCannons`, `guardianHybridPowerDistributors`,
   `guardianHybridPowerPlants`, `guardianNaniteTorpedoPylons`, `guardianPlasmaChargers`,
   `guardianShardCannons`, `guardianShieldReinforcementPackages`,
-  `miningMultiLimpetControllers`, `remoteReleaseFlakLaunchers`,
-  `remoteReleaseFlechetteLaunchers`, `shockCannons`, `shutdownFieldNeutralisers`,
+  `manifestScanNeutralisers`, `miningMultiLimpetControllers`,
+  `remoteReleaseFlakLaunchers`, `remoteReleaseFlechetteLaunchers`, `scannerScramblers`,
+  `shockCannons`, `shutdownFieldNeutralisers`,
   `subSurfaceDisplacementMissiles`, `subSurfaceExtractionMissiles` and `xenoScanners`.
 - **Manual corrections:** none.
 
@@ -311,7 +326,9 @@ tag follows the rule above, so `pt-PT` resolves to Brazilian Portuguese.
   their base module's record. All six locales are supplied by the repository owner from
   the in-game shop listing; no registry publishes them. The Brazilian Portuguese column
   was acquired 2026-08-30 UTC and agrees byte-for-byte with the five columns already
-  stored, which it does not change.
+  stored, which it does not change. The Rapid Plasma Accelerator and the Heat Efficient
+  Power Plant names come from the installed game text of the 2026-12-08 update, supplied
+  by the repository owner and acquired 2026-12-13 UTC.
 - **A tech-broker unlock may carry an unlock marker**, and some do — see
   `data/ships/SOURCES.md`. Those names are not their base module's, so they do not reuse
   its record. Where the marker is a manufacturer (`Sirius`, `Azimuth`) or a version

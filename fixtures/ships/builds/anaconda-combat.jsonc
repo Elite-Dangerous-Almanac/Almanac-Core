@@ -48,12 +48,12 @@
     { "slot": "PlanetaryApproachSuite", "item": "Int_PlanetApproachSuite_Advanced" }
   ],
   "metrics": {
-    "unladenMass": 843.9,
+    "unladenMass": 842.6,
     "cargoCapacity": 128,
     "passengerCapacity": 0,
     "fuelCapacity": 32,
-    "maxJumpRange": 38.64404,
-    "power": { "available": 30, "retracted": 29.36, "deployed": 38.41, "withinBudget": false },
+    "maxJumpRange": 38.687039,
+    "power": { "available": 30, "retracted": 29.36, "deployed": 35.21, "withinBudget": false },
     "shields": { "strength": 980, "resistances": { "kinetic": 0.4, "thermal": -0.2, "explosive": 0.5 } },
     "armour": { "hitPoints": 1335, "resistances": { "kinetic": -0.17, "thermal": 0.025, "explosive": -0.365 } },
     "weapons": { "count": 8, "damagePerSecond": 111.147173, "sustainedDamagePerSecond": 95.112086 }

@@ -20,7 +20,7 @@
 {
   "counts": {
     "groups": 48,
-    "modules": 1006,
+    "modules": 1011,
     "exclusions": 23,
     "modulesWithoutExperimental": 368,
     "blueprintsOffered": 85
@@ -49,7 +49,7 @@
     "mines": 3,
     "torpedoes": 3,
     "shieldBoosters": 5,
-    "bulkheads": 247,
+    "bulkheads": 252,
     "lifeSupports": 41,
     "sensors": 41,
     "autoFieldMaintenanceUnits": 40,

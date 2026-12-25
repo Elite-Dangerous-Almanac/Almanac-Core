@@ -72,13 +72,15 @@ namespace EliteDangerousAlmanac.Ships;
 /// </param>
 /// <param name="RestrictedToSlot">
 /// The slot restriction this module requires: it fits only mounts carrying that restriction,
-/// either as their <see cref="BuildSlot.Restriction"/> or as a hardpoint's
+/// either as their <see cref="BuildSlot.Restriction"/> or as their
 /// <see cref="BuildSlot.AlsoTakes"/>, and no other mount. It is the mirror image of a mount's
 /// own restriction, and the other half of the same rule. Most restricted families bind one way
 /// only — a cargo rack fits a cargo mount and any unrestricted optional — so this is present on
 /// just the records the game sells for one kind of mount and nowhere else. The Mining Volley
 /// Repeater is one: it fits the Type-11 Prospector's large mining mount
-/// (<c>LargeMiningHardpoint1</c>) and the two Anaconda Mk II hardpoints that also take it.
+/// (<c>LargeMiningHardpoint1</c>) and the two Anaconda Mk II hardpoints that also take it. In
+/// the same way, the Mk II Cargo Racks fit the Copperhead's <c>Slot02_Size6</c> and
+/// <c>Slot03_Size5</c>, which take every ordinary optional module too.
 /// </param>
 /// <param name="ExclusionGroup">
 /// The one-per-ship family, when the module has an exclusive fitting rule. Two fitted modules
@@ -119,6 +121,20 @@ namespace EliteDangerousAlmanac.Ships;
 /// fitted article exposes an empty engineering menu and refuses both blueprints and
 /// experimental effects.
 /// </param>
+/// <param name="Unfittable">
+/// <see langword="true"/> when the game fits this module to no mount. The Kill Warrant
+/// Scanners carry it: the game removed their mount eligibility, so no ship can fit one. The
+/// records stay in the catalogues, so a build captured before that change still resolves every
+/// symbol. A loadout import removes the module and reports a <see cref="ModuleUnfittable"/>
+/// outcome; <see cref="ShipLoadout.SetModule"/> refuses it with
+/// <see cref="ModuleFitConstraint.Unfittable"/>, and <see cref="ShipLoadout.ModulesForSlot"/>
+/// does not list it.
+/// </param>
+/// <example>
+/// <code>
+/// ModuleCatalogue.FindBySymbol("Hpt_CrimeScanner_Size0_Class5")!.Unfittable; // -> true
+/// </code>
+/// </example>
 public sealed record OutfittingModule(
     string Symbol,
     ModuleCategory Category,
@@ -146,4 +162,5 @@ public sealed record OutfittingModule(
     bool SupercruiseOvercharge = false,
     bool GuardianZoneResistance = false,
     bool AlwaysPowered = false,
-    bool EngineeringLocked = false);
+    bool EngineeringLocked = false,
+    bool Unfittable = false);

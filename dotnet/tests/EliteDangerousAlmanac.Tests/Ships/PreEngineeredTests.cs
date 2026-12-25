@@ -705,6 +705,45 @@ public class PreEngineeredTests
         return acquisition;
     }
 
+    [Fact]
+    public void AMercenaryArticleReachesTheValuesTheWorkshopShowsAtEveryObservedGrade()
+    {
+        // The workshop shows rounded figures. The last decimal shown sets the tolerance: the
+        // engineered stat lies within half a unit of it.
+        Assert.NotEmpty(Fixture.WorkshopReadings);
+        foreach (WorkshopReadingFixture expected in Fixture.WorkshopReadings)
+        {
+            PreEngineeredVariant variant = Assert.Single(
+                PreEngineeredCatalogue.VariantsFor(expected.Symbol),
+                candidate => candidate.BlueprintSymbol == expected.BlueprintSymbol);
+            foreach (KeyValuePair<string, Dictionary<string, string>> reading in expected.Grades)
+            {
+                int grade = int.Parse(reading.Key, CultureInfo.InvariantCulture);
+                ShipLoadout build = ShipLoadout.Empty(expected.Hull)
+                    .SetPreEngineeredVariant(expected.Slot, variant);
+                if (grade != variant.Grade)
+                {
+                    build = build.ApplyBlueprint(
+                        expected.Slot,
+                        expected.BlueprintSymbol,
+                        new ApplyBlueprintOptions(grade));
+                }
+
+                OutfittingModule stats = build.FittedModuleAt(expected.Slot)!.EffectiveStats!;
+                foreach (KeyValuePair<string, string> shown in reading.Value)
+                {
+                    int point = shown.Value.IndexOf('.', StringComparison.Ordinal);
+                    int decimals = point < 0 ? 0 : shown.Value.Length - point - 1;
+                    double displayed = double.Parse(shown.Value, CultureInfo.InvariantCulture);
+                    double actual = stats.Stats[Stat(shown.Key)]!.Value;
+                    Assert.True(
+                        Math.Abs(actual - displayed) <= (0.5 * Math.Pow(10, -decimals)) + 1e-9,
+                        $"{expected.BlueprintSymbol} grade {grade} {shown.Key}: {actual} shows as {shown.Value}");
+                }
+            }
+        }
+    }
+
     private static ModifierMethod Method(string method)
     {
         Assert.True(EnumParsing.TryParse(method, out ModifierMethod parsed), $"'{method}' names no method.");

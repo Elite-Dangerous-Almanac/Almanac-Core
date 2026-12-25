@@ -35,6 +35,9 @@ internal sealed class PreEngineeredFixture
     /// <summary>The Extended Cargo Racks' observed capacity at every grade.</summary>
     public List<CargoRackGradesFixture> ExtendedCargoRackGrades { get; set; } = [];
 
+    /// <summary>The values the in-game workshop shows for bought articles, grade by grade.</summary>
+    public List<WorkshopReadingFixture> WorkshopReadings { get; set; } = [];
+
     /// <summary>Bought hardpoints with and without a fixed experimental effect.</summary>
     public List<MercenaryExperimentalFixture> MercenaryHardpointExperimentals { get; set; } = [];
 
@@ -173,6 +176,21 @@ internal sealed class CargoRackGradesFixture
 
     /// <summary>The observed capacity in tonnes, keyed by grade.</summary>
     public Dictionary<string, double> CargoCapacity { get; set; } = [];
+}
+
+/// <summary>One bought article and the rounded values the workshop shows at each grade.</summary>
+internal sealed class WorkshopReadingFixture
+{
+    public string Hull { get; set; } = string.Empty;
+
+    public string Slot { get; set; } = string.Empty;
+
+    public string Symbol { get; set; } = string.Empty;
+
+    public string BlueprintSymbol { get; set; } = string.Empty;
+
+    /// <summary>The displayed value of each stat, as a string, keyed by grade.</summary>
+    public Dictionary<string, Dictionary<string, string>> Grades { get; set; } = [];
 }
 
 /// <summary>One bought hardpoint's fixed experimental state.</summary>

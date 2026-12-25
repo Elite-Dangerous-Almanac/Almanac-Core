@@ -53,6 +53,9 @@ internal sealed class EngineeringFixture
     /// <summary>Which recipes the availability gate lets reach a module at all.</summary>
     public ReachabilityFixture Reachability { get; set; } = new();
 
+    /// <summary>The recipes with grades whose material costs are not known.</summary>
+    public List<string> UnpricedRecipes { get; set; } = [];
+
     public int BlueprintCount { get; set; }
 
     public int ExperimentalCount { get; set; }

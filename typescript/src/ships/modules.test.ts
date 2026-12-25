@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 
 import {
     getModuleBySymbol,
@@ -176,6 +177,17 @@ test('familyId groups every module, core modules included', () => {
             );
         }
     }
+});
+
+test('the OutfittingFamilyId type names exactly the families the data holds', () => {
+    // The catalogue is cast to the type, so the compiler cannot see a family that only the
+    // data names. The declared union is read from its source and compared instead.
+    const source = readFileSync(new URL('./module-families.ts', import.meta.url), 'utf8');
+    const union = /export type OutfittingFamilyId =([^;]+);/.exec(source)![1]!;
+    assert.deepEqual(
+        [...union.matchAll(/'([^']+)'/g)].map((match) => match[1]).sort(),
+        Object.keys(OUTFITTING_FAMILIES).sort(),
+    );
 });
 
 test('every family id is the camelCase form of its canonical English name', () => {
@@ -651,6 +663,7 @@ test('a pinned set of modules reserve themselves to one kind of mount', () => {
         [
             ['Int_PlanetApproachSuite', 'planetaryApproachSuite'],
             ['Int_PlanetApproachSuite_Advanced', 'planetaryApproachSuite'],
+            ['Int_LargeCargoRack_Size5_Class1', 'cargo'],
             ['Int_LargeCargoRack_Size6_Class1', 'cargo'],
             ['Int_LargeCargoRack_Size7_Class1', 'cargo'],
             ['Int_LargeCargoRack_Size8_class1', 'cargo'],

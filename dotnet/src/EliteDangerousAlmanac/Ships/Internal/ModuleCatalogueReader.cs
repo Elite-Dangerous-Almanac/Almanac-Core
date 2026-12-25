@@ -78,6 +78,7 @@ internal static class ModuleCatalogueReader
         bool supercruiseOvercharge = false;
         bool guardianZoneResistance = false;
         bool alwaysPowered = false;
+        bool unfittable = false;
         Dictionary<ModuleStat, double> stats = [];
 
         foreach (JsonProperty property in element.EnumerateObject())
@@ -108,6 +109,7 @@ internal static class ModuleCatalogueReader
                 case "supercruiseOvercharge": supercruiseOvercharge = property.Value.GetBoolean(); break;
                 case "guardianZoneResistance": guardianZoneResistance = property.Value.GetBoolean(); break;
                 case "alwaysPowered": alwaysPowered = property.Value.GetBoolean(); break;
+                case "unfittable": unfittable = property.Value.GetBoolean(); break;
                 default:
                     stats[ReadStatKey(property.Name, path)] = property.Value.GetDouble();
                     break;
@@ -147,7 +149,8 @@ internal static class ModuleCatalogueReader
             projectileRange,
             supercruiseOvercharge,
             guardianZoneResistance,
-            alwaysPowered);
+            alwaysPowered,
+            Unfittable: unfittable);
     }
 
     private static ModuleStat ReadStatKey(string name, string path) =>

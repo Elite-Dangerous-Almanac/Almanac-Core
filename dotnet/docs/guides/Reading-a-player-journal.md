@@ -345,7 +345,8 @@ filled with that hull's stock article whenever the event did not leave a fitting
 a size-8 plant in a size-2 mount, anything at all in the cargo hatch), or none at all.
 Only those four kinds are corrected this way: every other optional, hardpoint or utility
 mount may stand empty, so an article the catalogue resolves but the mount refuses is left
-where the event put it, for validation to report. A stock replacement carries the source's
+where the event put it, for validation to report. The exception is a module the game fits
+to no mount, such as a Kill Warrant Scanner: the import removes it. A stock replacement carries the source's
 `On`, `Priority` and `Health` across but none of its engineering or captured value.
 
 The approach suite is on that list because a source silent about it is not a build that
@@ -372,7 +373,10 @@ remain complete through their stock replacements. `ImportOutcomes` is the read-o
 machine-readable account of each change, one record per mount:
 [ModuleEmptied](https://github.com/Elite-Dangerous-Almanac/Almanac-Core/wiki/DotNet.Ships.Record.ModuleEmptied) where an unresolvable article was
 discarded and `ModuleDefaulted` where a stock one was fitted, each naming the source
-symbol the capture gave and, for the second, the replacement. It also reports what the
+symbol the capture gave and, for the second, the replacement. A
+[ModuleUnfittable](https://github.com/Elite-Dangerous-Almanac/Almanac-Core/wiki/DotNet.Ships.Record.ModuleUnfittable)
+names a module the game fits to no mount, such as a Kill Warrant Scanner: the import
+empties its mount. It also reports what the
 import made of each module's stated engineering:
 [EngineeringRerolled](https://github.com/Elite-Dangerous-Almanac/Almanac-Core/wiki/DotNet.Ships.Record.EngineeringRerolled), where a stated modifier
 block moved no stat the module carries and the recipe beside it was rolled in its place;

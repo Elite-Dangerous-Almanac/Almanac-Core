@@ -20,7 +20,7 @@
  * recipe or material cost.
  * Mercenary entries are bought at grade 1. Measured bespoke recipes start at grade 2.
  * Price a measured upgrade with `getBlueprintCost(blueprint, target, grade)` from
- * `ships/blueprint-costs`. It returns `null` when numeric grades and costs are not measured.
+ * `ships/blueprint-costs`. It returns `null` when the costs of the recipe are not known.
  * Community-goal and tech-broker entries instead identify fixed reward articles; their
  * blueprint ids do not grant a recipe to the stock module.
  *

@@ -63,6 +63,22 @@ public class OperationsDiagnosticsTests
     }
 
     [Fact]
+    public void AReadRemovesAModuleTheGameFitsToNoMount()
+    {
+        UnfittableLoadoutFixture stated = Fixture.Diagnostics.UnfittableModuleLoadout;
+        ImportOutcomeFixture expected = Assert.Single(stated.ImportOutcomes);
+
+        ShipLoadout build = Read(stated.Input);
+
+        Assert.Null(build.FittedModuleAt(expected.Slot));
+        ModuleUnfittable removed = Assert.IsType<ModuleUnfittable>(
+            Assert.Single(OutcomesAt(build, expected.Slot)));
+        Assert.Equal(expected.Action, Name(removed.Action));
+        Assert.Equal(expected.SourceSymbol, removed.SourceSymbol);
+        Assert.True(build.Validation().Valid);
+    }
+
+    [Fact]
     public void AHatchOneHullFamilyNamesIsEmptiedFromAnOptionalMount()
     {
         HullSpecificHatchFixture stated = Fixture.Diagnostics.HullSpecificHullModuleLoadout;

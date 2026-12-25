@@ -206,7 +206,7 @@ export interface CoreBuildSlot extends BuildSlotBase {
     readonly core: CoreSlotType;
     /** Core mounts are never family-restricted. */
     readonly restriction?: never;
-    /** Only a hardpoint takes a reserved module beside its own kind. */
+    /** A core mount takes no reserved module beside its own kind. */
     readonly alsoTakes?: never;
 }
 
@@ -231,8 +231,11 @@ export interface OptionalBuildSlot extends BuildSlotBase {
     readonly kind: 'optional';
     /** The module family this optional mount requires, when restricted. */
     readonly restriction?: OptionalRestriction;
-    /** Only a hardpoint takes a reserved module beside its own kind. */
-    readonly alsoTakes?: never;
+    /**
+     * A restriction whose reserved modules this unrestricted optional mount takes in
+     * addition to every ordinary optional module. See {@link OptionalSlotSpec.alsoTakes}.
+     */
+    readonly alsoTakes?: OptionalRestriction;
     /** Optional internals never name a core module function. */
     readonly core?: never;
 }
@@ -243,7 +246,7 @@ export interface SimpleBuildSlot extends BuildSlotBase {
     readonly kind: 'utility' | 'armour' | 'cargoHatch';
     /** These mounts are never family-restricted. */
     readonly restriction?: never;
-    /** Only a hardpoint takes a reserved module beside its own kind. */
+    /** These mounts take no reserved module beside their own kind. */
     readonly alsoTakes?: never;
     /** These mounts never name a core module function. */
     readonly core?: never;
@@ -254,8 +257,8 @@ export interface SimpleBuildSlot extends BuildSlotBase {
  *
  * Checking `kind` narrows `core`, `restriction` and `alsoTakes`: core mounts always name
  * their {@link CoreSlotType}; hardpoint and optional restrictions cannot be mixed; only a
- * hardpoint can carry `alsoTakes`; utility, armour, and cargo-hatch mounts carry none of
- * the three fields.
+ * hardpoint or an optional mount can carry `alsoTakes`; utility, armour, and cargo-hatch
+ * mounts carry none of the three fields.
  *
  * @example
  * ```ts
@@ -329,6 +332,14 @@ export interface OptionalSlotSpec {
      * {@link OptionalRestriction}.
      */
     readonly restriction?: OptionalRestriction;
+    /**
+     * A restriction whose reserved modules this unrestricted mount takes in addition to
+     * every ordinary optional module. A module reserved for a `cargo` mount (its
+     * `OutfittingModule.restrictedToSlot` is `'cargo'`) fits a mount with this value.
+     * Only the Copperhead has any: its `Slot02_Size6` and `Slot03_Size5` take the Mk II
+     * Cargo Racks, and its other optional mounts do not.
+     */
+    readonly alsoTakes?: OptionalRestriction;
     /**
      * The mount's own journal slot key, when the numbering rules do not reproduce it
      * — the Anaconda's `Slot14_Size1`, the Type-9 Heavy's `Slot00_Size8`, the
@@ -567,6 +578,7 @@ export function enumerateSlots(layout: ShipSlots): BuildSlot[] {
                 key: override ?? derived,
                 kind: 'optional',
                 size: spec.size,
+                ...(spec.alsoTakes ? { alsoTakes: spec.alsoTakes } : {}),
             });
         }
     }

@@ -25,12 +25,12 @@
     { "slot": "Slot03_Size1", "item": "Int_ShieldCellBank_Size1_Class5" }
   ],
   "metrics": {
-    "unladenMass": 78.2,
+    "unladenMass": 76.9,
     "cargoCapacity": 0,
     "passengerCapacity": 0,
     "fuelCapacity": 4,
-    "maxJumpRange": 12.951348,
-    "power": { "available": 9.6, "retracted": 7.85, "deployed": 9.59, "withinBudget": true },
+    "maxJumpRange": 13.166927,
+    "power": { "available": 9.6, "retracted": 7.85, "deployed": 9.19, "withinBudget": true },
     "shields": { "strength": 112, "resistances": { "kinetic": 0.4, "thermal": -0.2, "explosive": 0.5 } },
     "armour": { "hitPoints": 72, "resistances": { "kinetic": -0.2, "thermal": 0, "explosive": -0.4 } },
     "weapons": { "count": 3, "damagePerSecond": 21.346668, "sustainedDamagePerSecond": 17.093266 }

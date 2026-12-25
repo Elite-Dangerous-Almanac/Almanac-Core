@@ -14550,6 +14550,381 @@
       }
     }
   },
+  "PlasmaAccelerator_Rapid": {
+    "name": "Plasma Accelerator — Rapid",
+    "grades": {
+      "2": {
+        "features": [
+          {
+            "label": "Damage",
+            "method": "multiplicative",
+            "min": -0.066667,
+            "max": -0.066667
+          },
+          {
+            "label": "ThermalLoad",
+            "method": "multiplicative",
+            "min": 0.01,
+            "max": 0.01
+          },
+          {
+            "label": "ShotSpeed",
+            "method": "multiplicative",
+            "min": 0.140684,
+            "max": 0.140684
+          },
+          {
+            "label": "RateOfFire",
+            "method": "multiplicative",
+            "min": 0.071429,
+            "max": 0.071429
+          },
+          {
+            "label": "ReloadTime",
+            "method": "multiplicative",
+            "min": -0.066667,
+            "max": -0.066667
+          }
+        ]
+      },
+      "3": {
+        "features": [
+          {
+            "label": "Damage",
+            "method": "multiplicative",
+            "min": -0.1,
+            "max": -0.1
+          },
+          {
+            "label": "ThermalLoad",
+            "method": "multiplicative",
+            "min": 0.013333,
+            "max": 0.013333
+          },
+          {
+            "label": "ShotSpeed",
+            "method": "multiplicative",
+            "min": 0.226994,
+            "max": 0.226994
+          },
+          {
+            "label": "RateOfFire",
+            "method": "multiplicative",
+            "min": 0.111111,
+            "max": 0.111111
+          },
+          {
+            "label": "ReloadTime",
+            "method": "multiplicative",
+            "min": -0.1,
+            "max": -0.1
+          }
+        ]
+      },
+      "4": {
+        "features": [
+          {
+            "label": "Damage",
+            "method": "multiplicative",
+            "min": -0.150376,
+            "max": -0.150376
+          },
+          {
+            "label": "ThermalLoad",
+            "method": "multiplicative",
+            "min": 0.02,
+            "max": 0.02
+          },
+          {
+            "label": "ShotSpeed",
+            "method": "multiplicative",
+            "min": 0.385417,
+            "max": 0.385417
+          },
+          {
+            "label": "RateOfFire",
+            "method": "multiplicative",
+            "min": 0.176991,
+            "max": 0.176991
+          },
+          {
+            "label": "ReloadTime",
+            "method": "multiplicative",
+            "min": -0.150376,
+            "max": -0.150376
+          }
+        ]
+      },
+      "5": {
+        "features": [
+          {
+            "label": "Damage",
+            "method": "multiplicative",
+            "min": -0.2,
+            "max": -0.2
+          },
+          {
+            "label": "ThermalLoad",
+            "method": "multiplicative",
+            "min": 0.030075,
+            "max": 0.030075
+          },
+          {
+            "label": "ShotSpeed",
+            "method": "multiplicative",
+            "min": 0.587302,
+            "max": 0.587302
+          },
+          {
+            "label": "RateOfFire",
+            "method": "multiplicative",
+            "min": 0.25,
+            "max": 0.25
+          },
+          {
+            "label": "ReloadTime",
+            "method": "multiplicative",
+            "min": -0.2,
+            "max": -0.2
+          }
+        ]
+      }
+    }
+  },
+  "PowerPlant_HeatEfficientS5C5": {
+    "name": "Power Plant — Heat efficient",
+    "grades": {
+      "2": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.0667,
+            "max": -0.0667
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.0625,
+            "max": -0.0625
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.0375,
+            "max": -0.0375
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.25,
+            "max": -0.25
+          }
+        ]
+      },
+      "3": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.1,
+            "max": -0.1
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.0833,
+            "max": -0.0833
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.05,
+            "max": -0.05
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.375,
+            "max": -0.375
+          }
+        ]
+      },
+      "4": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.1504,
+            "max": -0.1504
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.125,
+            "max": -0.125
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.075,
+            "max": -0.075
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.5639,
+            "max": -0.5639
+          }
+        ]
+      },
+      "5": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.2,
+            "max": -0.2
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.188,
+            "max": -0.188
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.1128,
+            "max": -0.1128
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.75,
+            "max": -0.75
+          }
+        ]
+      }
+    }
+  },
+  "PowerPlant_HeatEfficientS6C5": {
+    "name": "Power Plant — Heat efficient",
+    "grades": {
+      "2": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.0667,
+            "max": -0.0667
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.0625,
+            "max": -0.0625
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.0375,
+            "max": -0.0375
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.25,
+            "max": -0.25
+          }
+        ]
+      },
+      "3": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.1,
+            "max": -0.1
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.0833,
+            "max": -0.0833
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.05,
+            "max": -0.05
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.375,
+            "max": -0.375
+          }
+        ]
+      },
+      "4": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.1504,
+            "max": -0.1504
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.125,
+            "max": -0.125
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.075,
+            "max": -0.075
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.5639,
+            "max": -0.5639
+          }
+        ]
+      },
+      "5": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.2,
+            "max": -0.2
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.188,
+            "max": -0.188
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.1128,
+            "max": -0.1128
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.75,
+            "max": -0.75
+          }
+        ]
+      }
+    }
+  },
   "GuardianModule_Sturdy": {
     "name": "Anti-Guardian Zone Resistance",
     "grades": {

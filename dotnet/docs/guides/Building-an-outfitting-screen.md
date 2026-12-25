@@ -94,6 +94,11 @@ accepts it. Fitting one anywhere else raises a
 [LoadoutEditException](https://github.com/Elite-Dangerous-Almanac/Almanac-Core/wiki/DotNet.Ships.Class.LoadoutEditException) whose `Constraint` is
 `ModuleFitConstraint.BuiltInHullModule`.
 
+A module whose `Unfittable` is `true`, such as a Kill Warrant Scanner, is left out too:
+the game fits it to no mount. The record stays so a journal or a saved build that names
+it still reads. Fitting one raises a `LoadoutEditException` whose `Constraint` is
+`ModuleFitConstraint.Unfittable`.
+
 ## Group the offer into collapsible families
 
 Every module carries a `FamilyId`, core modules included, so the whole result of

@@ -403,6 +403,26 @@ export interface OutfittingModuleIdentity {
     readonly grantOnly?: true;
 
     /**
+     * `true` when the game fits this module to no mount.
+     *
+     * @remarks
+     * The Kill Warrant Scanners carry it: the game removed their mount eligibility, so
+     * no ship can fit one. The records stay in the catalogues, so a build captured
+     * before that change still resolves every symbol. A loadout import removes the
+     * module and reports it as `unfittable` in `ShipLoadout.importOutcomes`.
+     * `ShipLoadout.setModule` refuses it with the `unfittable` constraint, and
+     * `ShipLoadout.modulesForSlot` does not list it. Absent is not `false`.
+     * @example
+     * ```ts
+     * import { getModuleBySymbol } from '@elite-dangerous-almanac/core/ships/modules';
+     * import { UTILITY_MODULES } from '@elite-dangerous-almanac/core/ships/modules-utility';
+     *
+     * getModuleBySymbol('Hpt_CrimeScanner_Size0_Class5', UTILITY_MODULES)?.unfittable; // -> true
+     * ```
+     */
+    readonly unfittable?: true;
+
+    /**
      * The hull symbol(s) a module is restricted to, when it is ship-specific — e.g.
      * `["Explorer_NX"]` for the Caspian Explorer's MkII Gravity Optimised thrusters.
      *
@@ -415,8 +435,8 @@ export interface OutfittingModuleIdentity {
     readonly restrictedToShips?: readonly string[];
     /**
      * The slot restriction a module **requires** — it fits only mounts carrying this
-     * {@link SlotRestriction}, either as their `restriction` or as a hardpoint's
-     * `alsoTakes`, and no other mount.
+     * {@link SlotRestriction}, either as their `restriction` or as their `alsoTakes`,
+     * and no other mount.
      *
      * @remarks
      * Not to be confused with {@link OutfittingModule.slot}, which names *one* mount
@@ -432,13 +452,15 @@ export interface OutfittingModuleIdentity {
      * | Module | Requires |
      * | --- | --- |
      * | `Int_PlanetApproachSuite`, `Int_PlanetApproachSuite_Advanced` | `planetaryApproachSuite` |
-     * | `Int_LargeCargoRack_Size6_Class1`, `Int_LargeCargoRack_Size7_Class1`, `Int_LargeCargoRack_Size8_class1` (Mk II Cargo Rack) | `cargo` |
+     * | `Int_LargeCargoRack_Size5_Class1` – `Int_LargeCargoRack_Size8_class1` (Mk II Cargo Rack) | `cargo` |
      * | `Int_MultiDroneControl_MiningV2_Size5_Class5` (Mk II Mining Multi-Limpet Controller) | `limpetController` |
      * | `Hpt_MiningToolV2_Fixed_Large` (Mining Volley Repeater) | `mining` |
      *
      * The Mining Volley Repeater fits the Type-11 Prospector's large mining mount
      * (`LargeMiningHardpoint1`) and the two Anaconda Mk II hardpoints whose `alsoTakes`
-     * is `'mining'`, which take every weapon too.
+     * is `'mining'`, which take every weapon too. In the same way, the Mk II Cargo Racks
+     * fit the Copperhead's `Slot02_Size6` and `Slot03_Size5`, whose `alsoTakes` is
+     * `'cargo'`, which take every ordinary optional module too.
      *
      * It composes with {@link OutfittingModule.restrictedToShips} rather than replacing
      * it: the Mk II racks name both the hulls that can buy them and the kind of mount they

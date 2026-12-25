@@ -60,7 +60,7 @@
  * that interval into the `RateOfFire` value a journal reports.
  *
  * The measured Merc recipes start at grade 2 because grade 1 is what the purchased
- * module already contains. Some observed recipes have no measured numeric grades yet.
+ * module already contains.
  * Community-goal and tech-broker rewards are mostly already at
  * grade 5 — but not always: the Guardian weapon rows record grade 1, and there the
  * blueprint's own grade 1 exists, so the grade is a real grade of a real recipe. That
@@ -649,6 +649,49 @@
         "method": "multiplicative",
         "value": -0.05
       }
+    ]
+  },
+  {
+    "symbol": "Hpt_PlasmaAccelerator_Fixed_Large",
+    "name": "Rapid Plasma Accelerator",
+    "blueprintSymbol": "PlasmaAccelerator_Rapid",
+    "grade": 1,
+    "acquisition": "mercenary",
+    "mercCoinCost": 850,
+    "modifiers": [
+      { "label": "Damage", "method": "multiplicative", "value": -0.05 },
+      { "label": "RateOfFire", "method": "multiplicative", "value": 0.052632 },
+      { "label": "ReloadTime", "method": "multiplicative", "value": -0.05 },
+      { "label": "ShotSpeed", "method": "multiplicative", "value": 0.101928 },
+      { "label": "ThermalLoad", "method": "multiplicative", "value": 0.01 }
+    ]
+  },
+  {
+    "symbol": "Int_Powerplant_Size5_Class5",
+    "name": "Heat Efficient Power Plant",
+    "blueprintSymbol": "PowerPlant_HeatEfficientS5C5",
+    "grade": 1,
+    "acquisition": "mercenary",
+    "mercCoinCost": 300,
+    "modifiers": [
+      { "label": "HeatEfficiency", "method": "multiplicative", "value": -0.1875 },
+      { "label": "Integrity", "method": "multiplicative", "value": -0.0625 },
+      { "label": "Mass", "method": "multiplicative", "value": -0.05 },
+      { "label": "PowerCapacity", "method": "multiplicative", "value": -0.0375 }
+    ]
+  },
+  {
+    "symbol": "Int_Powerplant_Size6_Class5",
+    "name": "Heat Efficient Power Plant",
+    "blueprintSymbol": "PowerPlant_HeatEfficientS6C5",
+    "grade": 1,
+    "acquisition": "mercenary",
+    "mercCoinCost": 300,
+    "modifiers": [
+      { "label": "HeatEfficiency", "method": "multiplicative", "value": -0.1875 },
+      { "label": "Integrity", "method": "multiplicative", "value": -0.0625 },
+      { "label": "Mass", "method": "multiplicative", "value": -0.05 },
+      { "label": "PowerCapacity", "method": "multiplicative", "value": -0.0375 }
     ]
   },
   {

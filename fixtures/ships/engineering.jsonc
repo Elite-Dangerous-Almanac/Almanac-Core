@@ -5,7 +5,8 @@
  * the per-grade modifier legs and material recipes a blueprint applies, each experimental
  * effect's modifiers and one-application cost, the per-roll Merc Coin each charging
  * recipes bill and the weighted climb totals that follow from it, the journal spellings
- * that collide, and the Frontier-float32 engineered results those fold to. Fixed module variants, including the
+ * that collide, and the Frontier-float32 engineered results those fold to. `unpricedRecipes` names
+ * the recipes with grades whose material costs are not known. Fixed module variants, including the
  * grade-5 festive launchers, are pinned in fixtures/ships/pre-engineered.jsonc.
  */
 {
@@ -664,6 +665,8 @@
         "4": 10,
         "5": 15
       },
+      "PowerPlant_HeatEfficientS5C5": { "2": 5, "3": 8, "4": 15, "5": 20 },
+      "PowerPlant_HeatEfficientS6C5": { "2": 5, "3": 8, "4": 15, "5": 20 },
       "AbrasionBlaster_FarReaching": { "2": 5, "3": 5, "4": 10, "5": 20 },
       "FragmentCannonSmall_DoubleScreaming": {
         "2": 10,
@@ -680,6 +683,7 @@
       "RailGun_LongShot": { "2": 10, "3": 15, "4": 25, "5": 50 },
       "MiningLaser_LongRange": { "2": 5, "3": 5, "4": 10, "5": 25 },
       "MultiCannon_Rapid": { "2": 10, "3": 15, "4": 20, "5": 45 },
+      "PlasmaAccelerator_Rapid": { "2": 10, "3": 15, "4": 20, "5": 45 },
       "SeekerMissileRack_Drag": { "2": 10, "3": 10, "4": 20, "5": 40 },
       "SeekerMissileRack_LightWeightThermal": {
         "2": 10,
@@ -758,6 +762,18 @@
         "mercCoin": 225
       },
       {
+        "blueprint": "PowerPlant_HeatEfficientS5C5",
+        "grade": 5,
+        "currentGrade": 0,
+        "mercCoin": 194
+      },
+      {
+        "blueprint": "PowerPlant_HeatEfficientS6C5",
+        "grade": 5,
+        "currentGrade": 0,
+        "mercCoin": 194
+      },
+      {
         "blueprint": "PowerDistributorS3C2_SupportFocused",
         "grade": 5,
         "currentGrade": 0,
@@ -819,6 +835,12 @@
       },
       {
         "blueprint": "MultiCannon_Rapid",
+        "grade": 5,
+        "currentGrade": 0,
+        "mercCoin": 370
+      },
+      {
+        "blueprint": "PlasmaAccelerator_Rapid",
         "grade": 5,
         "currentGrade": 0,
         "mercCoin": 370
@@ -915,6 +937,7 @@
       }
     ]
   },
-  "blueprintCount": 111,
+  "unpricedRecipes": ["CargoRack_IncreasedCapacity"],
+  "blueprintCount": 114,
   "experimentalCount": 86
 }

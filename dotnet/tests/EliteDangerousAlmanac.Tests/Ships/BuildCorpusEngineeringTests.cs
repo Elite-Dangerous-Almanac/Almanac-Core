@@ -279,6 +279,15 @@ public class BuildCorpusEngineeringTests
             foreach (BuildCorpusModule entry in build.Modules)
             {
                 if (entry.Engineering is not BuildCorpusEngineering engineering) continue;
+
+                // A read removes a module the game fits to no mount, so its mount is empty and
+                // has nothing to engineer.
+                if (ModuleCatalogue.FindBySymbol(entry.Item) is { Unfittable: true })
+                {
+                    Assert.Null(loadout.FittedModuleAt(entry.Slot));
+                    continue;
+                }
+
                 ApplyBlueprintOptions options = new(
                     engineering.Grade, ExperimentalEffectSymbol: engineering.Experimental);
 

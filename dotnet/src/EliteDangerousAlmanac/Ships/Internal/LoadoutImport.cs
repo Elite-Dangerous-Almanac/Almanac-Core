@@ -192,7 +192,7 @@ internal static class LoadoutImport
     /// <summary>
     /// Puts the hull's own article in every stocked mount the capture leaves holding nothing
     /// that mount can take, and empties every other mount holding an article no catalogue
-    /// resolves.
+    /// resolves or one the game fits to no mount.
     /// </summary>
     /// <returns>Whether the changes invalidate the figures the capture states for the ship.</returns>
     private static bool StockMounts(
@@ -245,6 +245,16 @@ internal static class LoadoutImport
                         layout ??= HullLayout(shipSymbol),
                         module.Slot,
                         stats));
+            // A module the game fits to no mount is removed wherever it stands. A stocked
+            // mount refuses it above and takes its stock article instead.
+            if (stats is { Unfittable: true } && fallback is null)
+            {
+                modules.RemoveAt(index);
+                corrections.Add(new ModuleUnfittable(module.Slot, module.Item));
+                invalidates = true;
+                continue;
+            }
+
             if (stats is not null && !rejected) continue;
 
             if (fallback is not null)

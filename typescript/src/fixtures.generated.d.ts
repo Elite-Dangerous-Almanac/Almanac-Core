@@ -2120,6 +2120,12 @@ type FixtureShipsEngineering = {
                 '4': number;
                 '5': number;
             };
+            PlasmaAccelerator_Rapid: {
+                '2': number;
+                '3': number;
+                '4': number;
+                '5': number;
+            };
             PowerDistributorS3C2_SupportFocused: {
                 '2': number;
                 '3': number;
@@ -2151,6 +2157,18 @@ type FixtureShipsEngineering = {
                 '5': number;
             };
             PowerDistributor_Balanced: {
+                '2': number;
+                '3': number;
+                '4': number;
+                '5': number;
+            };
+            PowerPlant_HeatEfficientS5C5: {
+                '2': number;
+                '3': number;
+                '4': number;
+                '5': number;
+            };
+            PowerPlant_HeatEfficientS6C5: {
                 '2': number;
                 '3': number;
                 '4': number;
@@ -2321,6 +2339,7 @@ type FixtureShipsEngineering = {
             };
         };
     };
+    unpricedRecipes: string[];
 };
 
 declare module '*/fixtures/ships/engineering.jsonc' {
@@ -3714,6 +3733,7 @@ type FixtureShipsModules = {
         ship?: string;
         slot?: string;
         symbol: string;
+        unfittable?: boolean;
     }[];
     shipArmour: {
         count: number;
@@ -4176,6 +4196,20 @@ type FixtureShipsOperations = {
                 Ship: string;
             };
         };
+        unfittableModuleLoadout: {
+            importOutcomes: {
+                action: string;
+                slot: string;
+                sourceSymbol: string;
+            }[];
+            input: {
+                Modules: {
+                    Item: string;
+                    Slot: string;
+                }[];
+                Ship: string;
+            };
+        };
     };
     distributor: {
         expected: {
@@ -4377,6 +4411,20 @@ type FixtureShipsOperations = {
                     moduleClass: number;
                     slot: string;
                     slotSize: number;
+                    symbol: string;
+                };
+            };
+            module: string;
+            ship: string;
+            slot: string;
+        };
+        unfittableModule: {
+            expected: {
+                code: string;
+                constraint: string;
+                params: {
+                    constraint: string;
+                    slot: string;
                     symbol: string;
                 };
             };
@@ -5794,6 +5842,53 @@ type FixtureShipsPreEngineered = {
         grades: number[];
         symbol: string;
     };
+    workshopReadings: {
+        blueprintSymbol: string;
+        grades: {
+            '1': {
+                damage?: string;
+                heatEfficiency?: string;
+                integrity?: string;
+                mass?: string;
+                powerCapacity?: string;
+                rateOfFire?: string;
+                reloadTime?: string;
+                shotSpeed?: string;
+                thermalLoad?: string;
+            };
+            '2'?: {
+                damage: string;
+                rateOfFire: string;
+                reloadTime: string;
+                shotSpeed: string;
+                thermalLoad: string;
+            };
+            '3'?: {
+                damage: string;
+                rateOfFire: string;
+                reloadTime: string;
+                shotSpeed: string;
+                thermalLoad: string;
+            };
+            '4'?: {
+                damage: string;
+                rateOfFire: string;
+                reloadTime: string;
+                shotSpeed: string;
+                thermalLoad: string;
+            };
+            '5'?: {
+                damage: string;
+                rateOfFire: string;
+                reloadTime: string;
+                shotSpeed: string;
+                thermalLoad: string;
+            };
+        };
+        hull: string;
+        slot: string;
+        symbol: string;
+    }[];
 };
 
 declare module '*/fixtures/ships/pre-engineered.jsonc' {
@@ -5837,6 +5932,7 @@ type FixtureShipsShipSlots = {
         Federation_Dropship: string[];
         Independant_Trader: string[];
         LakonMiner: string[];
+        MediumSmuggler01: string[];
         MediumTransport01: string[];
         PantherMkII: string[];
         Type7: string[];
@@ -5850,7 +5946,7 @@ type FixtureShipsShipSlots = {
         accepts: string[];
         alsoTakes?: string;
         rejects: string[];
-        restriction: string | null;
+        restriction: null | string;
         ship: string;
         slot: string;
     }[];

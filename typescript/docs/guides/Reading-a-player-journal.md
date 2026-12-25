@@ -329,7 +329,8 @@ filled with that hull's stock article whenever the event did not leave a fitting
 a size-8 plant in a size-2 mount, anything at all in the cargo hatch), or none at all.
 Only those four kinds are corrected this way: every other optional, hardpoint or utility
 mount may stand empty, so an article the catalogue resolves but the mount refuses is left
-where the event put it, for `validation` to report. A stock replacement carries the source's
+where the event put it, for `validation` to report. The exception is a module the game fits
+to no mount, such as a Kill Warrant Scanner: the import removes it. A stock replacement carries the source's
 `On`, `Priority` and `Health` across but none of its engineering or captured value.
 
 The approach suite is on that list because a source silent about it is not a build that
@@ -354,7 +355,8 @@ utility modules leave empty mounts and need no diagnostic, while required armour
 mounts remain complete through their stock replacements. `build.importOutcomes` is the
 frozen, machine-readable account of each change: the exact slot, the source module
 where the capture named one, whether it was `emptied` or `defaulted`, and the replacement
-symbol when one was fitted. It also reports what the import made of each module's stated
+symbol when one was fitted. An `unfittable` outcome names a module the game fits to no
+mount, such as a Kill Warrant Scanner: the import empties its mount. It also reports what the import made of each module's stated
 engineering: `rerolledEngineering`, where a stated modifier block moved no stat the module
 carries and the recipe beside it was rolled in its place; `unresolvedEngineering`, for a
 module whose source stated a recipe and no `Modifiers` that neither a craftable recipe nor

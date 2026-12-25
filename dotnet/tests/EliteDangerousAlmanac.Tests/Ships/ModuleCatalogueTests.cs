@@ -100,6 +100,7 @@ public class ModuleCatalogueTests
         AssertName(expected.Mount, module.Mount?.ToString());
         AssertName(expected.Guidance, module.Guidance?.ToString());
         AssertName(expected.RestrictedToSlot, module.RestrictedToSlot?.ToString());
+        Assert.Equal(expected.Unfittable, module.Unfittable);
         if (expected.RestrictedToShips is not null)
         {
             Assert.Equal(expected.RestrictedToShips, module.RestrictedToShips);
