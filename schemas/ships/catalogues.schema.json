@@ -1177,8 +1177,8 @@
       }
     },
     "blueprintGrades": {
-      "description": "Grade number to recipe. Empty only on a Mercenary recipe whose upgrade grades are not measured.",
       "type": "object",
+      "minProperties": 1,
       "additionalProperties": false,
       "patternProperties": {
         "^[1-5]$": {

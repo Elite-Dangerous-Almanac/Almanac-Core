@@ -1398,6 +1398,9 @@ export class ShipLoadout {
      * — but the hull is built with one and the fixed `CargoHatch` mount is the only
      * place it goes, so no mount this method describes accepts it.
      *
+     * An {@link ships!OutfittingModule.unfittable | unfittable} module is absent too: the
+     * game fits it to no mount.
+     *
      * @param slotKey - The slot key to fit, matched case-insensitively (journal spelling).
      * @returns The fitting modules, in complete-catalogue order.
      * @throws {RangeError} If the hull has no slot with that key.

@@ -11,8 +11,7 @@
  *
  * Each blueprint is { name, grades }. `name` is the blueprint's short modifier label,
  * deliberately NOT the full outfitting-panel string. `grades` maps grade "1".."5" to
- * { features, damageDistribution? }; it is empty only on a Mercenary recipe with no
- * measured grade above the bought article. A feature is { label, method, min, max }:
+ * { features, damageDistribution? }. A feature is { label, method, min, max }:
  * `label` is the journal Modifier Label, `method` is how it applies
  * ("multiplicative" -> base*(1+v), "additive" -> base+v, "overwrite" -> v), and
  * [min, max] bounds the value by the quality roll (v = min + (max-min)*quality).
@@ -14694,11 +14693,237 @@
   },
   "PowerPlant_HeatEfficientS5C5": {
     "name": "Power Plant — Heat efficient",
-    "grades": {}
+    "grades": {
+      "2": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.0667,
+            "max": -0.0667
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.0625,
+            "max": -0.0625
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.0375,
+            "max": -0.0375
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.25,
+            "max": -0.25
+          }
+        ]
+      },
+      "3": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.1,
+            "max": -0.1
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.0833,
+            "max": -0.0833
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.05,
+            "max": -0.05
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.375,
+            "max": -0.375
+          }
+        ]
+      },
+      "4": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.1504,
+            "max": -0.1504
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.125,
+            "max": -0.125
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.075,
+            "max": -0.075
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.5639,
+            "max": -0.5639
+          }
+        ]
+      },
+      "5": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.2,
+            "max": -0.2
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.188,
+            "max": -0.188
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.1128,
+            "max": -0.1128
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.75,
+            "max": -0.75
+          }
+        ]
+      }
+    }
   },
   "PowerPlant_HeatEfficientS6C5": {
     "name": "Power Plant — Heat efficient",
-    "grades": {}
+    "grades": {
+      "2": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.0667,
+            "max": -0.0667
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.0625,
+            "max": -0.0625
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.0375,
+            "max": -0.0375
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.25,
+            "max": -0.25
+          }
+        ]
+      },
+      "3": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.1,
+            "max": -0.1
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.0833,
+            "max": -0.0833
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.05,
+            "max": -0.05
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.375,
+            "max": -0.375
+          }
+        ]
+      },
+      "4": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.1504,
+            "max": -0.1504
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.125,
+            "max": -0.125
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.075,
+            "max": -0.075
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.5639,
+            "max": -0.5639
+          }
+        ]
+      },
+      "5": {
+        "features": [
+          {
+            "label": "Mass",
+            "method": "multiplicative",
+            "min": -0.2,
+            "max": -0.2
+          },
+          {
+            "label": "Integrity",
+            "method": "multiplicative",
+            "min": -0.188,
+            "max": -0.188
+          },
+          {
+            "label": "PowerCapacity",
+            "method": "multiplicative",
+            "min": -0.1128,
+            "max": -0.1128
+          },
+          {
+            "label": "HeatEfficiency",
+            "method": "multiplicative",
+            "min": -0.75,
+            "max": -0.75
+          }
+        ]
+      }
+    }
   },
   "GuardianModule_Sturdy": {
     "name": "Anti-Guardian Zone Resistance",

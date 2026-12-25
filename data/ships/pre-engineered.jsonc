@@ -60,7 +60,7 @@
  * that interval into the `RateOfFire` value a journal reports.
  *
  * The measured Merc recipes start at grade 2 because grade 1 is what the purchased
- * module already contains. Some observed recipes have no measured numeric grades yet.
+ * module already contains.
  * Community-goal and tech-broker rewards are mostly already at
  * grade 5 — but not always: the Guardian weapon rows record grade 1, and there the
  * blueprint's own grade 1 exists, so the grade is a real grade of a real recipe. That

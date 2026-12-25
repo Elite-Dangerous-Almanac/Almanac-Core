@@ -568,7 +568,8 @@
     "de": "Schneller Plasmabeschleuniger",
     "es": "Acelerador de plasma rápido",
     "fr": "Accélérateur à plasma rapide",
-    "pt": "Acelerador de Plasma Rápido"
+    "pt": "Acelerador de Plasma Rápido",
+    "ru": "Быстродействующий ускоритель плазмы"
   },
   "PowerPlant_Armoured": {
     "en": "Armoured",
@@ -622,13 +623,17 @@
     "en": "Power Plant — Heat efficient",
     "de": "Wärmeeffizientes Kraftwerk",
     "es": "Núcleo de energía eficiente de calor",
-    "fr": "Générateur de chaleur à haut rendement"
+    "fr": "Générateur de chaleur à haut rendement",
+    "pt": "Gerador de energia com eficiência térmica",
+    "ru": "Термоэффективная силовая установка"
   },
   "PowerPlant_HeatEfficientS6C5": {
     "en": "Power Plant — Heat efficient",
     "de": "Wärmeeffizientes Kraftwerk",
     "es": "Núcleo de energía eficiente de calor",
-    "fr": "Générateur de chaleur à haut rendement"
+    "fr": "Générateur de chaleur à haut rendement",
+    "pt": "Gerador de energia com eficiência térmica",
+    "ru": "Термоэффективная силовая установка"
   },
   "PulseLaser_ThermalPlasmaConversion": {
     "en": "Plasma conversion",

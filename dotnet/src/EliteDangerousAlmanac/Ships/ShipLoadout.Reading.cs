@@ -292,7 +292,8 @@ public sealed partial class ShipLoadout
     /// it: each is a second identity for a module the game already sells, and listing both puts
     /// the same article on the screen twice. A build that already carries one keeps it; only the
     /// choices are filtered. A candidate that would worsen a one-per-ship or a module-count
-    /// allowance is left out too.
+    /// allowance is left out too, and so is an <see cref="OutfittingModule.Unfittable"/> module,
+    /// which the game fits to no mount.
     /// </remarks>
     /// <exception cref="ArgumentNullException"><paramref name="slotKey"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentOutOfRangeException">The hull has no mount with that key.</exception>

@@ -3786,6 +3786,9 @@
                 "MultiCannon_Rapid": {
                   "$ref": "#/definitions/shared1e44f939dc59"
                 },
+                "PlasmaAccelerator_Rapid": {
+                  "$ref": "#/definitions/shared1e44f939dc59"
+                },
                 "PowerDistributorS3C2_SupportFocused": {
                   "$ref": "#/definitions/shared1e44f939dc59"
                 },
@@ -3802,6 +3805,12 @@
                   "$ref": "#/definitions/shared1e44f939dc59"
                 },
                 "PowerDistributor_Balanced": {
+                  "$ref": "#/definitions/shared1e44f939dc59"
+                },
+                "PowerPlant_HeatEfficientS5C5": {
+                  "$ref": "#/definitions/shared1e44f939dc59"
+                },
+                "PowerPlant_HeatEfficientS6C5": {
                   "$ref": "#/definitions/shared1e44f939dc59"
                 },
                 "PulseLaser_ThermalPlasmaConversion": {
@@ -3843,12 +3852,15 @@
                 "MiningLaser_LongRange",
                 "ModuleReinforcement_HeavyDuty",
                 "MultiCannon_Rapid",
+                "PlasmaAccelerator_Rapid",
                 "PowerDistributorS3C2_SupportFocused",
                 "PowerDistributorS3C5_SupportFocused",
                 "PowerDistributorS4C2_SupportFocused",
                 "PowerDistributorS4C5_SupportFocused",
                 "PowerDistributorS6C5_SupportFocused",
                 "PowerDistributor_Balanced",
+                "PowerPlant_HeatEfficientS5C5",
+                "PowerPlant_HeatEfficientS6C5",
                 "PulseLaser_ThermalPlasmaConversion",
                 "RailGun_LongShot",
                 "SeekerMissileRackLarge_ExposingMissiles",
@@ -5508,7 +5520,7 @@
               "probeRadius": { "type": "integer" },
               "rateOfFire": { "type": "number" },
               "refuelRate": { "type": "number" },
-              "reloadTime": { "type": "integer" },
+              "reloadTime": { "type": "number" },
               "restrictedToShips": {
                 "type": "array",
                 "items": { "type": "string" }

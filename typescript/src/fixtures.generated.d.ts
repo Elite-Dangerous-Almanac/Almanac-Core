@@ -2120,6 +2120,12 @@ type FixtureShipsEngineering = {
                 '4': number;
                 '5': number;
             };
+            PlasmaAccelerator_Rapid: {
+                '2': number;
+                '3': number;
+                '4': number;
+                '5': number;
+            };
             PowerDistributorS3C2_SupportFocused: {
                 '2': number;
                 '3': number;
@@ -2151,6 +2157,18 @@ type FixtureShipsEngineering = {
                 '5': number;
             };
             PowerDistributor_Balanced: {
+                '2': number;
+                '3': number;
+                '4': number;
+                '5': number;
+            };
+            PowerPlant_HeatEfficientS5C5: {
+                '2': number;
+                '3': number;
+                '4': number;
+                '5': number;
+            };
+            PowerPlant_HeatEfficientS6C5: {
                 '2': number;
                 '3': number;
                 '4': number;

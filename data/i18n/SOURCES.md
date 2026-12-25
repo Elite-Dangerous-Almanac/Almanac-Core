@@ -42,8 +42,11 @@ tag follows the rule above, so `pt-PT` resolves to Brazilian Portuguese.
   The modules of the 2026-12-08 update also postdate that table. The repository owner
   supplied the Manifest Scan Neutraliser, Scanner Scrambler and Emissions Sink
   Stabiliser names in all six locales from the installed game text, acquired 2026-12-13
-  UTC. The size-5 Mk II Cargo Rack and the Copperhead's armour share the existing Mk II
-  Cargo Rack and armour records: the installed text names them the same way.
+  UTC. The FSD Destabiliser Mine Launcher names in all six locales come from the same
+  update, supplied by the repository owner and acquired 2026-12-25 UTC. English uses
+  FDevIDs' capitalisation. The size-5 Mk II Cargo Rack and the Copperhead's armour share
+  the existing Mk II Cargo Rack and armour records: the installed text names them the same
+  way.
   - **`longname` is the name taken.** It is the outfitting list's full name and equals
     the canonical English on 1,041 of the symbols, where `name` — the abbreviated panel
     form — equals it on 726. **Both totals were counted over the 1,199-symbol set that

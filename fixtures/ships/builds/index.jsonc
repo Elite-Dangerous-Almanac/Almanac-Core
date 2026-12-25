@@ -32,7 +32,7 @@
  * https://github.com/Elite-Dangerous-Almanac/Almanac-Core/issues/83
  * The Copperhead has no build:
  * https://github.com/Elite-Dangerous-Almanac/Almanac-Core/issues/127
- * The corpus has 4307 fitted modules over 562 distinct module symbols, and 73 of the 1339
+ * The corpus has 4307 fitted modules over 562 distinct module symbols, and 102 of the 1368
  * non-cargo-hatch slots are never occupied.
  *
  * What a build file records: what is fitted where (journal slot key + module symbol), the module's

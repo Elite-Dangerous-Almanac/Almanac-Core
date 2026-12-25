@@ -18,17 +18,17 @@
 {
   "counts": {
     "core": 527,
-    "internal": 496,
-    "hardpoint": 159,
+    "internal": 499,
+    "hardpoint": 162,
     "utility": 37,
-    "all": 1219
+    "all": 1225
   },
   "familyCounts": {
     "core": 527,
-    "internal": 496,
-    "hardpoint": 159,
+    "internal": 499,
+    "hardpoint": 162,
     "utility": 37,
-    "all": 1219
+    "all": 1225
   },
   "familyGroupCounts": {
     "core": 8,
@@ -85,7 +85,7 @@
     "powerDistributor": 49,
     "sensors": 41,
     "fuelTank": 9,
-    "none": 677
+    "none": 683
   },
   "records": [
     {
@@ -130,6 +130,15 @@
       "rating": "B",
       "mount": "Fixed",
       "guidance": "Dumbfire"
+    },
+    {
+      "symbol": "Hpt_FSDDestabiliserMineLauncher_Fixed_Large",
+      "category": "hardpoint",
+      "familyId": "mines",
+      "name": "FSD Destabiliser Mine Launcher",
+      "class": 3,
+      "rating": "I",
+      "mount": "Fixed"
     },
     {
       "symbol": "Hpt_ChaffLauncher_Tiny",
@@ -246,7 +255,8 @@
       "familyId": "planetaryVehicleHangars",
       "name": "Large Planetary Vehicle Hangar",
       "class": 6,
-      "rating": "F"
+      "rating": "F",
+      "entitlement": "ELITE_HORIZONS_V_PLANETARY_LANDINGS"
     },
     {
       "symbol": "Int_MkIILargeBuggyBay_Size6_Class3",
@@ -255,6 +265,32 @@
       "name": "Mk II Large Planetary Vehicle Hangar",
       "class": 6,
       "rating": "F",
+      "entitlement": "ELITE_HORIZONS_V_PLANETARY_LANDINGS",
+      "restrictedToShips": [
+        "TypeX_2",
+        "Anaconda",
+        "BelugaLiner",
+        "Explorer_NX",
+        "Federation_Corvette",
+        "Federation_Gunship",
+        "Cutter",
+        "Independant_Trader",
+        "Krait_MkII",
+        "PantherMkII",
+        "Type9",
+        "Type9_Military",
+        "LakonMiner",
+        "AnacondaMkII"
+      ]
+    },
+    {
+      "symbol": "Int_MkIILargeBuggyBay_Size6_Class3_Free",
+      "category": "internal",
+      "familyId": "planetaryVehicleHangars",
+      "name": "Mk II Large Planetary Vehicle Hangar",
+      "class": 6,
+      "rating": "F",
+      "entitlement": "ELITE_V_LARGEBUGGYBAY_FREE",
       "restrictedToShips": [
         "TypeX_2",
         "Anaconda",
@@ -348,7 +384,8 @@
       "rating": "D",
       "restrictedToShips": [
         "PantherMkII",
-        "AnacondaMkII"
+        "AnacondaMkII",
+        "MediumSmuggler01"
       ],
       "restrictedToSlot": "cargo"
     },

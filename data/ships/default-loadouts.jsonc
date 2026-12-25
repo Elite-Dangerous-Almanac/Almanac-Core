@@ -5,7 +5,7 @@
  * journal loadouts supplying or corroborating the advanced planetary approach suite
  * that EDSY does not model and the cargo-hatch symbols. The Anaconda Mk II's
  * stock fit comes from an in-game observation, which EDSY corroborates. The
- * Copperhead's stock fit is EDSY's shipyard fit, whose price matches its retail price.
+ * Copperhead's stock fit is EDSY's shipyard fit.
  *
  * Credit and licence terms: ATTRIBUTIONS.md. Acquisition, revisions, derivation and
  * corrections: data/ships/SOURCES.md.
@@ -2904,11 +2904,11 @@
       },
       {
         "slot": "Slot05_Size1",
-        "symbol": "Int_CargoRack_Size1_Class1"
+        "symbol": "Int_SuperCruiseAssist"
       },
       {
         "slot": "Slot06_Size1",
-        "symbol": "Int_SuperCruiseAssist"
+        "symbol": "Int_DockingComputer_Advanced"
       },
       {
         "slot": "PlanetaryApproachSuite",

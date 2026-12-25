@@ -4,7 +4,8 @@
  *
  * Sources: EDCD/coriolis-data components, resolved to material symbols against the
  * materials domain; Operations and Anti-Guardian recipes from the Inara blueprint
- * registry and Frontier's Operations update notes.
+ * registry and Frontier's Operations update notes; the Heat Efficient Power Plant recipes
+ * from EDSY; the Rapid Plasma Accelerator recipe from direct in-game observation.
  *
  * Credit and licence terms: ATTRIBUTIONS.md. Acquisition, revisions, derivation and
  * corrections: data/ships/SOURCES.md.
@@ -7805,6 +7806,246 @@
       {
         "symbol": "MilitarySupercapacitors",
         "name": "Military Supercapacitors",
+        "count": 1
+      }
+    ]
+  },
+  "PlasmaAccelerator_Rapid": {
+    "2": [
+      {
+        "symbol": "MechanicalScrap",
+        "name": "Mechanical Scrap",
+        "count": 1
+      },
+      {
+        "symbol": "Vanadium",
+        "name": "Vanadium",
+        "count": 1
+      },
+      {
+        "symbol": "ConductiveComponents",
+        "name": "Conductive Components",
+        "count": 1
+      }
+    ],
+    "3": [
+      {
+        "symbol": "MechanicalScrap",
+        "name": "Mechanical Scrap",
+        "count": 1
+      },
+      {
+        "symbol": "Vanadium",
+        "name": "Vanadium",
+        "count": 1
+      },
+      {
+        "symbol": "ElectrochemicalArrays",
+        "name": "Electrochemical Arrays",
+        "count": 1
+      }
+    ],
+    "4": [
+      {
+        "symbol": "MechanicalEquipment",
+        "name": "Mechanical Equipment",
+        "count": 1
+      },
+      {
+        "symbol": "HighDensityComposites",
+        "name": "High Density Composites",
+        "count": 1
+      },
+      {
+        "symbol": "Tin",
+        "name": "Tin",
+        "count": 1
+      },
+      {
+        "symbol": "PolymerCapacitors",
+        "name": "Polymer Capacitors",
+        "count": 1
+      }
+    ],
+    "5": [
+      {
+        "symbol": "MechanicalComponents",
+        "name": "Mechanical Components",
+        "count": 1
+      },
+      {
+        "symbol": "FedProprietaryComposites",
+        "name": "Proprietary Composites",
+        "count": 1
+      },
+      {
+        "symbol": "EmbeddedFirmware",
+        "name": "Modified Embedded Firmware",
+        "count": 1
+      },
+      {
+        "symbol": "MilitarySupercapacitors",
+        "name": "Military Supercapacitors",
+        "count": 1
+      }
+    ]
+  },
+  "PowerPlant_HeatEfficientS5C5": {
+    "2": [
+      {
+        "symbol": "Sulphur",
+        "name": "Sulphur",
+        "count": 1
+      },
+      {
+        "symbol": "Iron",
+        "name": "Iron",
+        "count": 1
+      },
+      {
+        "symbol": "ConductiveComponents",
+        "name": "Conductive Components",
+        "count": 1
+      }
+    ],
+    "3": [
+      {
+        "symbol": "Iron",
+        "name": "Iron",
+        "count": 1
+      },
+      {
+        "symbol": "ConductiveComponents",
+        "name": "Conductive Components",
+        "count": 1
+      },
+      {
+        "symbol": "HeatExchangers",
+        "name": "Heat Exchangers",
+        "count": 1
+      }
+    ],
+    "4": [
+      {
+        "symbol": "ConductiveComponents",
+        "name": "Conductive Components",
+        "count": 1
+      },
+      {
+        "symbol": "HeatExchangers",
+        "name": "Heat Exchangers",
+        "count": 1
+      },
+      {
+        "symbol": "ConductiveCeramics",
+        "name": "Conductive Ceramics",
+        "count": 1
+      },
+      {
+        "symbol": "HeatVanes",
+        "name": "Heat Vanes",
+        "count": 1
+      }
+    ],
+    "5": [
+      {
+        "symbol": "DecodedEmissionData",
+        "name": "Decoded Emission Data",
+        "count": 1
+      },
+      {
+        "symbol": "ChemicalManipulators",
+        "name": "Chemical Manipulators",
+        "count": 1
+      },
+      {
+        "symbol": "ProtoHeatRadiators",
+        "name": "Proto Heat Radiators",
+        "count": 1
+      },
+      {
+        "symbol": "ExquisiteFocusCrystals",
+        "name": "Exquisite Focus Crystals",
+        "count": 1
+      }
+    ]
+  },
+  "PowerPlant_HeatEfficientS6C5": {
+    "2": [
+      {
+        "symbol": "Sulphur",
+        "name": "Sulphur",
+        "count": 1
+      },
+      {
+        "symbol": "Iron",
+        "name": "Iron",
+        "count": 1
+      },
+      {
+        "symbol": "ConductiveComponents",
+        "name": "Conductive Components",
+        "count": 1
+      }
+    ],
+    "3": [
+      {
+        "symbol": "Iron",
+        "name": "Iron",
+        "count": 1
+      },
+      {
+        "symbol": "ConductiveComponents",
+        "name": "Conductive Components",
+        "count": 1
+      },
+      {
+        "symbol": "HeatExchangers",
+        "name": "Heat Exchangers",
+        "count": 1
+      }
+    ],
+    "4": [
+      {
+        "symbol": "ConductiveComponents",
+        "name": "Conductive Components",
+        "count": 1
+      },
+      {
+        "symbol": "HeatExchangers",
+        "name": "Heat Exchangers",
+        "count": 1
+      },
+      {
+        "symbol": "ConductiveCeramics",
+        "name": "Conductive Ceramics",
+        "count": 1
+      },
+      {
+        "symbol": "HeatVanes",
+        "name": "Heat Vanes",
+        "count": 1
+      }
+    ],
+    "5": [
+      {
+        "symbol": "DecodedEmissionData",
+        "name": "Decoded Emission Data",
+        "count": 1
+      },
+      {
+        "symbol": "ChemicalManipulators",
+        "name": "Chemical Manipulators",
+        "count": 1
+      },
+      {
+        "symbol": "ProtoHeatRadiators",
+        "name": "Proto Heat Radiators",
+        "count": 1
+      },
+      {
+        "symbol": "ExquisiteFocusCrystals",
+        "name": "Exquisite Focus Crystals",
         "count": 1
       }
     ]

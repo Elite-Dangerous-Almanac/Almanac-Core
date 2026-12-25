@@ -885,6 +885,9 @@
     "Int_MkIILargeBuggyBay_Size2_Class3": "Mk II Large Planetary Vehicle Hangar",
     "Int_MkIILargeBuggyBay_Size4_Class3": "Mk II Large Planetary Vehicle Hangar",
     "Int_MkIILargeBuggyBay_Size6_Class3": "Mk II Large Planetary Vehicle Hangar",
+    "Int_MkIILargeBuggyBay_Size2_Class3_Free": "Mk II Large Planetary Vehicle Hangar",
+    "Int_MkIILargeBuggyBay_Size4_Class3_Free": "Mk II Large Planetary Vehicle Hangar",
+    "Int_MkIILargeBuggyBay_Size6_Class3_Free": "Mk II Large Planetary Vehicle Hangar",
     "Int_PlanetApproachSuite": "Planetary Approach Suite",
     "Int_CorrosionProofCargoRack_Size1_Class1": "Corrosion Resistant Cargo Rack",
     "Int_CorrosionProofCargoRack_Size1_Class2": "Corrosion Resistant Cargo Rack",
@@ -1206,6 +1209,9 @@
     "Hpt_Cannon_Gimbal_Medium_Burst": "Concord Cannon",
     "Hpt_MiningToolV2_Fixed_Large": "Mining Volley Repeater",
     "Hpt_MkIIPlasmaShockAutocannon_Fixed_Large": "Mk II Plasma Shock Accelerator",
+    "Hpt_FSDDestabiliserMineLauncher_Fixed_Small": "FSD Destabiliser Mine Launcher",
+    "Hpt_FSDDestabiliserMineLauncher_Fixed_Medium": "FSD Destabiliser Mine Launcher",
+    "Hpt_FSDDestabiliserMineLauncher_Fixed_Large": "FSD Destabiliser Mine Launcher",
     "Hpt_ChaffLauncher_Tiny": "Chaff Launcher",
     "Hpt_ElectronicCountermeasure_Tiny": "Electronic Countermeasure",
     "Hpt_HeatSinkLauncher_Turret_Tiny": "Heat Sink Launcher",
@@ -2204,6 +2210,14 @@
       "fr": "Accélérateur de plasma Mk II",
       "pt": "Acelerador de impacto de plasma da Mk II",
       "ru": "Плазменный шоковый ускоритель Mk II"
+    },
+    "FSD Destabiliser Mine Launcher": {
+      "en": "FSD Destabiliser Mine Launcher",
+      "de": "FSA-Destabilisatorminenwerfer",
+      "es": "Lanzaminas desestabilizador de MDD",
+      "fr": "Lance-mines déstabilisatrices de FSD",
+      "pt": "Lança mina desestabilizadora de MDD",
+      "ru": "Миномет с дестабилизатором FSD"
     },
     "Chaff Launcher": {
       "en": "Chaff Launcher",

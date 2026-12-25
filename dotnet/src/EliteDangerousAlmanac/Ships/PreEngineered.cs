@@ -110,7 +110,7 @@ public sealed record PreEngineeredVariant(
 /// <para>
 /// A Mercenary article is bought at grade 1. A measured bespoke recipe starts at grade 2.
 /// Price the remaining upgrade with <see cref="BlueprintCosts.FindClimbCost"/>. It returns
-/// <see langword="null"/> when numeric grades and costs are not measured. A community-goal or
+/// <see langword="null"/> when the costs of the recipe are not known. A community-goal or
 /// tech-broker article instead names a fixed reward, and its blueprint identifier grants no
 /// recipe to the stock module.
 /// </para>

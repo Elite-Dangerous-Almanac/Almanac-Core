@@ -329,7 +329,8 @@ filled with that hull's stock article whenever the event did not leave a fitting
 a size-8 plant in a size-2 mount, anything at all in the cargo hatch), or none at all.
 Only those four kinds are corrected this way: every other optional, hardpoint or utility
 mount may stand empty, so an article the catalogue resolves but the mount refuses is left
-where the event put it, for `validation` to report. A stock replacement carries the source's
+where the event put it, for `validation` to report. The exception is a module the game fits
+to no mount, such as a Kill Warrant Scanner: the import removes it. A stock replacement carries the source's
 `On`, `Priority` and `Health` across but none of its engineering or captured value.
 
 The approach suite is on that list because a source silent about it is not a build that

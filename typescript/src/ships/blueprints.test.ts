@@ -3,7 +3,6 @@ import assert from 'node:assert/strict';
 
 import { BLUEPRINTS, getBlueprint, getBlueprintGrade } from './blueprints.js';
 import { resolveBlueprintForModule } from './blueprint-journal.js';
-import { PRE_ENGINEERED_MODULES } from './pre-engineered.js';
 import fixture from '../../../fixtures/ships/engineering.jsonc' with { type: 'json' };
 
 test('every blueprint carries a display name and grades', () => {
@@ -12,13 +11,8 @@ test('every blueprint carries a display name and grades', () => {
             typeof bp.name === 'string' && bp.name.length > 0,
             `${blueprintSymbol} has no name`,
         );
-        // Only a Mercenary recipe whose climb is not measured has no grades.
-        const unmeasuredMercenary = PRE_ENGINEERED_MODULES.some(
-            (variant) =>
-                variant.acquisition === 'mercenary' && variant.blueprintSymbol === blueprintSymbol,
-        );
         assert.ok(
-            bp.grades && (Object.keys(bp.grades).length > 0 || unmeasuredMercenary),
+            bp.grades && Object.keys(bp.grades).length > 0,
             `${blueprintSymbol} has no grades`,
         );
     }

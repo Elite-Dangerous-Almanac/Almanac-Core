@@ -21,7 +21,6 @@ import { getModuleBySymbol } from './modules.js';
 import { ALL_MODULES } from './modules-all.js';
 import { baseStats } from './internal/module-stat-labels.js';
 import fixture from '../../../fixtures/ships/pre-engineered.jsonc' with { type: 'json' };
-import engineeringFixture from '../../../fixtures/ships/engineering.jsonc' with { type: 'json' };
 
 test(`the catalogue holds ${fixture.count} pre-engineered variants`, () => {
     assert.equal(PRE_ENGINEERED_MODULES.length, fixture.count);
@@ -189,17 +188,12 @@ test('every Mercenary module arrives at grade 1 and exposes only measured climbs
             `${variant.blueprintSymbol}: upgrade grades`,
         );
         const topGrade = grades.at(-1)!;
-        // A measured recipe carries its Merc Coin costs, unless the fixture names it as
-        // unpriced, and appears in the public route list.
-        const cost = getBlueprintCost(variant.blueprintSymbol, topGrade, variant.grade);
-        if (engineeringFixture.unpricedRecipes.includes(variant.blueprintSymbol)) {
-            assert.equal(cost, null, `${variant.blueprintSymbol}: unpriced`);
-        } else {
-            assert.ok(
-                (cost?.mercCoins ?? 0) > 0,
-                `${variant.symbol}: ${variant.blueprintSymbol} prices no Merc Coin above grade ${variant.grade}`,
-            );
-        }
+        // A measured recipe carries its Merc Coin costs and appears in the public route list.
+        assert.ok(
+            (getBlueprintCost(variant.blueprintSymbol, topGrade, variant.grade)?.mercCoins ?? 0) >
+                0,
+            `${variant.symbol}: ${variant.blueprintSymbol} prices no Merc Coin above grade ${variant.grade}`,
+        );
         assert.deepEqual(
             availableBlueprintsFor(variant.symbol).find(
                 (candidate) => candidate.blueprintSymbol === variant.blueprintSymbol,

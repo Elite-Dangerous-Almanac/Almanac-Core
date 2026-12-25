@@ -103,7 +103,10 @@ a verbatim copy produced at build time — edit this file, never the copy.
   engineering menus, per-ship module-count limits and fitted stabiliser increases, the
   baseline per-hull maximum heat dissipation, the
   Lynx Highliner's hull/slot figures and zero-pip minimum pitch, the prices of the Anaconda
-  Mk II, its armour and the size-6 Mk II Cargo Rack, the hull restrictions that name the
+  Mk II, its armour and the size-6 Mk II Cargo Rack, the prices and the stock fit of the
+  Copperhead, the prices of its armour and of most modules released with it, the boot time and
+  the rate of fire of the FSD Destabiliser Mine Launchers, the Heat
+  Efficient Power Plant recipes and their Merc Coin costs, the hull restrictions that name the
   Anaconda Mk II, two values of its stock fit and the Imperial Clipper's stock fuel tank,
   the journal slot names,
   localized module, blueprint, experimental-effect and engineering option-group names, and the
