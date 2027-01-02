@@ -106,6 +106,9 @@ public enum ModuleExclusionGroup
     /// <summary>Docking computers.</summary>
     DockingComputer,
 
+    /// <summary>Emissions Sink Stabilisers.</summary>
+    EmissionsSinkStabiliser,
+
     /// <summary>Experimental module stabilisers.</summary>
     ExperimentalModuleStabiliser,
 

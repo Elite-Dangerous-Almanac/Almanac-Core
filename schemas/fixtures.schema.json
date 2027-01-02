@@ -175,6 +175,7 @@
         "ships/builds/mandalay-exploration-2.jsonc",
         "ships/builds/mandalay-exploration-3.jsonc",
         "ships/builds/mandalay-exploration.jsonc",
+        "ships/builds/mediumsmuggler01-trade.jsonc",
         "ships/builds/mediumtransport01-passenger-2.jsonc",
         "ships/builds/mediumtransport01-passenger-3.jsonc",
         "ships/builds/mediumtransport01-passenger.jsonc",
@@ -263,6 +264,8 @@
         "ships/journal-anaconda-mk-ii.jsonc",
         "ships/journal-anaconda-slapaconda.jsonc",
         "ships/journal-cobra-mkv.jsonc",
+        "ships/journal-copperhead-stock.jsonc",
+        "ships/journal-copperhead.jsonc",
         "ships/journal-corsair.jsonc",
         "ships/journal-federation-corvette-beams.jsonc",
         "ships/journal-federation-corvette-mixed.jsonc",
@@ -277,6 +280,7 @@
         "ships/journal-panther-mkii-fat-arse.jsonc",
         "ships/journal-python-mkii-antixeno.jsonc",
         "ships/journal-python-mkii-spire-ops.jsonc",
+        "ships/journal-the-deep-black-heat-efficient.jsonc",
         "ships/journal-the-deep-black.jsonc",
         "ships/journal-viper-mkiv.jsonc"
       ]
@@ -2976,6 +2980,49 @@
                 "speed"
               ]
             },
+            "copperhead": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "armour": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": { "hitPoints": { "type": "integer" } },
+                  "required": ["hitPoints"]
+                },
+                "build": { "type": "string" },
+                "jumpRange": { "$ref": "#/definitions/sharedac4e5a0d50b6" },
+                "mass": { "$ref": "#/definitions/shared54b60d04390f" },
+                "note": { "type": "string" },
+                "observedShipName": { "type": "string" },
+                "offense": { "$ref": "#/definitions/sharedf1ce456c98ce" },
+                "power": { "$ref": "#/definitions/sharedd1a4c2fe75fe" },
+                "shields": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "regeneration": {
+                      "$ref": "#/definitions/sharedfd36fde00a4f"
+                    },
+                    "strength": { "type": "number" }
+                  },
+                  "required": ["regeneration", "strength"]
+                },
+                "speed": { "$ref": "#/definitions/shared0e2874268fa0" }
+              },
+              "required": [
+                "armour",
+                "build",
+                "jumpRange",
+                "mass",
+                "note",
+                "observedShipName",
+                "offense",
+                "power",
+                "shields",
+                "speed"
+              ]
+            },
             "deepBlack": {
               "type": "object",
               "additionalProperties": false,
@@ -3226,6 +3273,7 @@
           "required": [
             "anacondaMkII",
             "cobraMkV",
+            "copperhead",
             "deepBlack",
             "fatArse",
             "federalCorvetteBeams",
@@ -4699,7 +4747,6 @@
         "HullHealth",
         "MaxJumpRange",
         "Modules",
-        "ModulesValue",
         "Rebuy",
         "Ship",
         "ShipID",
@@ -5013,6 +5060,22 @@
         },
         "familyCounts": { "$ref": "#/definitions/sharedfe8959703dc9" },
         "familyGroupCounts": { "$ref": "#/definitions/sharedfe8959703dc9" },
+        "perShipLimits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "exclusionGroup": {
+                "anyOf": [{ "type": "string" }, { "type": "null" }]
+              },
+              "ship": { "type": "string" },
+              "slots": { "type": "array", "items": { "type": "string" } },
+              "symbol": { "type": "string" }
+            },
+            "required": ["exclusionGroup", "ship", "slots", "symbol"]
+          }
+        },
         "records": {
           "type": "array",
           "items": {
@@ -5093,6 +5156,7 @@
         "families",
         "familyCounts",
         "familyGroupCounts",
+        "perShipLimits",
         "records",
         "shipArmour",
         "slotCounts"
@@ -8861,25 +8925,11 @@
                 "type": "object",
                 "additionalProperties": false,
                 "properties": {
-                  "1": {
-                    "type": "object",
-                    "additionalProperties": false,
-                    "properties": {
-                      "damage": { "type": "string" },
-                      "heatEfficiency": { "type": "string" },
-                      "integrity": { "type": "string" },
-                      "mass": { "type": "string" },
-                      "powerCapacity": { "type": "string" },
-                      "rateOfFire": { "type": "string" },
-                      "reloadTime": { "type": "string" },
-                      "shotSpeed": { "type": "string" },
-                      "thermalLoad": { "type": "string" }
-                    }
-                  },
-                  "2": { "$ref": "#/definitions/shared4d6c3b65f39f" },
-                  "3": { "$ref": "#/definitions/shared4d6c3b65f39f" },
-                  "4": { "$ref": "#/definitions/shared4d6c3b65f39f" },
-                  "5": { "$ref": "#/definitions/shared4d6c3b65f39f" }
+                  "1": { "$ref": "#/definitions/shared7aaeb771cc0b" },
+                  "2": { "$ref": "#/definitions/shared7aaeb771cc0b" },
+                  "3": { "$ref": "#/definitions/shared7aaeb771cc0b" },
+                  "4": { "$ref": "#/definitions/shared7aaeb771cc0b" },
+                  "5": { "$ref": "#/definitions/shared7aaeb771cc0b" }
                 },
                 "required": ["1"]
               },
@@ -11016,24 +11066,6 @@
       },
       "required": ["regeneration", "resistances", "strength"]
     },
-    "shared4d6c3b65f39f": {
-      "type": "object",
-      "additionalProperties": false,
-      "properties": {
-        "damage": { "type": "string" },
-        "rateOfFire": { "type": "string" },
-        "reloadTime": { "type": "string" },
-        "shotSpeed": { "type": "string" },
-        "thermalLoad": { "type": "string" }
-      },
-      "required": [
-        "damage",
-        "rateOfFire",
-        "reloadTime",
-        "shotSpeed",
-        "thermalLoad"
-      ]
-    },
     "shared4e11e78be2af": {
       "type": "object",
       "additionalProperties": false,
@@ -11322,6 +11354,21 @@
         "sourceSymbol": { "type": "string" }
       },
       "required": ["action", "mount", "sourceSymbol"]
+    },
+    "shared7aaeb771cc0b": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "damage": { "type": "string" },
+        "heatEfficiency": { "type": "string" },
+        "integrity": { "type": "string" },
+        "mass": { "type": "string" },
+        "powerCapacity": { "type": "string" },
+        "rateOfFire": { "type": "string" },
+        "reloadTime": { "type": "string" },
+        "shotSpeed": { "type": "string" },
+        "thermalLoad": { "type": "string" }
+      }
     },
     "shared7b6129ca1093": {
       "type": "object",

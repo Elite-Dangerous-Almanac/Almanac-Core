@@ -28,6 +28,8 @@ Referred to throughout by source name; the pin is here, once.
 | Elite Dangerous Large Planetary Vehicle Hangar readings                                         | observation of the hangars before their release, plus outfitting and journal `ModuleBuy` readings at a 10% and 2.5% discount                                                | 2026-09-02 UTC |
 | Elite Dangerous in-game Mk II outfitting check                                                  | no game version recorded; direct in-game observation of where outfitting offers the Mining Volley Repeater and the Mk II SCO frame shift drive                              | 2026-10-22 UTC |
 | Elite Dangerous Copperhead observation | game update of 2026-12-08; direct in-game observation and installed game files: the Copperhead, its armour, starter loadout and gunsights, the update's modules and Mercenary articles, and the unfittable Kill Warrant Scanners; workshop readings 2026-12-11 UTC; Rapid Plasma Accelerator costs and the FSD Destabiliser Mine Launcher outfitting reading 2026-12-25 UTC | 2026-12-11 UTC |
+| Elite Dangerous Copperhead captures | no game version recorded; two journal `Loadout` events of one Copperhead, the shipyard fit and a cargo fit; the statistics panel of the cargo fit; an outfitting check of how many Manifest Scan Neutralisers, Scanner Scramblers and Emissions Sink Stabilisers one ship takes | 2026-12-31 UTC |
+| Elite Dangerous Heat Efficient Power Plant reading | no game version recorded; direct in-game observation of the 6A recipe at grades 2–5: the stats and their percentage changes, the materials and the Merc Coin; a journal `Loadout` event that carries the recipe at grade 5 | 2027-01-02 UTC |
 
 Every `eddb.js` derivation uses the baseline snapshot unless its catalogue note or its
 entry in this file names another snapshot: the Vessel Hangar snapshot, the 2026-10-21
@@ -232,7 +234,8 @@ identity from FDevIDs, stats and slots from coriolis-data, joined on `symbol`.
   EDSY's 2026-12-11 snapshot: the shipyard fit, with ordinary cargo racks in
   `Slot02_Size6`, `Slot03_Size5`, `Slot04_Size5` and `Slot08_Size4`. EDSY derives a
   hull's bare price from its retail price and its stock fit, so the two agree by
-  construction and do not confirm the fit.
+  construction and do not confirm the fit. The Copperhead captures, pinned above, do:
+  the journal of the shipyard fit states the same module in every mount.
   - **Rejected alternative:** the starter loadout compiled into the game
     (`mediumsmuggler01_starter`, in the Copperhead observation) has the same core,
     weapons, shield generator and assists, but no cargo racks. The catalogue stores what
@@ -482,8 +485,10 @@ cosmetic slots are outside the hull layout.
   a `name`. The FDevIDs Copperhead revision, pinned above, supplies the `entitlement`
   `ELITE_V_MEDIUM_SMUGGLER_01` and agrees with the observed symbol and name. EDSY's
   2026-12-11 snapshot, pinned above, supplies `hullCost` and `retailCost`. It agrees
-  with every stat it carries except `heatDissipation` (§Ships). No journal capture of a
-  Copperhead is in the build corpus (#127).
+  with every stat it carries except `heatDissipation` (§Ships). The Copperhead captures,
+  pinned above, reproduce the hull mass, speeds, rotation rates, shield and armour that the
+  game shows. Both come from one ship, so the build corpus holds one Copperhead build and
+  needs a second (#127).
 
 ## Modules (outfitting)
 
@@ -1364,9 +1369,14 @@ and size-6 racks): here the discount is stated rather than solved for.
     share one group), fuel scoops, refineries, frame-shift-drive interdictors, Guardian
     FSD boosters, vessel hangars, docking computers, supercruise assist, multi-limpet
     controllers, the two scanner families, experimental module stabilisers, and the five
-    one-per-ship utility families. EDSY sets every one of those limits to `1`. The
-    modules of the 2026-12-08 update carry none, because no in-game check confirms
-    EDSY's grouping of them (#130). EDSY's
+    one-per-ship utility families. EDSY sets every one of those limits to `1`.
+    The outfitting check in the Copperhead captures, pinned above, covers three modules of
+    the 2026-12-08 update. One ship takes one Emissions Sink Stabiliser, so the record
+    carries a group of its own, `emissionsSinkStabiliser`. One ship takes several Manifest
+    Scan Neutralisers and several Scanner Scramblers, so those records carry no group.
+    EDSY's 2026-12-11 snapshot puts the Emissions Sink Stabiliser in the group of the
+    Experimental Weapon Stabilisers. No in-game check fits one beside the other, so that
+    shared group is not stored (#130). EDSY's
     three legacy discovery scanners are absent because they
     are not current outfitting records; `Int_SupercruiseAssist` matches EDSY's
     `Int_SuperCruiseAssist` case-insensitively, as Frontier symbols are matched elsewhere.
@@ -1412,7 +1422,10 @@ Records that the baseline coriolis-data and FDevIDs revisions do not carry:
   The FDevIDs Copperhead revision agrees with each symbol and name.
   - `Hpt_ManifestScanNeutraliser`, **Manifest Scan Neutraliser**, and
     `Int_SilentRunning_MkII_Size2_Class3`, **Emissions Sink Stabiliser**: Copperhead
-    only.
+    only. The neutraliser's `thermalLoad` is 50. The statistics panel in the Copperhead
+    captures, pinned above, shows a total thermal load of 50.0 for a fit whose only
+    hardpoint or utility module is the neutraliser. The activation block that the
+    Copperhead observation reads stores the same number.
   - `Hpt_ScanJammer`, **Scanner Scrambler**: any utility mount on any hull.
   - `Int_LargeCargoRack_Size5_Class1`, the size-5 **Mk II Cargo Rack**: 48 t, zero mass.
     Its restrictions follow the other Mk II Cargo Racks (§"Deliberate stat fields"). The
@@ -1767,9 +1780,10 @@ up straight through with no disambiguation at all. Both paths are evidence that
   `blueprint-journal-names.jsonc` maps a recipe id only when the id the game writes for it
   is a key some _other_ record already answers to. Every other recipe needs no entry for
   one of two reasons: its key already is the id a journal writes (including Anti-Guardian
-  Zone Resistance as `GuardianModule_Sturdy`), or it is an Operations id for
-  which no journal spelling has been observed — most of them recipes a module is sold
-  already carrying, and four recipes a player rolls at an engineer. The three that do are
+  Zone Resistance as `GuardianModule_Sturdy`), or it is an Operations id that no journal
+  capture carries. The captures do carry some Operations ids, and each is the stored key:
+  `FuelScoop_Efficiency`, `ModuleReinforcement_HeavyDuty`,
+  `DetailedSurfaceScanner_LongRange` and `PowerPlant_HeatEfficientS6C5`. The three that do are
   `Scanner_LongRange` and `Scanner_WideAngle`, coriolis keys
   for recipes the game writes as `Sensor_LongRange` / `Sensor_WideAngle` — the same ids it
   writes for the sensor suites' own Long Range and Wide Angle, which are different recipes
@@ -1822,14 +1836,12 @@ up straight through with no disambiguation at all. Both paths are evidence that
     `recipe_railgun_longshot` is `RailGun_LongShot`. Only the case was changed: no letter
     was added, removed or altered, and word boundaries come from each recipe's own display
     name ("Module Reinforcement Package — Heavy duty").
-  - **Seven of these keys are almost certainly not journal ids in any casing.**
-    `PowerDistributorS3C2_SupportFocused` and its four siblings, and
-    `CargoRackS5C1_Extended` / `CargoRackS6C1_Extended`, embed a module size and class in
-    the id. No blueprint Frontier writes is named that way — a journal spells the _module_
-    `Int_CargoRack_Size5_Class1` and the _recipe_ separately. They read as Inara SKU ids
-    for particular pre-engineered purchases. Dropping the prefix and casing them makes them
-    consistent with their neighbours; it does not establish them as journal ids, and no
-    observation covers them either way.
+  - **Some of these keys embed a module size and class.** They are
+    `PowerDistributorS3C2_SupportFocused` and its four siblings, `CargoRackS5C1_Extended`,
+    `CargoRackS6C1_Extended`, `PowerPlant_HeatEfficientS5C5` and
+    `PowerPlant_HeatEfficientS6C5`. The game writes ids of this form: the journal event in
+    the Heat Efficient Power Plant reading, pinned above, states
+    `PowerPlant_HeatEfficientS6C5`. No capture carries the others.
   - **No key keeps the `recipe_` prefix, including the Anti-Guardian ones.** Inara
     publishes that recipe twice — `recipe_guardianmodule_sturdy` and
     `recipe_guardianweapon_sturdy` — but its real name _is_ known,
@@ -1877,8 +1889,16 @@ up straight through with no disambiguation at all. Both paths are evidence that
     changes, the materials and the Merc Coin per roll from it. EDSY states the Merc Coin
     in a comment beside each recipe. Its comment on Multi-Cannon — Rapid phase gives the
     amounts Inara publishes for that recipe. EDSY's grade-1 changes agree with the
-    workshop readings. No in-game reading covers grades 2–5 (#129), and Inara lists the
-    recipe without values.
+    workshop readings. Inara lists the recipe without values.
+    The Heat Efficient Power Plant reading, pinned above, covers the 6A recipe at grades
+    2–5. Its displayed values agree with every EDSY change, material and Merc Coin amount.
+    - **Correction at grade 5.** Its journal event states an integrity of 100.691727 from
+      124 and a power capacity of 22.357895 from 25.2. Those are changes of −18.797% and
+      −11.2782%. EDSY rounds them to −18.8% and −11.28%. The journal wins, and its mass and
+      heat efficiency agree with EDSY exactly.
+    - **No in-game reading covers grades 2–5 of the 5A recipe (#129).** EDSY gives the 5A
+      recipe the same changes, materials and Merc Coin as the 6A recipe. The 5A recipe
+      therefore takes the two grade-5 corrections too.
   - **Direct in-game observation supplies the Rapid Plasma costs.** The observation was
     acquired 2026-12-25 UTC. It gives the materials and the Merc Coin per roll at grades
     2–5. EDSY's 2026-12-11 snapshot gives the same materials and marks the Merc Coin as
@@ -1946,8 +1966,8 @@ up straight through with no disambiguation at all. Both paths are evidence that
   - **One published recipe, several stored ids, one set of amounts.** Inara publishes a
     single page for Cargo Rack — Extended, Power Distributor — Support focused, Fragment
     Cannon — Double screaming and Seeker Missile Rack — Lockdown, while this repository
-    keys each as two or five per-SKU ids (see "Seven of these keys are almost certainly not
-    journal ids" above). Those ids already carry **identical material recipes** at every
+    keys each as two or five per-size ids (see "Some of these keys embed a module size and
+    class" above). Those ids already carry **identical material recipes** at every
     stored grade, from that same one page; their Merc-Coin amounts are identical for the same
     reason, and are not a claim that the sizes were separately observed to cost the same.
   - **The Extended Cargo Rack rows omit Inara's grade 5.** Inara publishes grade-5

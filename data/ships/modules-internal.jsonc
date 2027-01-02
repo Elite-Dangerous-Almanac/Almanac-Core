@@ -7832,6 +7832,7 @@
     "name": "Emissions Sink Stabiliser",
     "class": 2,
     "rating": "F",
+    "exclusionGroup": "emissionsSinkStabiliser",
     "mass": 0,
     "integrity": 20,
     "powerDraw": 0.9,

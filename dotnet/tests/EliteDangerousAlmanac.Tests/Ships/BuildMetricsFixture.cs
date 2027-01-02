@@ -150,7 +150,8 @@ internal sealed class InGameArmourFixture
     /// <summary>The panel's armour rating, which is the hull hardness, where the case states one.</summary>
     public PanelReading? Hardness { get; set; }
 
-    public InGameResistancesFixture Resistances { get; set; } = new();
+    /// <summary>The hull resistances, where the case states them.</summary>
+    public InGameResistancesFixture? Resistances { get; set; }
 }
 
 /// <summary>The three resistances the panel shows.</summary>

@@ -2395,6 +2395,14 @@
         "unmapped": []
       },
       {
+        "file": "journal-the-deep-black-heat-efficient.jsonc",
+        "stated": 39,
+        "mapped": 39,
+        "exact": 35,
+        "withinFloatNoise": 4,
+        "unmapped": []
+      },
+      {
         "file": "slef-the-deep-black.jsonc",
         "stated": 35,
         "mapped": 35,
@@ -2590,6 +2598,21 @@
         "file": "journal-the-deep-black.jsonc",
         "unladenMass": 1122.299927,
         "maxJumpRange": 97.452194
+      },
+      {
+        "file": "journal-the-deep-black-heat-efficient.jsonc",
+        "unladenMass": 1129.299927,
+        "maxJumpRange": 96.916443
+      },
+      {
+        "file": "journal-copperhead.jsonc",
+        "unladenMass": 483,
+        "maxJumpRange": 27.765488
+      },
+      {
+        "file": "journal-copperhead-stock.jsonc",
+        "unladenMass": 554,
+        "maxJumpRange": 14.673339
       },
       {
         "file": "journal-anaconda-mk-ii.jsonc",

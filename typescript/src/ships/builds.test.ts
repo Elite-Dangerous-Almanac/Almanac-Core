@@ -140,11 +140,11 @@ test('the corpus covers every hull with at most 5 builds and unique ids', () => 
     }
     // The Anaconda Mk II has one build, from one ship; it needs a second:
     // https://github.com/Elite-Dangerous-Almanac/Almanac-Core/issues/83
-    // The Copperhead has no build:
+    // The Copperhead has one build, from one ship; it needs a second:
     // https://github.com/Elite-Dangerous-Almanac/Almanac-Core/issues/127
     const minimum = new Map([
         ['AnacondaMkII', 1],
-        ['MediumSmuggler01', 0],
+        ['MediumSmuggler01', 1],
     ]);
     for (const ship of SHIPS) {
         const least = minimum.get(ship.symbol) ?? 2;
@@ -158,11 +158,7 @@ test('the corpus covers every hull with at most 5 builds and unique ids', () => 
             assert.equal(count, least, `${ship.symbol}: remove the exemption`);
         }
     }
-    assert.equal(
-        perHull.size,
-        SHIPS.filter((ship) => minimum.get(ship.symbol) !== 0).length,
-        'every hull in the shipyard without an exemption has builds',
-    );
+    assert.equal(perHull.size, SHIPS.length, 'every build names a hull in the shipyard');
 });
 
 test('every corpus module fits and import restores the mounts it omits', () => {

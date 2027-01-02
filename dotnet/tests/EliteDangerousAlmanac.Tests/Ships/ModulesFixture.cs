@@ -18,12 +18,28 @@ internal sealed class ModulesFixture
     /// <summary>How many records carry an exclusion group.</summary>
     public int ExclusionGroupCount { get; set; }
 
+    /// <summary>What the game says of a second copy of a module on one ship.</summary>
+    public List<PerShipLimitFixture> PerShipLimits { get; set; } = [];
+
     /// <summary>How many records name each fixed mount, and how many name none.</summary>
     public Dictionary<string, int> SlotCounts { get; set; } = [];
 
     public List<ModuleFixtureRecord> Records { get; set; } = [];
 
     public ShipArmourFixture ShipArmour { get; set; } = new();
+}
+
+/// <summary>One module, and two mounts of one ship that each take it alone.</summary>
+internal sealed class PerShipLimitFixture
+{
+    public string Ship { get; set; } = string.Empty;
+
+    public string Symbol { get; set; } = string.Empty;
+
+    public List<string> Slots { get; set; } = [];
+
+    /// <summary>The group that refuses the second copy, or null where the game takes it.</summary>
+    public string? ExclusionGroup { get; set; }
 }
 
 /// <summary>One pinned outfitting family.</summary>

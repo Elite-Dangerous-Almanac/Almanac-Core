@@ -669,6 +669,7 @@
     "integrity": 70,
     "powerDraw": 0.4,
     "bootTime": 0,
+    "thermalLoad": 50,
     "restrictedToShips": [
       "MediumSmuggler01"
     ],

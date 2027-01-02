@@ -1354,6 +1354,46 @@ type FixtureShipsBuildMetrics = {
                 yaw: number;
             };
         };
+        copperhead: {
+            armour: {
+                hitPoints: number;
+            };
+            build: string;
+            jumpRange: {
+                fullTank: number;
+            };
+            mass: {
+                current: number;
+                maximum: number;
+            };
+            note: string;
+            observedShipName: string;
+            offense: {
+                damagePerSecond: number;
+                distributorDraw: number;
+                thermalLoad: number;
+            };
+            power: {
+                available: number;
+                deployed: number;
+                includesDisabledModules: boolean;
+                retracted: number;
+            };
+            shields: {
+                regeneration: {
+                    broken: number;
+                    standard: number;
+                };
+                strength: number;
+            };
+            speed: {
+                boost: number;
+                pitch: number;
+                roll: number;
+                top: number;
+                yaw: number;
+            };
+        };
         deepBlack: {
             armour: {
                 hitPoints: number;
@@ -2762,6 +2802,68 @@ declare module '*/fixtures/ships/journal-cobra-mkv.jsonc' {
     export default value;
 }
 
+type FixtureShipsJournalCopperheadStock = {
+    CargoCapacity: number;
+    FuelCapacity: {
+        Main: number;
+        Reserve: number;
+    };
+    HullHealth: number;
+    MaxJumpRange: number;
+    Modules: {
+        Health: number;
+        Item: string;
+        On: boolean;
+        Priority: number;
+        Slot: string;
+    }[];
+    Rebuy: number;
+    Ship: string;
+    ShipID: number;
+    ShipIdent: string;
+    ShipName: string;
+    UnladenMass: number;
+    event: string;
+    timestamp: string;
+};
+
+declare module '*/fixtures/ships/journal-copperhead-stock.jsonc' {
+    const value: FixtureShipsJournalCopperheadStock;
+    export default value;
+}
+
+type FixtureShipsJournalCopperhead = {
+    CargoCapacity: number;
+    FuelCapacity: {
+        Main: number;
+        Reserve: number;
+    };
+    HullHealth: number;
+    MaxJumpRange: number;
+    Modules: {
+        Health: number;
+        Item: string;
+        On: boolean;
+        Priority: number;
+        Slot: string;
+        Value?: number;
+    }[];
+    ModulesValue: number;
+    Rebuy: number;
+    Ship: string;
+    ShipID: number;
+    ShipIdent: string;
+    ShipName: string;
+    UnladenMass: number;
+    event: string;
+    timestamp: string;
+};
+
+declare module '*/fixtures/ships/journal-copperhead.jsonc' {
+    const value: FixtureShipsJournalCopperhead;
+    export default value;
+}
+
 type FixtureShipsJournalCorsair = {
     CargoCapacity: number;
     FuelCapacity: {
@@ -3460,6 +3562,56 @@ declare module '*/fixtures/ships/journal-python-mkii-spire-ops.jsonc' {
     export default value;
 }
 
+type FixtureShipsJournalTheDeepBlackHeatEfficient = {
+    CargoCapacity: number;
+    FuelCapacity: {
+        Main: number;
+        Reserve: number;
+    };
+    HullHealth: number;
+    MaxJumpRange: number;
+    Modules: {
+        AmmoInClip?: number;
+        AmmoInHopper?: number;
+        Engineering?: {
+            BlueprintID: number;
+            BlueprintName: string;
+            Engineer?: string;
+            EngineerID: number;
+            ExperimentalEffect?: string;
+            ExperimentalEffect_Localised?: string;
+            Level: number;
+            Modifiers: {
+                Label: string;
+                LessIsGood: number;
+                OriginalValue: number;
+                Value: number;
+            }[];
+            Quality: number;
+        };
+        Health: number;
+        Item: string;
+        On: boolean;
+        Priority: number;
+        Slot: string;
+        Value?: number;
+    }[];
+    ModulesValue: number;
+    Rebuy: number;
+    Ship: string;
+    ShipID: number;
+    ShipIdent: string;
+    ShipName: string;
+    UnladenMass: number;
+    event: string;
+    timestamp: string;
+};
+
+declare module '*/fixtures/ships/journal-the-deep-black-heat-efficient.jsonc' {
+    const value: FixtureShipsJournalTheDeepBlackHeatEfficient;
+    export default value;
+}
+
 type FixtureShipsJournalTheDeepBlack = {
     CargoCapacity: number;
     FuelCapacity: {
@@ -3718,6 +3870,12 @@ type FixtureShipsModules = {
         internal: number;
         utility: number;
     };
+    perShipLimits: {
+        exclusionGroup: string | null;
+        ship: string;
+        slots: string[];
+        symbol: string;
+    }[];
     records: {
         category: string;
         class: number;
@@ -5857,32 +6015,48 @@ type FixtureShipsPreEngineered = {
                 thermalLoad?: string;
             };
             '2'?: {
-                damage: string;
-                rateOfFire: string;
-                reloadTime: string;
-                shotSpeed: string;
-                thermalLoad: string;
+                damage?: string;
+                heatEfficiency?: string;
+                integrity?: string;
+                mass?: string;
+                powerCapacity?: string;
+                rateOfFire?: string;
+                reloadTime?: string;
+                shotSpeed?: string;
+                thermalLoad?: string;
             };
             '3'?: {
-                damage: string;
-                rateOfFire: string;
-                reloadTime: string;
-                shotSpeed: string;
-                thermalLoad: string;
+                damage?: string;
+                heatEfficiency?: string;
+                integrity?: string;
+                mass?: string;
+                powerCapacity?: string;
+                rateOfFire?: string;
+                reloadTime?: string;
+                shotSpeed?: string;
+                thermalLoad?: string;
             };
             '4'?: {
-                damage: string;
-                rateOfFire: string;
-                reloadTime: string;
-                shotSpeed: string;
-                thermalLoad: string;
+                damage?: string;
+                heatEfficiency?: string;
+                integrity?: string;
+                mass?: string;
+                powerCapacity?: string;
+                rateOfFire?: string;
+                reloadTime?: string;
+                shotSpeed?: string;
+                thermalLoad?: string;
             };
             '5'?: {
-                damage: string;
-                rateOfFire: string;
-                reloadTime: string;
-                shotSpeed: string;
-                thermalLoad: string;
+                damage?: string;
+                heatEfficiency?: string;
+                integrity?: string;
+                mass?: string;
+                powerCapacity?: string;
+                rateOfFire?: string;
+                reloadTime?: string;
+                shotSpeed?: string;
+                thermalLoad?: string;
             };
         };
         hull: string;

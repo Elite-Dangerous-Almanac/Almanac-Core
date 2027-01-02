@@ -3,7 +3,8 @@
  *
  * Pins complete coverage of every hull, the total number of fitted stock modules,
  * representative classic and current ship fits, omission of empty mounts, and the
- * Lynx Highliner's captured hull-specific cargo-hatch symbol. Source values are the
+ * Lynx Highliner's captured hull-specific cargo-hatch symbol. The Copperhead case is the whole
+ * stock fit that `journal-copperhead-stock.jsonc` states. The other values are the
  * checked-in data/ships/default-loadouts.jsonc catalogue; its upstream provenance is
  * recorded in that catalogue's header and data/ships/SOURCES.md.
  */
@@ -46,6 +47,88 @@
         }
       ],
       "empty": ["TinyHardpoint1"]
+    },
+    {
+      "ship": "MediumSmuggler01",
+      "modules": [
+        {
+          "slot": "MediumHardpoint1",
+          "symbol": "Hpt_PulseLaser_Fixed_Small"
+        },
+        {
+          "slot": "MediumHardpoint2",
+          "symbol": "Hpt_PulseLaser_Fixed_Small"
+        },
+        {
+          "slot": "Armour",
+          "symbol": "MediumSmuggler01_Armour_Grade1"
+        },
+        {
+          "slot": "PowerPlant",
+          "symbol": "Int_Powerplant_Size6_Class1"
+        },
+        {
+          "slot": "MainEngines",
+          "symbol": "Int_Engine_Size6_Class1"
+        },
+        {
+          "slot": "FrameShiftDrive",
+          "symbol": "Int_Hyperdrive_Overcharge_Size5_Class1"
+        },
+        {
+          "slot": "LifeSupport",
+          "symbol": "Int_LifeSupport_Size4_Class1"
+        },
+        {
+          "slot": "PowerDistributor",
+          "symbol": "Int_PowerDistributor_Size7_Class1"
+        },
+        {
+          "slot": "Radar",
+          "symbol": "Int_Sensors_Size6_Class1"
+        },
+        {
+          "slot": "FuelTank",
+          "symbol": "Int_FuelTank_Size5_Class3"
+        },
+        {
+          "slot": "Slot01_Size6",
+          "symbol": "Int_ShieldGenerator_Size6_Class1"
+        },
+        {
+          "slot": "Slot02_Size6",
+          "symbol": "Int_CargoRack_Size5_Class1"
+        },
+        {
+          "slot": "Slot03_Size5",
+          "symbol": "Int_CargoRack_Size5_Class1"
+        },
+        {
+          "slot": "Slot04_Size5",
+          "symbol": "Int_CargoRack_Size4_Class1"
+        },
+        {
+          "slot": "Slot08_Size4",
+          "symbol": "Int_CargoRack_Size3_Class1"
+        },
+        {
+          "slot": "Slot09_Size2",
+          "symbol": "Int_SuperCruiseAssist"
+        },
+        {
+          "slot": "Slot10_Size1",
+          "symbol": "Int_DockingComputer_Advanced"
+        },
+        {
+          "slot": "PlanetaryApproachSuite",
+          "symbol": "int_planetapproachsuite_advanced"
+        },
+        {
+          "slot": "CargoHatch",
+          "symbol": "ModularCargoBayDoor"
+        }
+      ],
+      "empty": ["LargeHardpoint1", "LargeHardpoint2", "MediumHardpoint3", "MediumHardpoint4", "TinyHardpoint1", "Slot05_Size5", "Slot06_Size5", "Slot07_Size4"]
     },
     {
       "ship": "MediumTransport01",

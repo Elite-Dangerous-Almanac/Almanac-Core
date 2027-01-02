@@ -24,8 +24,9 @@
  *
  * Further keys are the **Operations** ids: recipes a module is *sold*
  * carrying (`ships/pre-engineered`) and the Operations recipes a player rolls at an
- * engineer (`ships/engineering-options`). No journal spelling has been observed for those
- * Operations ids — a gap in the evidence, not a claim that the game writes none.
+ * engineer (`ships/engineering-options`). A journal writes the key itself for each of them
+ * that a journal capture carries, such as `FuelScoop_Efficiency` and `PowerPlant_HeatEfficientS6C5`.
+ * No journal capture carries the others, so their journal spelling is not confirmed.
  * **Every recipe is keyed once.** Anti-Guardian Zone Resistance is
  * `GuardianModule_Sturdy`, the id the game writes on Guardian weapons as well as on
  * Guardian modules; the Inara registry's `recipe_guardianmodule_sturdy` and

@@ -27,6 +27,7 @@ import engineeringFixture from '../../../fixtures/ships/engineering.jsonc' with 
 import preEngineeredFixture from '../../../fixtures/ships/pre-engineered.jsonc' with { type: 'json' };
 import heatFixture from '../../../fixtures/ships/heat.jsonc' with { type: 'json' };
 import anacondaMkIIJournal from '../../../fixtures/ships/journal-anaconda-mk-ii.jsonc' with { type: 'json' };
+import copperheadJournal from '../../../fixtures/ships/journal-copperhead.jsonc' with { type: 'json' };
 import slapacondaJournal from '../../../fixtures/ships/journal-anaconda-slapaconda.jsonc' with { type: 'json' };
 import inaraFixture from '../../../fixtures/ships/slef-inara-type-11.jsonc' with { type: 'json' };
 import lynxCapture from '../../../fixtures/ships/slef-inara-lynx-highliner.jsonc' with { type: 'json' };
@@ -4436,6 +4437,7 @@ const PANEL_AUDITED = [
     ['Spire Ops', spireOpsJournal, metrics.inGame.spireOps],
     ['Slapaconda', slapacondaJournal, metrics.inGame.slapaconda],
     ['Anaconda Mk II', anacondaMkIIJournal, metrics.inGame.anacondaMkII],
+    ['Copperhead', copperheadJournal, metrics.inGame.copperhead],
 ] as const;
 
 test('every panel-audited build reproduces its observed angular rates', () => {
@@ -4747,6 +4749,55 @@ test('the Anaconda Mk II reproduces every observed calculated total', () => {
         expected.armour.resistances,
     );
     assert.equal(getShipBySymbol(event.Ship)?.hardness, expected.armour.hardness);
+});
+
+test('the Copperhead reproduces every observed calculated total', () => {
+    const expected = metrics.inGame.copperhead;
+    const event = copperheadJournal as LoadoutEvent;
+    const build = ShipLoadout.fromLoadout(event);
+    const fuel = build.fuelCapacity;
+    assert.ok(fuel);
+    assert.equal(build.shipName, expected.observedShipName);
+
+    assert.equal(
+        displayed(BuildMetrics.of(build).jumpRange({ fuel: fuel.main, cargo: fuel.reserve }), 2),
+        expected.jumpRange.fullTank,
+    );
+
+    const installedBuild = withAllModulesEnabled(event);
+    const power = BuildMetrics.of(installedBuild).powerBudget();
+    assert.equal(expected.power.includesDisabledModules, true);
+    assert.equal(displayed(power.available, 2), expected.power.available);
+    assert.equal(displayed(power.retracted, 2), expected.power.retracted);
+    assert.equal(displayed(power.deployed, 2), expected.power.deployed);
+
+    // The fit has no weapon, so the neutraliser's thermal load is the whole panel total.
+    const panel = offensePanelTotals(installedBuild);
+    assert.equal(displayed(panel.damagePerSecond, 1), expected.offense.damagePerSecond);
+    assert.equal(displayed(panel.distributorDraw, 2), expected.offense.distributorDraw);
+    assert.equal(displayed(panel.thermalLoad, 1), expected.offense.thermalLoad);
+
+    const mobility = BuildMetrics.of(build).mobilityMetricsResult().value!;
+    assert.equal(displayed(mobility.speed, 0), expected.speed.top);
+    assert.equal(displayed(mobility.boost, 0), expected.speed.boost);
+
+    const shields = BuildMetrics.of(build).shieldMetricsResult().value!;
+    assert.equal(displayed(shields.strength, 1), expected.shields.strength);
+    const generator = build.fittedModuleAt('Slot04_Size5')!.effectiveStats!;
+    assert.equal(displayed(generator.shieldRegenRate!, 1), expected.shields.regeneration.standard);
+    // The catalogue's exact 3.75/s lies on the boundary displayed by the game as 3.7/s.
+    assert.equal(generator.shieldBrokenRegenRate, 3.75);
+    assert.ok(
+        Math.abs(generator.shieldBrokenRegenRate - expected.shields.regeneration.broken) <= 0.05,
+    );
+
+    assert.equal(
+        displayed(BuildMetrics.of(build).buildMass().total + fuel.reserve, 1),
+        expected.mass.current,
+    );
+    assert.equal(displayed(BuildMetrics.of(build).thrusters()!.maxMass, 1), expected.mass.maximum);
+    const armour = BuildMetrics.of(build).armourMetrics()!;
+    assert.equal(displayed(armour.hitPoints, 1), expected.armour.hitPoints);
 });
 
 test('the Rescue 01 Lynx Highliner reproduces every observed calculated total', () => {

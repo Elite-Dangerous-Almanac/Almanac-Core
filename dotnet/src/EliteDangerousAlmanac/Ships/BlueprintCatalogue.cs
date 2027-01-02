@@ -21,8 +21,10 @@ namespace EliteDangerousAlmanac.Ships;
 /// </para>
 /// <para>
 /// Further keys are the Operations identifiers: recipes a module is sold carrying, and the
-/// Operations recipes a player rolls at an engineer. No journal spelling has been observed for
-/// those, which is a gap in the evidence rather than a claim that the game writes none.
+/// Operations recipes a player rolls at an engineer. A journal writes the key itself for each of
+/// them that a journal capture carries, such as <c>FuelScoop_Efficiency</c> and
+/// <c>PowerPlant_HeatEfficientS6C5</c>. No journal capture carries the others, so their journal
+/// spelling is not confirmed.
 /// </para>
 /// <para>
 /// Every recipe is keyed once. Anti-Guardian Zone Resistance is <c>GuardianModule_Sturdy</c>,

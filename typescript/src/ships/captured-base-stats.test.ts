@@ -29,6 +29,8 @@ import corvetteBeamsJournal from '../../../fixtures/ships/journal-federation-cor
 import corvetteMultiroleJournal from '../../../fixtures/ships/journal-federation-corvette-multirole.jsonc' with { type: 'json' };
 import corvetteMixedJournal from '../../../fixtures/ships/journal-federation-corvette-mixed.jsonc' with { type: 'json' };
 import corvettePlasmaJournal from '../../../fixtures/ships/journal-federation-corvette-plasma.jsonc' with { type: 'json' };
+import copperheadJournal from '../../../fixtures/ships/journal-copperhead.jsonc' with { type: 'json' };
+import copperheadStockJournal from '../../../fixtures/ships/journal-copperhead-stock.jsonc' with { type: 'json' };
 import cobraJournal from '../../../fixtures/ships/journal-cobra-mkv.jsonc' with { type: 'json' };
 import kestrelJournal from '../../../fixtures/ships/journal-kestrel-mkii.jsonc' with { type: 'json' };
 import lynxRescueJournal from '../../../fixtures/ships/journal-lynx-highliner-rescue.jsonc' with { type: 'json' };
@@ -36,6 +38,7 @@ import lynxJournal from '../../../fixtures/ships/journal-lynx-highliner.jsonc' w
 import lynxCurrentJournal from '../../../fixtures/ships/journal-lynx-highliner-rescue01-current.jsonc' with { type: 'json' };
 import pantherJournal from '../../../fixtures/ships/journal-panther-mkii-fat-arse.jsonc' with { type: 'json' };
 import deepBlackJournal from '../../../fixtures/ships/journal-the-deep-black.jsonc' with { type: 'json' };
+import deepBlackHeatEfficientJournal from '../../../fixtures/ships/journal-the-deep-black-heat-efficient.jsonc' with { type: 'json' };
 import kraitJournal from '../../../fixtures/ships/journal-krait-phantom.jsonc' with { type: 'json' };
 import pythonJournal from '../../../fixtures/ships/journal-python-mkii-antixeno.jsonc' with { type: 'json' };
 import spireOpsJournal from '../../../fixtures/ships/journal-python-mkii-spire-ops.jsonc' with { type: 'json' };
@@ -53,6 +56,11 @@ const CAPTURES: readonly { file: string; loadouts: readonly LoadoutEvent[] }[] =
     },
     { file: 'journal-anaconda-slapaconda.jsonc', loadouts: [slapacondaJournal as LoadoutEvent] },
     { file: 'journal-cobra-mkv.jsonc', loadouts: [cobraJournal as LoadoutEvent] },
+    { file: 'journal-copperhead.jsonc', loadouts: [copperheadJournal as LoadoutEvent] },
+    {
+        file: 'journal-copperhead-stock.jsonc',
+        loadouts: [copperheadStockJournal as LoadoutEvent],
+    },
     { file: 'journal-corsair.jsonc', loadouts: [corsairJournal as LoadoutEvent] },
     {
         file: 'journal-federation-corvette-beams.jsonc',
@@ -84,6 +92,10 @@ const CAPTURES: readonly { file: string; loadouts: readonly LoadoutEvent[] }[] =
     { file: 'journal-python-mkii-spire-ops.jsonc', loadouts: [spireOpsJournal as LoadoutEvent] },
     { file: 'journal-viper-mkiv.jsonc', loadouts: [viperJournal as LoadoutEvent] },
     { file: 'journal-the-deep-black.jsonc', loadouts: [deepBlackJournal as LoadoutEvent] },
+    {
+        file: 'journal-the-deep-black-heat-efficient.jsonc',
+        loadouts: [deepBlackHeatEfficientJournal as LoadoutEvent],
+    },
     { file: 'slef-the-deep-black.jsonc', loadouts: parseSlef(deepBlackSlef).map((e) => e.data) },
     {
         file: 'slef-edsy-anaconda-funny-hull.jsonc',

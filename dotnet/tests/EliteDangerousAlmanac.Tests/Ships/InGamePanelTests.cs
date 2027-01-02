@@ -128,7 +128,11 @@ public class InGamePanelTests
 
         ArmourMetrics armour = BuildMetrics.Of(build).ArmourMetrics();
         Assert.True(expected.Armour.HitPoints.Matches(armour.HitPoints), $"{name} hull points");
-        AssertResistances(expected.Armour.Resistances, armour.Resistances, $"{name} armour");
+        if (expected.Armour.Resistances is InGameResistancesFixture plated)
+        {
+            AssertResistances(plated, armour.Resistances, $"{name} armour");
+        }
+
         if (expected.Armour.Hardness is PanelReading hardness)
         {
             Assert.True(hardness.Matches(Hull(build).Hardness), $"{name} hardness");
