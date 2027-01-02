@@ -8,8 +8,10 @@
  * `category` is the file it was read from, its `slot` is the one mount it fills, its
  * `engineeringGroup` is the engineering-menu family or null, and `familyId` is the
  * display grouping every module carries, core modules included. `exclusionGroupCount` pins
- * how many records carry a one-per-ship `exclusionGroup`. `familyCounts` pins
- * complete coverage, `familyGroupCounts` pins the number of groups, and `families` pins
+ * how many records carry a one-per-ship `exclusionGroup`. `perShipLimits` pins what an in-game
+ * outfitting check acquired 2026-12-31 UTC says of a second copy of a module on one ship:
+ * `exclusionGroup` names the group that refuses it, or is null where the game takes it.
+ * `familyCounts` pins complete coverage, `familyGroupCounts` pins the number of groups, and `families` pins
  * representative shared groupings across ordinary and special variants. `records` pins
  * individual modules across every category, including DLC- and grant-gated modules; `shipArmour`
  * pins that getBulkheadsForShip returns a hull's five bulkhead variants. `class` is the module
@@ -75,7 +77,27 @@
       ]
     }
   ],
-  "exclusionGroupCount": 194,
+  "exclusionGroupCount": 195,
+  "perShipLimits": [
+    {
+      "ship": "MediumSmuggler01",
+      "symbol": "Int_SilentRunning_MkII_Size2_Class3",
+      "slots": ["Slot08_Size4", "Slot09_Size2"],
+      "exclusionGroup": "emissionsSinkStabiliser"
+    },
+    {
+      "ship": "MediumSmuggler01",
+      "symbol": "Hpt_ManifestScanNeutraliser",
+      "slots": ["TinyHardpoint1", "TinyHardpoint2"],
+      "exclusionGroup": null
+    },
+    {
+      "ship": "MediumSmuggler01",
+      "symbol": "Hpt_ScanJammer",
+      "slots": ["TinyHardpoint1", "TinyHardpoint2"],
+      "exclusionGroup": null
+    }
+  ],
   "slotCounts": {
     "armour": 252,
     "powerPlant": 43,

@@ -108,6 +108,7 @@ export type ModuleExclusionGroup =
     | 'detailedSurfaceScanner'
     | 'discoveryScanner'
     | 'dockingComputer'
+    | 'emissionsSinkStabiliser'
     | 'experimentalModuleStabiliser'
     | 'experimentalUtility'
     | 'fighterHangar'

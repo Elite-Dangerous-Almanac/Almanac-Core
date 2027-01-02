@@ -66,6 +66,9 @@ internal sealed class InGameJumpRangeFixture
 {
     /// <summary>One jump on a full main tank, in light years.</summary>
     public PanelReading FullTank { get; set; }
+
+    /// <summary>One jump on a full main tank and a full hold, where the reading gives it.</summary>
+    public PanelReading? Laden { get; set; }
 }
 
 /// <summary>The speed and handling the panel shows.</summary>
@@ -150,7 +153,8 @@ internal sealed class InGameArmourFixture
     /// <summary>The panel's armour rating, which is the hull hardness, where the case states one.</summary>
     public PanelReading? Hardness { get; set; }
 
-    public InGameResistancesFixture Resistances { get; set; } = new();
+    /// <summary>The hull resistances, where the case states them.</summary>
+    public InGameResistancesFixture? Resistances { get; set; }
 }
 
 /// <summary>The three resistances the panel shows.</summary>

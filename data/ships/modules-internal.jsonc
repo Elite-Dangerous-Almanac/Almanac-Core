@@ -8,7 +8,8 @@
  * Materials Helper CAPI fixture (the six bundle-granted Vessel Hangar identities), and
  * in-game verification, which governs where a registry disagrees with it. The
  * size-5 and size-6 Mk II Cargo Racks and the Emissions Sink Stabiliser take their
- * identity and stats from in-game observations and their prices from EDSY.
+ * identity and stats from in-game observations. The price of the size-5 rack comes from EDSY,
+ * and a journal capture corrects the other two.
  *
  * Credit and licence terms: ATTRIBUTIONS.md. Acquisition, revisions, derivation and
  * corrections: data/ships/SOURCES.md.
@@ -7832,6 +7833,7 @@
     "name": "Emissions Sink Stabiliser",
     "class": 2,
     "rating": "F",
+    "exclusionGroup": "emissionsSinkStabiliser",
     "mass": 0,
     "integrity": 20,
     "powerDraw": 0.9,
@@ -7839,7 +7841,7 @@
     "restrictedToShips": [
       "MediumSmuggler01"
     ],
-    "cost": 1345300
+    "cost": 1345296
   },
   {
     "symbol": "Int_LargeCargoRack_Size5_Class1",
@@ -7871,7 +7873,7 @@
       "MediumSmuggler01"
     ],
     "restrictedToSlot": "cargo",
-    "cost": 587400
+    "cost": 587395
   },
   {
     "symbol": "Int_LargeCargoRack_Size7_Class1",

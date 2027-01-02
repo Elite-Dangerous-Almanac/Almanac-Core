@@ -68,7 +68,7 @@
     }
   ],
   "purchaseCapture": {
-    "note": "Nine module prices read from `ModuleBuyAndStore` journal entries, all from market 128666762 within four minutes on 2026-08-30 UTC, supplied by the repository owner, at a 10% and a 2.5% outfitting discount. The game subtracts a truncated discount at each step rather than truncating the product: paid = ceil(ceil(list * 9/10) * 39/40), and both discount orders agree on every row here. That rule is measured, not assumed — scored against every journal `Loadout` `Value` in fixtures/ships/journal-*.jsonc that a catalogue price and a standard discount reproduce, it matches the most readings, ahead of a single ceil, then round, then truncating the product. `Hpt_HeatSinkLauncher_Turret_Tiny` is the decisive control: list 3500, product 3071.25, and the journal reads 3072, which excludes truncation and round-to-nearest alike. The 3071 that appears in slef-the-deep-black.jsonc is an EDSY export's own arithmetic, not a game reading. Seven rows pin a single integer; `Int_FighterBayMk2_Size6_Class1` admits two and takes floor(MkI * 1.38) from the family rule, and `Int_FighterBay_Size7_Class1` admits two and keeps coriolis's published figure. `crossChecks` lists readings held elsewhere in these fixtures that independently confirm a derived price at a different discount. data/ships/SOURCES.md carries the full derivation.",
+    "note": "Nine module prices read from `ModuleBuyAndStore` journal entries, all from market 128666762 within four minutes on 2026-08-30 UTC, supplied by the repository owner, at a 10% and a 2.5% outfitting discount. The game subtracts a truncated discount at each step rather than truncating the product: paid = ceil(ceil(list * 9/10) * 39/40), and both discount orders agree on every row here. That rule is measured, not assumed — scored against every journal `Loadout` `Value` in fixtures/ships/journal-*.jsonc that a catalogue price and a standard discount reproduce, it matches the most readings, ahead of a single ceil, then round, then truncating the product. `Hpt_HeatSinkLauncher_Turret_Tiny` is the decisive control: list 3500, product 3071.25, and the journal reads 3072, which excludes truncation and round-to-nearest alike. The 3071 that appears in slef-the-deep-black.jsonc is an EDSY export's own arithmetic, not a game reading. Seven rows pin a single integer; `Int_FighterBayMk2_Size6_Class1` admits two and takes floor(MkI * 1.38) from the family rule, and `Int_FighterBay_Size7_Class1` admits two and keeps coriolis's published figure. `crossChecks` lists readings held elsewhere in these fixtures that independently confirm a derived price at a different discount. `loadoutReadings` lists the prices derived from journal-copperhead.jsonc, a `Loadout` capture in which every other priced module shows the 10% and 2.5% discounts. data/ships/SOURCES.md carries the full derivation.",
     "model": "ceil(ceil(list * 9/10) * 39/40)",
     "readings": [
       { "symbol": "Int_FighterBayMk2_Size5_Class1", "paid": 697076, "cost": 794387, "unique": true },
@@ -80,6 +80,11 @@
       { "symbol": "Int_Hyperdrive_Overcharge_Size8_Class3", "paid": 18002479, "cost": 20515645, "unique": true },
       { "symbol": "Int_Hyperdrive_Overcharge_Size8_Class4", "paid": 18002479, "cost": 20515645, "unique": true },
       { "symbol": "Int_Hyperdrive_Overcharge_Size8_Class5", "paid": 54007436, "cost": 61546935, "unique": true }
+    ],
+    "loadoutReadings": [
+      { "symbol": "Hpt_ManifestScanNeutraliser", "paid": 913896, "cost": 1041476, "unique": true },
+      { "symbol": "Int_SilentRunning_MkII_Size2_Class3", "paid": 1180498, "cost": 1345296, "unique": true },
+      { "symbol": "Int_LargeCargoRack_Size6_Class1", "paid": 515440, "cost": 587395, "unique": true }
     ],
     "crossChecks": [
       { "symbol": "Int_FighterBayMk2_Size5_Class1", "value": 774528, "discount": "2.5", "source": "journal-the-deep-black.jsonc" },
@@ -2395,6 +2400,14 @@
         "unmapped": []
       },
       {
+        "file": "journal-the-deep-black-heat-efficient.jsonc",
+        "stated": 39,
+        "mapped": 39,
+        "exact": 35,
+        "withinFloatNoise": 4,
+        "unmapped": []
+      },
+      {
         "file": "slef-the-deep-black.jsonc",
         "stated": 35,
         "mapped": 35,
@@ -2498,7 +2511,7 @@
         "falloffRange": 1750
       }
     ],
-    "rebuildNote": "Each journal capture states its own `UnladenMass` and `MaxJumpRange`. Dropping both and rebuilding the loadout from its modules alone recomputes them, which is what says a stored capture is faithful: every module mass, every engineered mass modifier and the drive's whole fuel curve have to be right for the two figures to land. The tolerance is the game's own float32 arithmetic — the widest residue across the captures is 1.22e-4 t of mass and 2.01e-5 ly — and not a margin for disagreement.",
+    "rebuildNote": "Each journal capture states its own `UnladenMass` and `MaxJumpRange`. Dropping both and rebuilding the loadout from its modules alone recomputes them, which is what says a stored capture is faithful: every module mass, every engineered mass modifier and the drive's whole fuel curve have to be right for the two figures to land. The tolerance is the game's own float32 arithmetic — the widest residue across the captures is 1.95e-4 t of mass and 2.11e-5 ly — and not a margin for disagreement.",
     "rebuildTolerance": 0.0002,
     "rebuilds": [
       {
@@ -2590,6 +2603,21 @@
         "file": "journal-the-deep-black.jsonc",
         "unladenMass": 1122.299927,
         "maxJumpRange": 97.452194
+      },
+      {
+        "file": "journal-the-deep-black-heat-efficient.jsonc",
+        "unladenMass": 1129.299927,
+        "maxJumpRange": 96.916443
+      },
+      {
+        "file": "journal-copperhead.jsonc",
+        "unladenMass": 483,
+        "maxJumpRange": 27.765488
+      },
+      {
+        "file": "journal-copperhead-stock.jsonc",
+        "unladenMass": 554,
+        "maxJumpRange": 14.673339
       },
       {
         "file": "journal-anaconda-mk-ii.jsonc",

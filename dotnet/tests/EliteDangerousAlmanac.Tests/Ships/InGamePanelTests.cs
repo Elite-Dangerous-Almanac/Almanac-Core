@@ -71,6 +71,12 @@ public class InGamePanelTests
             expected.JumpRange.FullTank.Matches(
                 BuildMetrics.Of(build).JumpRangeAt(new BuildLoad(fuel.Main, fuel.Reserve))),
             $"{name} jump: observed {expected.JumpRange.FullTank}");
+        if (expected.JumpRange.Laden is PanelReading laden)
+        {
+            Assert.True(
+                laden.Matches(BuildMetrics.Of(build).LadenJumpRange()),
+                $"{name} laden jump: observed {laden}");
+        }
 
         MobilityMetrics mobility = BuildMetrics.Of(build).MobilityMetricsResult().Value;
 
@@ -128,7 +134,11 @@ public class InGamePanelTests
 
         ArmourMetrics armour = BuildMetrics.Of(build).ArmourMetrics();
         Assert.True(expected.Armour.HitPoints.Matches(armour.HitPoints), $"{name} hull points");
-        AssertResistances(expected.Armour.Resistances, armour.Resistances, $"{name} armour");
+        if (expected.Armour.Resistances is InGameResistancesFixture plated)
+        {
+            AssertResistances(plated, armour.Resistances, $"{name} armour");
+        }
+
         if (expected.Armour.Hardness is PanelReading hardness)
         {
             Assert.True(hardness.Matches(Hull(build).Hardness), $"{name} hardness");

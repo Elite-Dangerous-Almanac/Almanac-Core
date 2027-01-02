@@ -24,10 +24,11 @@
  *
  * Most keys are the Frontier symbol a Loadout event's `Engineering.BlueprintName`
  * carries. Three recipe ids whose journal spelling collides with another recipe
- * live in `blueprint-journal-names.jsonc`. The Operations ids have no observed journal
- * spelling at all. Every recipe is keyed once: Anti-Guardian
- * Zone Resistance is `GuardianModule_Sturdy`, the id the game writes on Guardian weapons
- * as well as modules, and the registry's `recipe_`-prefixed spellings of it are not stored.
+ * live in `blueprint-journal-names.jsonc`. No journal capture carries most of the
+ * Operations ids; each one that a capture does carry is the key here. Every recipe is
+ * keyed once: Anti-Guardian Zone Resistance is `GuardianModule_Sturdy`, the id the game
+ * writes on Guardian weapons as well as modules, and the registry's `recipe_`-prefixed
+ * spellings of it are not stored.
  */
 {
   "AFM_Shielded": {
@@ -14789,14 +14790,14 @@
           {
             "label": "Integrity",
             "method": "multiplicative",
-            "min": -0.188,
-            "max": -0.188
+            "min": -0.18797,
+            "max": -0.18797
           },
           {
             "label": "PowerCapacity",
             "method": "multiplicative",
-            "min": -0.1128,
-            "max": -0.1128
+            "min": -0.112782,
+            "max": -0.112782
           },
           {
             "label": "HeatEfficiency",
@@ -14906,14 +14907,14 @@
           {
             "label": "Integrity",
             "method": "multiplicative",
-            "min": -0.188,
-            "max": -0.188
+            "min": -0.18797,
+            "max": -0.18797
           },
           {
             "label": "PowerCapacity",
             "method": "multiplicative",
-            "min": -0.1128,
-            "max": -0.1128
+            "min": -0.112782,
+            "max": -0.112782
           },
           {
             "label": "HeatEfficiency",

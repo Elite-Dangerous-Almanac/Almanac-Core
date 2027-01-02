@@ -24,8 +24,10 @@
  * engineering against its observed effective stats; `extendedCargoRackGrades` pins both
  * Extended Cargo Racks' observed capacity at every grade and the last grade their recipe
  * defines; `workshopReadings` pins the values the in-game workshop showed on 2026-12-11 UTC for
- * the Rapid Plasma Accelerator at grades 1–5 and the Heat Efficient Power Plants at grade 1, each
- * as the displayed string, so the last decimal shown sets the tolerance (half a unit of it); `mercenaryHardpointExperimentals` pins
+ * the Rapid Plasma Accelerator at grades 1–5 and the Heat Efficient Power Plants at grade 1, and
+ * the values an in-game reading acquired 2027-01-02 UTC gives for the 6A Heat Efficient Power Plant
+ * at grades 2–5 (the reading names no hull), each as the displayed string, so the last decimal
+ * shown sets the tolerance (half a unit of it); `mercenaryHardpointExperimentals` pins
  * hardpoints with and without a fixed experimental effect;
  * `resolved` pins whole stat blocks against known in-game values; `identification.mercenary`
  * pins the Mercenary-only blueprint identity
@@ -327,7 +329,11 @@
       "symbol": "Int_Powerplant_Size6_Class5",
       "blueprintSymbol": "PowerPlant_HeatEfficientS6C5",
       "grades": {
-        "1": { "mass": "19", "integrity": "116", "powerCapacity": "24.26", "heatEfficiency": "0.33" }
+        "1": { "mass": "19", "integrity": "116", "powerCapacity": "24.26", "heatEfficiency": "0.33" },
+        "2": { "mass": "18.67", "integrity": "116.25", "powerCapacity": "24.26", "heatEfficiency": "0.3" },
+        "3": { "mass": "18.00", "integrity": "113.67", "powerCapacity": "23.94", "heatEfficiency": "0.25" },
+        "4": { "mass": "16.99", "integrity": "108.5", "powerCapacity": "23.31", "heatEfficiency": "0.17" },
+        "5": { "mass": "16", "integrity": "100.69", "powerCapacity": "22.36", "heatEfficiency": "0.1" }
       }
     }
   ],

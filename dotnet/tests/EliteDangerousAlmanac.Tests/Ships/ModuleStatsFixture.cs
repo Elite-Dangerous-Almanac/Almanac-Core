@@ -212,6 +212,9 @@ internal sealed class PurchaseCaptureFixture
 
     public List<PurchaseReadingFixture> Readings { get; set; } = [];
 
+    /// <summary>Prices read from a loadout capture whose other modules show the discount.</summary>
+    public List<PurchaseReadingFixture> LoadoutReadings { get; set; } = [];
+
     /// <summary>Readings held elsewhere that confirm a price at another discount.</summary>
     public List<PurchaseCrossCheckFixture> CrossChecks { get; set; } = [];
 }

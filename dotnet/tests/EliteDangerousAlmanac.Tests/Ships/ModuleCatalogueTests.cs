@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using EliteDangerousAlmanac.Internal;
 using EliteDangerousAlmanac.Ships;
 using EliteDangerousAlmanac.Tests.Support;
 using Xunit;
@@ -126,6 +127,31 @@ public class ModuleCatalogueTests
         Assert.Equal(
             Fixture.ExclusionGroupCount,
             ModuleCatalogue.All.Count(module => module.ExclusionGroup is not null));
+
+    [Fact]
+    public void ASecondCopyIsRefusedOnlyWhereTheGameLimitsTheModuleToOne()
+    {
+        Assert.NotEmpty(Fixture.PerShipLimits);
+        foreach (PerShipLimitFixture expected in Fixture.PerShipLimits)
+        {
+            OutfittingModule module = ModuleCatalogue.FindBySymbol(expected.Symbol)!;
+            ShipLoadout build = ShipLoadout.Empty(expected.Ship).SetModule(expected.Slots[0], module);
+            if (expected.ExclusionGroup is null)
+            {
+                Assert.Null(module.ExclusionGroup);
+                build.SetModule(expected.Slots[1], module);
+                Assert.Empty(build.Validation().Issues);
+                continue;
+            }
+
+            Assert.True(EnumParsing.TryParse(expected.ExclusionGroup, out ModuleExclusionGroup group));
+            Assert.Equal(group, module.ExclusionGroup);
+            LoadoutEditException refusal = Assert.Throws<LoadoutEditException>(
+                () => build.SetModule(expected.Slots[1], module));
+            Assert.Equal(LoadoutEditErrorCode.DuplicateExclusiveModule, refusal.Code);
+            Assert.Equal(group, refusal.Issue!.ExclusionGroup);
+        }
+    }
 
     [Fact]
     public void AHullsBulkheadsAreTheFixturesFiveVariants()

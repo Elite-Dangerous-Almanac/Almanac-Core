@@ -31,6 +31,9 @@ import lynxJournal from '../../../fixtures/ships/journal-lynx-highliner.jsonc' w
 import lynxCurrentJournal from '../../../fixtures/ships/journal-lynx-highliner-rescue01-current.jsonc' with { type: 'json' };
 import pantherJournal from '../../../fixtures/ships/journal-panther-mkii-fat-arse.jsonc' with { type: 'json' };
 import deepBlackJournal from '../../../fixtures/ships/journal-the-deep-black.jsonc' with { type: 'json' };
+import deepBlackHeatEfficientJournal from '../../../fixtures/ships/journal-the-deep-black-heat-efficient.jsonc' with { type: 'json' };
+import copperheadJournal from '../../../fixtures/ships/journal-copperhead.jsonc' with { type: 'json' };
+import copperheadStockJournal from '../../../fixtures/ships/journal-copperhead-stock.jsonc' with { type: 'json' };
 
 /** The shape this file reads off a capture — a journal states more than the library models. */
 interface JournalAmmoModule {
@@ -69,6 +72,9 @@ const JOURNALS = [
     ['journal-lynx-highliner-rescue01-current.jsonc', lynxCurrentJournal],
     ['journal-panther-mkii-fat-arse.jsonc', pantherJournal],
     ['journal-the-deep-black.jsonc', deepBlackJournal],
+    ['journal-the-deep-black-heat-efficient.jsonc', deepBlackHeatEfficientJournal],
+    ['journal-copperhead.jsonc', copperheadJournal],
+    ['journal-copperhead-stock.jsonc', copperheadStockJournal],
 ] as const;
 
 const module = (symbol: string) => {

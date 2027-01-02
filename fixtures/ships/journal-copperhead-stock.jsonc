@@ -1,0 +1,187 @@
+/*
+ * Shared test fixture — not shipped in any package.
+ *
+ * A real Frontier journal `Loadout` event for a Copperhead in the fit the shipyard sells, with no
+ * module changed. It states every module of the hull's record in
+ * `data/ships/default-loadouts.jsonc`.
+ *
+ * Contributed 2026-12-31 UTC by the repository owner from their own fleet, with no upstream
+ * project. The pasted source line has SHA-256
+ * `cf72d253ec153a50d03aa3eb37e73cb8b0ed03d9863c4e9b856e9176ae981836`; the stored, re-indented
+ * fixture has SHA-256 `fbf2c08af99d6f21a3eb461798a64acde389700a6214b2e1da7b5d661ceb76b6`.
+ *
+ * `ShipName`, `ShipIdent`, `ShipID` and `timestamp` are kept — they describe a ship, and nothing
+ * in the event names a person.
+ *
+ * The capture is Elite Dangerous game output and remains the property of Frontier Developments
+ * plc, redistributed under Frontier's media-usage terms; see ATTRIBUTIONS.md.
+ *
+ * A stored checksum here is of the payload alone, taken with this header comment removed; a source
+ * checksum is of the upstream file as it was received.
+ */
+{
+  "timestamp": "2026-12-31T11:57:38Z",
+  "event": "Loadout",
+  "Ship": "mediumsmuggler01",
+  "ShipID": 229,
+  "ShipName": "",
+  "ShipIdent": "DA-31M",
+  "HullHealth": 1,
+  "UnladenMass": 554,
+  "CargoCapacity": 88,
+  "MaxJumpRange": 14.673339,
+  "FuelCapacity": {
+    "Main": 32,
+    "Reserve": 0.63
+  },
+  "Rebuy": 0,
+  "Modules": [
+    {
+      "Slot": "MediumHardpoint1",
+      "Item": "hpt_pulselaser_fixed_small",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "MediumHardpoint2",
+      "Item": "hpt_pulselaser_fixed_small",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "Armour",
+      "Item": "mediumsmuggler01_armour_grade1",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "PowerPlant",
+      "Item": "int_powerplant_size6_class1",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "MainEngines",
+      "Item": "int_engine_size6_class1",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "FrameShiftDrive",
+      "Item": "int_hyperdrive_overcharge_size5_class1",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "LifeSupport",
+      "Item": "int_lifesupport_size4_class1",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "PowerDistributor",
+      "Item": "int_powerdistributor_size7_class1",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "Radar",
+      "Item": "int_sensors_size6_class1",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "FuelTank",
+      "Item": "int_fueltank_size5_class3",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "Slot01_Size6",
+      "Item": "int_shieldgenerator_size6_class1",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "Slot02_Size6",
+      "Item": "int_cargorack_size5_class1",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "Slot03_Size5",
+      "Item": "int_cargorack_size5_class1",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "Slot04_Size5",
+      "Item": "int_cargorack_size4_class1",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "Slot08_Size4",
+      "Item": "int_cargorack_size3_class1",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "Slot09_Size2",
+      "Item": "int_supercruiseassist",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "Slot10_Size1",
+      "Item": "int_dockingcomputer_advanced",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    },
+    {
+      "Slot": "PlanetaryApproachSuite",
+      "Item": "int_planetapproachsuite_advanced",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "VesselVoice",
+      "Item": "voicepack_verity",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "ShipCockpit",
+      "Item": "mediumsmuggler01_cockpit",
+      "On": true,
+      "Priority": 1,
+      "Health": 1
+    },
+    {
+      "Slot": "CargoHatch",
+      "Item": "modularcargobaydoor",
+      "On": true,
+      "Priority": 2,
+      "Health": 1
+    }
+  ]
+}

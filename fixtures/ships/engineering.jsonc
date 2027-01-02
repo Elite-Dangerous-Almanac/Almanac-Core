@@ -59,7 +59,9 @@
     { "blueprint": "FragmentCannonLarge_DoubleScreaming", "grade": 5, "label": "Range", "min": -0.075188, "max": -0.075188 },
     { "blueprint": "FragmentCannonLarge_DoubleScreaming", "grade": 5, "label": "RateOfFire", "min": 0.5623337, "max": 0.5623337 },
     { "blueprint": "SeekerMissileRack_Drag", "grade": 4, "label": "AmmoClipSize", "min": 1, "max": 1.503759 },
-    { "blueprint": "SeekerMissileRackMedium_Lockdown", "grade": 4, "label": "AmmoClipSize", "min": 0.5, "max": 0.75188 }
+    { "blueprint": "SeekerMissileRackMedium_Lockdown", "grade": 4, "label": "AmmoClipSize", "min": 0.5, "max": 0.75188 },
+    { "blueprint": "PowerPlant_HeatEfficientS6C5", "grade": 5, "label": "Integrity", "min": -0.18797, "max": -0.18797 },
+    { "blueprint": "PowerPlant_HeatEfficientS6C5", "grade": 5, "label": "PowerCapacity", "min": -0.112782, "max": -0.112782 }
   ],
   "scannerIdCollision": {
     "description": "One journal `BlueprintName`, two recipes. The game writes `Sensor_LongRange` and `Sensor_WideAngle` for both the internal sensor suite's modification and the KWS/manifest/wake scanners', and the two roll different stats in opposite directions — Long Range costs the suite mass and the scanner power draw, Wide Angle the reverse. `blueprints.jsonc` keys the scanner side under `Scanner_LongRange` / `Scanner_WideAngle`, the spelling the scanner menus list, so which numbers apply is a fact about the fitted module and not about the id. The top-level `journalNames` pins the collision catalogue that supplies the journal spelling. Resolution reads that fact against a module's menu. Each case pins the same id on both families at the same grade and quality: `resolved` is the `BLUEPRINTS` key the module rolls, `modifiers` the exact `Engineering.Modifiers` block that follows. The corpus entry this comes from is a wake scanner declaring `Sensor_LongRange` at grade 3 (`type9-military-combat-3`, an EDSY-authored build). `refused` pins the direction the resolution does not run: a sensor suite is not thereby offered the scanner's id.",
@@ -393,7 +395,7 @@
       }
     ],
     "operationsKeys": {
-      "description": "Operations blueprints are keyed as the registry publishes them minus Inara\u2019s `recipe_` prefix \u2014 neither coriolis (81 keys, none prefixed) nor EDSY (no `recipe_` string at all) uses it, and no observed build does either. `prefixed` is empty and pins that there is no exception: the two Inara spellings of Anti-Guardian Zone Resistance are not stored, because that recipe's real name, `GuardianModule_Sturdy`, is a key in its own right and is what the game writes on Guardian weapons as well as modules. `observed` records a spelling read off a real Inara SLEF export contributed by the repository owner \u2014 a Mercenary Module Reinforcement Package taken to grade 5. The export writes it `modulereinforcement_heavyduty`; `blueprint` below is the catalogue key that id resolves to, whose casing comes from a raw journal rather than from Inara, which lower-cases everything it exports. Every lookup matches case-insensitively, so both forms reach the same record.",
+      "description": "Operations blueprints are keyed as the registry publishes them minus Inara\u2019s `recipe_` prefix \u2014 neither coriolis (81 keys, none prefixed) nor EDSY (no `recipe_` string at all) uses it, and no observed build does either. `prefixed` is empty and pins that there is no exception: the two Inara spellings of Anti-Guardian Zone Resistance are not stored, because that recipe's real name, `GuardianModule_Sturdy`, is a key in its own right and is what the game writes on Guardian weapons as well as modules. `observed` records spellings read off real builds. The Module Reinforcement row comes from an Inara SLEF export contributed by the repository owner \u2014 a Mercenary Module Reinforcement Package taken to grade 5. The export writes it `modulereinforcement_heavyduty`; its `blueprint` below is the catalogue key that id resolves to, whose casing comes from a raw journal rather than from Inara, which lower-cases everything it exports. Every lookup matches case-insensitively, so both forms reach the same record. The Heat Efficient Power Plant row is read off the raw journal in journal-the-deep-black-heat-efficient.jsonc, which writes the catalogue key itself: the game writes an id that embeds a module size and class.",
       "prefixed": [],
       "observed": [
         {
@@ -401,12 +403,18 @@
           "blueprint": "ModuleReinforcement_HeavyDuty",
           "grade": 5,
           "soldAtGrade": 1
+        },
+        {
+          "symbol": "Int_Powerplant_Size6_Class5",
+          "blueprint": "PowerPlant_HeatEfficientS6C5",
+          "grade": 5,
+          "soldAtGrade": 1
         }
       ]
     }
   },
   "journalNames": {
-    "description": "Every `BLUEPRINTS` record whose key is NOT the `BlueprintName` the game writes, mapped to the id it is written as. Three of the 107; of the rest, 79 are already the journal id and 25 are Operations keys for which no journal spelling has been observed, which is why the field is absent from them. Each of the three shares its journal id with another record that rolls different numbers, so reading the id alone would fold the wrong recipe: the two scanner ids are §scannerIdCollision, and `MC_Overcharged` is the multi-cannon Overcharged, which cuts the clip by 3-15% where the `Weapon_Overcharged` every other weapon menu lists leaves it alone. `resolveBlueprintForModule` settles each by asking which recipe the fitted module's own menu offers.",
+    "description": "Every `BLUEPRINTS` record whose key is NOT the `BlueprintName` the game writes, mapped to the id it is written as. Every other key is the journal id, or is an Operations key that no journal capture carries; each Operations key that a capture does carry is the journal id. Each of the three shares its journal id with another record that rolls different numbers, so reading the id alone would fold the wrong recipe: the two scanner ids are §scannerIdCollision, and `MC_Overcharged` is the multi-cannon Overcharged, which cuts the clip by 3-15% where the `Weapon_Overcharged` every other weapon menu lists leaves it alone. `resolveBlueprintForModule` settles each by asking which recipe the fitted module's own menu offers.",
     "map": {
       "MC_Overcharged": "Weapon_Overcharged",
       "Scanner_LongRange": "Sensor_LongRange",

@@ -27,6 +27,7 @@ import { ALL_MODULES } from './modules-all.js';
 import { getEngineeringGroup } from './engineering-options.js';
 import { OUTFITTING_FAMILIES } from './module-families.js';
 import { combinedRateOfFire } from './weapons.js';
+import { LoadoutEditError, ShipLoadout } from './ship-loadout.js';
 import { SHIPS, getShipSlots } from './ships.js';
 import modulesFixture from '../../../fixtures/ships/modules.jsonc' with { type: 'json' };
 import statsFixture from '../../../fixtures/ships/module-stats.jsonc' with { type: 'json' };
@@ -59,6 +60,29 @@ test('one-per-ship module families are carried on every limited catalogue record
             (module) => module.exclusionGroup === 'fighterHangar',
         ),
     );
+});
+
+test('a second copy of a module is refused only where the game limits it to one', () => {
+    for (const { ship, symbol, slots, exclusionGroup } of modulesFixture.perShipLimits) {
+        const module = getModuleBySymbol(symbol, ALL_MODULES);
+        assert.ok(module, symbol);
+        assert.equal(module.exclusionGroup ?? null, exclusionGroup, symbol);
+        const [first, second] = slots;
+        const build = ShipLoadout.empty(ship).setModule(first!, module);
+        if (exclusionGroup === null) {
+            build.setModule(second!, module);
+            assert.deepEqual(build.validation().issues, [], symbol);
+            continue;
+        }
+        assert.throws(
+            () => build.setModule(second!, module),
+            (error: unknown) =>
+                error instanceof LoadoutEditError &&
+                error.code === 'duplicateExclusiveModule' &&
+                error.params.exclusionGroup === exclusionGroup,
+            symbol,
+        );
+    }
 });
 
 test('enhanced-performance thrusters carry separate mobility curves', () => {
@@ -536,7 +560,8 @@ test('prices read from the in-game purchase capture reproduce what was paid', ()
     const paidFor = (cost: bigint): bigint => ceilDiv(ceilDiv(cost * 9n, 10n) * 39n, 40n);
     const at = (cost: bigint, num: bigint, den: bigint): bigint => ceilDiv(cost * num, den);
 
-    for (const { symbol, paid, cost, unique } of statsFixture.purchaseCapture.readings) {
+    const { readings, loadoutReadings } = statsFixture.purchaseCapture;
+    for (const { symbol, paid, cost, unique } of [...readings, ...loadoutReadings]) {
         const record = getModuleBySymbol(symbol, ALL_MODULES);
         assert.ok(record, `missing ${symbol}`);
         assert.equal(record.cost, cost, symbol);
