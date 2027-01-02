@@ -541,10 +541,11 @@
     },
     "copperhead": {
       "build": "fixtures/ships/journal-copperhead.jsonc",
-      "note": "Calculated values read from Elite Dangerous's ship statistics display alongside the complete Loadout capture, at the precision the game shows. These are external ground truth rather than this library's output. The fit has no weapons and no ship name. Its one utility module, the Manifest Scan Neutraliser, accounts for the whole displayed thermal load. The reading gives no resistances. The displayed full-tank jump range counts the 0.63 t reserve tank as ship mass even though that fuel is unavailable to the FSD. `mass.current` includes both fuel tanks and no cargo; `mass.maximum` is the thrusters' maximum supported mass.",
+      "note": "Calculated values read from Elite Dangerous's ship statistics display alongside the complete Loadout capture, at the precision the game shows. These are external ground truth rather than this library's output. The fit has no weapons and no ship name. Its one utility module, the Manifest Scan Neutraliser, accounts for the whole displayed thermal load. The reading gives no resistances. The displayed full-tank jump range counts the 0.63 t reserve tank as ship mass even though that fuel is unavailable to the FSD. `jumpRange.laden` is the displayed minimum, with a full main tank and a full hold; it does not count the reserve tank. `mass.current` includes both fuel tanks and no cargo; `mass.maximum` is the thrusters' maximum supported mass.",
       "observedShipName": "",
       "jumpRange": {
-        "fullTank": 26.29
+        "fullTank": 26.29,
+        "laden": 16.55
       },
       "speed": {
         "top": 313,

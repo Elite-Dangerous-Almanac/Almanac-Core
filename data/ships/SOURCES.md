@@ -1088,10 +1088,12 @@ coriolis does not price (the newer hulls' armour and Operations additions) and s
 the Lynx Highliner, which has no coriolis entry.
 Ship-specific **armour** is priced from each hull's `bulkheads` upstream, joined on hull
 and bulkhead name because those records carry no symbol upstream.
-The Anaconda Mk II, its armour and the size-6 Mk II Cargo Rack are priced from EDSY's
-2026-10-21 snapshot, which carries each by symbol. The Copperhead, its armour and the
-modules of the 2026-12-08 update are priced from EDSY's 2026-12-11 snapshot in the same
-way, except the FSD Destabiliser Mine Launchers, whose prices are read in outfitting.
+The Anaconda Mk II and its armour are priced from EDSY's 2026-10-21 snapshot, which
+carries each by symbol. The Copperhead, its armour, the Scanner Scrambler and the size-5
+Mk II Cargo Rack are priced from EDSY's 2026-12-11 snapshot in the same way. The prices of
+the FSD Destabiliser Mine Launchers are read in outfitting. The prices of the Manifest Scan
+Neutraliser, the Emissions Sink Stabiliser and the size-6 Mk II Cargo Rack come from a
+journal capture (§Prices read from an in-game purchase capture).
 
 - **Every hull is priced, and nearly every module.** The ones without a price are the
   grant/starter `*_free` variants, the two unsold Corrosion Resistant Cargo Racks
@@ -1205,7 +1207,8 @@ way, except the FSD Destabiliser Mine Launchers, whose prices are read in outfit
     a free variable, not a source.)
   - Adding a value requires an in-game reading that does not go through a purchase: a
     `StoredModules` entry's `BuyPrice`, a `ModuleSell` on one, or the insurance figure a
-    rebuy screen quotes. A journal `Loadout` `Value` is not sufficient, for the reason above.
+    rebuy screen quotes. A journal `Loadout` `Value` whose discount is unknown is not
+    sufficient, for the reason above.
 - **Filled by hand, from a documented uniformity:** `Int_ShieldGenerator_Size1_Class4`
   (added from EDSY, so it has no coriolis record) takes the resistances and distributor
   draw every one of the 55 shield generators coriolis does carry shares — kinetic 0.4,
@@ -1281,6 +1284,20 @@ and size-6 racks): here the discount is stated rather than solved for.
   distinct readings land exactly on coriolis's size-7 figures (6 838 548, 20 515 645,
   61 546 935), and EDSY's size-8 numbers are those same figures rounded to 10. The
   catalogue carries the exact readings rather than EDSY's rounded figures.
+- **Three prices come from a `Loadout` capture whose discount the rest of the fit shows.**
+  Every other priced module in `fixtures/ships/journal-copperhead.jsonc` has the exact
+  `Value` that its catalogue price gives at the 10% and 2.5% discounts. The same rule
+  then gives the list price of the three modules that do not match EDSY. Each EDSY figure
+  is the list price rounded to 10.
+
+  | Symbol                                | `Value`   | List price | EDSY      |
+  | ------------------------------------- | --------- | ---------- | --------- |
+  | `Hpt_ManifestScanNeutraliser`         | 913 896   | 1 041 476  | 1 041 480 |
+  | `Int_SilentRunning_MkII_Size2_Class3` | 1 180 498 | 1 345 296  | 1 345 300 |
+  | `Int_LargeCargoRack_Size6_Class1`     | 515 440   | 587 395    | 587 400   |
+
+  Each `Value` admits one list price with the 10% discount taken first.
+
 - **A known residual.** `Int_CorrosionProofCargoRack_Size4_Class1` at 94 330 predicts
   82 775 under this rule where `journal-the-deep-black.jsonc` reads **82 774**. It is one
   of a minority of records whose catalogue list price appears to sit a credit or two above
@@ -1417,8 +1434,10 @@ Records that the baseline coriolis-data and FDevIDs revisions do not carry:
 
 - **The modules of the 2026-12-08 update.** The Copperhead observation, pinned above,
   supplies the identity, name, class, rating, mass, integrity, power draw, boot time and
-  ship restriction of each, and EDSY's 2026-12-11 snapshot supplies each price. The FSD
-  Destabiliser Mine Launchers are the exception: their entry below names their sources.
+  ship restriction of each, and EDSY's 2026-12-11 snapshot supplies each price. Two
+  entries differ. The FSD Destabiliser Mine Launchers' entry below names their sources.
+  The Copperhead captures correct the prices of the Manifest Scan Neutraliser and the
+  Emissions Sink Stabiliser (§Prices read from an in-game purchase capture).
   The FDevIDs Copperhead revision agrees with each symbol and name.
   - `Hpt_ManifestScanNeutraliser`, **Manifest Scan Neutraliser**, and
     `Int_SilentRunning_MkII_Size2_Class3`, **Emissions Sink Stabiliser**: Copperhead
@@ -1581,8 +1600,9 @@ Records that the baseline coriolis-data and FDevIDs revisions do not carry:
     the FDevIDs Copperhead revision, pinned above.
 - **Size-6 Mk II Cargo Rack (`Int_LargeCargoRack_Size6_Class1`).** The
   identity, the name, the rating, the zero mass and the 96 t capacity come from the
-  Anaconda Mk II observation, pinned above, and the price from EDSY's 2026-10-21
-  snapshot. The FDevIDs Anaconda Mk II revision agrees with the observed symbol, name,
+  Anaconda Mk II observation, pinned above. The price comes from EDSY's 2026-10-21
+  snapshot, corrected by the Copperhead cargo capture (§Prices read from an in-game
+  purchase capture). The FDevIDs Anaconda Mk II revision agrees with the observed symbol, name,
   class and rating. The restrictions follow the other Mk II Cargo Racks (§"Deliberate stat
   fields"). The record is outside in-game verification, which the
   `registryOnlyIdentities` count in `fixtures/ships/module-stats.jsonc` pins.
@@ -1783,7 +1803,7 @@ up straight through with no disambiguation at all. Both paths are evidence that
   Zone Resistance as `GuardianModule_Sturdy`), or it is an Operations id that no journal
   capture carries. The captures do carry some Operations ids, and each is the stored key:
   `FuelScoop_Efficiency`, `ModuleReinforcement_HeavyDuty`,
-  `DetailedSurfaceScanner_LongRange` and `PowerPlant_HeatEfficientS6C5`. The three that do are
+  `DetailedSurfaceScanner_LongRange` and `PowerPlant_HeatEfficientS6C5`. The three recipes that need an entry are
   `Scanner_LongRange` and `Scanner_WideAngle`, coriolis keys
   for recipes the game writes as `Sensor_LongRange` / `Sensor_WideAngle` — the same ids it
   writes for the sensor suites' own Long Range and Wide Angle, which are different recipes

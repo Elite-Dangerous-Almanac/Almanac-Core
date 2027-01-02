@@ -4763,6 +4763,7 @@ test('the Copperhead reproduces every observed calculated total', () => {
         displayed(BuildMetrics.of(build).jumpRange({ fuel: fuel.main, cargo: fuel.reserve }), 2),
         expected.jumpRange.fullTank,
     );
+    assert.equal(displayed(BuildMetrics.of(build).ladenJumpRange(), 2), expected.jumpRange.laden);
 
     const installedBuild = withAllModulesEnabled(event);
     const power = BuildMetrics.of(installedBuild).powerBudget();

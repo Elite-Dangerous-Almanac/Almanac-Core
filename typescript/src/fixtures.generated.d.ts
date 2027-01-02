@@ -1361,6 +1361,7 @@ type FixtureShipsBuildMetrics = {
             build: string;
             jumpRange: {
                 fullTank: number;
+                laden: number;
             };
             mass: {
                 current: number;
@@ -4084,6 +4085,12 @@ type FixtureShipsModuleStats = {
             source: string;
             symbol: string;
             value: number;
+        }[];
+        loadoutReadings: {
+            cost: number;
+            paid: number;
+            symbol: string;
+            unique: boolean;
         }[];
         model: string;
         note: string;

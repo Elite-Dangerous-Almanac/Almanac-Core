@@ -560,7 +560,8 @@ test('prices read from the in-game purchase capture reproduce what was paid', ()
     const paidFor = (cost: bigint): bigint => ceilDiv(ceilDiv(cost * 9n, 10n) * 39n, 40n);
     const at = (cost: bigint, num: bigint, den: bigint): bigint => ceilDiv(cost * num, den);
 
-    for (const { symbol, paid, cost, unique } of statsFixture.purchaseCapture.readings) {
+    const { readings, loadoutReadings } = statsFixture.purchaseCapture;
+    for (const { symbol, paid, cost, unique } of [...readings, ...loadoutReadings]) {
         const record = getModuleBySymbol(symbol, ALL_MODULES);
         assert.ok(record, `missing ${symbol}`);
         assert.equal(record.cost, cost, symbol);

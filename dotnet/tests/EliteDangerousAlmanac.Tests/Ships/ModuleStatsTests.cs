@@ -128,7 +128,8 @@ public class ModuleStatsTests
     [Fact]
     public void EveryCapturedPurchaseReproducesWhatWasPaid()
     {
-        foreach (PurchaseReadingFixture reading in Fixture.PurchaseCapture.Readings)
+        foreach (PurchaseReadingFixture reading in
+            Fixture.PurchaseCapture.Readings.Concat(Fixture.PurchaseCapture.LoadoutReadings))
         {
             OutfittingModule module = ModuleCatalogue.FindBySymbol(reading.Symbol)!;
             Assert.Equal(reading.Cost, module.Cost);

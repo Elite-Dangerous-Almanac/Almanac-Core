@@ -66,6 +66,9 @@ internal sealed class InGameJumpRangeFixture
 {
     /// <summary>One jump on a full main tank, in light years.</summary>
     public PanelReading FullTank { get; set; }
+
+    /// <summary>One jump on a full main tank and a full hold, where the reading gives it.</summary>
+    public PanelReading? Laden { get; set; }
 }
 
 /// <summary>The speed and handling the panel shows.</summary>

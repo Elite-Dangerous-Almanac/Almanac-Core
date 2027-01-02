@@ -2991,7 +2991,15 @@
                   "required": ["hitPoints"]
                 },
                 "build": { "type": "string" },
-                "jumpRange": { "$ref": "#/definitions/sharedac4e5a0d50b6" },
+                "jumpRange": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "fullTank": { "type": "number" },
+                    "laden": { "type": "number" }
+                  },
+                  "required": ["fullTank", "laden"]
+                },
                 "mass": { "$ref": "#/definitions/shared54b60d04390f" },
                 "note": { "type": "string" },
                 "observedShipName": { "type": "string" },
@@ -5504,24 +5512,18 @@
                 "required": ["discount", "source", "symbol", "value"]
               }
             },
+            "loadoutReadings": { "$ref": "#/definitions/shared65b95a4adab9" },
             "model": { "type": "string" },
             "note": { "type": "string" },
-            "readings": {
-              "type": "array",
-              "items": {
-                "type": "object",
-                "additionalProperties": false,
-                "properties": {
-                  "cost": { "type": "integer" },
-                  "paid": { "type": "integer" },
-                  "symbol": { "type": "string" },
-                  "unique": { "type": "boolean" }
-                },
-                "required": ["cost", "paid", "symbol", "unique"]
-              }
-            }
+            "readings": { "$ref": "#/definitions/shared65b95a4adab9" }
           },
-          "required": ["crossChecks", "model", "note", "readings"]
+          "required": [
+            "crossChecks",
+            "loadoutReadings",
+            "model",
+            "note",
+            "readings"
+          ]
         },
         "spot": {
           "type": "array",
@@ -11224,6 +11226,10 @@
       },
       "required": ["explosive", "kinetic", "thermal"]
     },
+    "shared65b95a4adab9": {
+      "type": "array",
+      "items": { "$ref": "#/definitions/shareded38b358091e" }
+    },
     "shared666e53b214a3": {
       "type": "array",
       "items": { "$ref": "#/definitions/shared2985af036a23" }
@@ -11830,6 +11836,17 @@
         "kinetic": { "type": "number" },
         "thermal": { "type": "number" }
       }
+    },
+    "shareded38b358091e": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cost": { "type": "integer" },
+        "paid": { "type": "integer" },
+        "symbol": { "type": "string" },
+        "unique": { "type": "boolean" }
+      },
+      "required": ["cost", "paid", "symbol", "unique"]
     },
     "sharededdcd265e39e": {
       "type": "object",

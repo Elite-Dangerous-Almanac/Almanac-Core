@@ -71,6 +71,12 @@ public class InGamePanelTests
             expected.JumpRange.FullTank.Matches(
                 BuildMetrics.Of(build).JumpRangeAt(new BuildLoad(fuel.Main, fuel.Reserve))),
             $"{name} jump: observed {expected.JumpRange.FullTank}");
+        if (expected.JumpRange.Laden is PanelReading laden)
+        {
+            Assert.True(
+                laden.Matches(BuildMetrics.Of(build).LadenJumpRange()),
+                $"{name} laden jump: observed {laden}");
+        }
 
         MobilityMetrics mobility = BuildMetrics.Of(build).MobilityMetricsResult().Value;
 

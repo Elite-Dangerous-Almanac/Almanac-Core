@@ -7,8 +7,8 @@
  * Sources: EDCD FDevIDs (identity), EDCD/coriolis-data and EDSY (stats), a Frontier
  * journal capture (a heat-sink launcher's reserve ammo), and in-game verification, which
  * governs where a registry disagrees with it. The Manifest Scan Neutraliser and the
- * Scanner Scrambler take their identity and stats from an in-game observation and their
- * prices from EDSY.
+ * Scanner Scrambler take their identity and stats from an in-game observation. The price of
+ * the first comes from a journal capture, and the price of the second from EDSY.
  *
  * Credit and licence terms: ATTRIBUTIONS.md. Acquisition, revisions, derivation and
  * corrections: data/ships/SOURCES.md.
@@ -673,7 +673,7 @@
     "restrictedToShips": [
       "MediumSmuggler01"
     ],
-    "cost": 1041480
+    "cost": 1041476
   },
   {
     "symbol": "Hpt_ScanJammer",

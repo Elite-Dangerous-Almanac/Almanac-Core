@@ -364,7 +364,7 @@ test('every capture rebuilds to the mass and jump range it states', () => {
     // `MaxJumpRange`, and both are dropped before the rebuild so the library computes them
     // from the modules alone. Every module mass, every engineered mass modifier and the
     // drive's whole fuel curve have to be right for the two figures to land. What is left
-    // is the game's own float32 arithmetic, not a disagreement — the widest is 1.22e-4 t.
+    // is the game's own float32 arithmetic, not a disagreement.
     for (const { file, unladenMass, maxJumpRange } of rebuilds) {
         const capture = CAPTURES.find((entry) => entry.file === file);
         assert.ok(capture, `${file} is pinned for rebuild but not read`);
